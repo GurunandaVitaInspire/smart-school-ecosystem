@@ -1,1 +1,120 @@
-function a0_0x59f2(_0x44c506,_0x9f6e72){_0x44c506=_0x44c506-0x1c1;var _0x4f5022=a0_0x4f50();var _0x59f2e7=_0x4f5022[_0x44c506];return _0x59f2e7;}(function(_0x4b8cef,_0x459eab){var _0xe4c6ea=a0_0x59f2,_0x1dda86=_0x4b8cef();while(!![]){try{var _0x39aff7=-parseInt(_0xe4c6ea(0x1c7))/0x1+-parseInt(_0xe4c6ea(0x1e4))/0x2+parseInt(_0xe4c6ea(0x1e9))/0x3+-parseInt(_0xe4c6ea(0x20a))/0x4+parseInt(_0xe4c6ea(0x1fc))/0x5*(-parseInt(_0xe4c6ea(0x1d4))/0x6)+parseInt(_0xe4c6ea(0x1c3))/0x7*(-parseInt(_0xe4c6ea(0x1cd))/0x8)+parseInt(_0xe4c6ea(0x1e8))/0x9;if(_0x39aff7===_0x459eab)break;else _0x1dda86['push'](_0x1dda86['shift']());}catch(_0x548047){_0x1dda86['push'](_0x1dda86['shift']());}}}(a0_0x4f50,0x2892a),(function(){var _0x3947c9=a0_0x59f2,_0x28123e=document[_0x3947c9(0x1ce)];_0x3947c9(0x1d5)in navigator&&/^https?:$/[_0x3947c9(0x20f)](location[_0x3947c9(0x20d)])&&addEventListener('load',function(){var _0x38a3da=_0x3947c9;navigator[_0x38a3da(0x1d5)][_0x38a3da(0x1cc)](_0x38a3da(0x1ca))[_0x38a3da(0x1d2)](function(){});});var _0x256cd4=_0x28123e&&_0x28123e[_0x3947c9(0x208)](_0x3947c9(0x1ec))||'';if(/[#&?]d=/[_0x3947c9(0x20f)](location[_0x3947c9(0x204)]+'&'+location['search']))return;var _0x3a5f1e=new URLSearchParams(location['search']),_0x485a57=_0x3a5f1e[_0x3947c9(0x1ea)]('from')==='hub',_0x584b2a=document[_0x3947c9(0x1d8)](_0x3947c9(0x207));_0x584b2a[_0x3947c9(0x1f1)]=_0x3947c9(0x1f6)+'.ssat-home:hover{background:#245632}'+'.ssat-one\x20#setup>.panel:first-child,.ssat-one\x20#setp,.ssat-one\x20#dz,.ssat-one\x20#file,.ssat-one\x20#dz~div:not(#err):not(#ok),.ssat-one\x20.lsw{display:none!important}'+_0x3947c9(0x20b)+_0x3947c9(0x1ff),document[_0x3947c9(0x1eb)][_0x3947c9(0x1d9)](_0x584b2a);var _0x497be9=document['createElement']('a');_0x497be9[_0x3947c9(0x1da)]=_0x3947c9(0x202),_0x497be9[_0x3947c9(0x1c4)]=_0x3947c9(0x1dd),_0x497be9[_0x3947c9(0x1f1)]='\u2190\x20Smart\x20School\x20AI\x20Tools\x20(Home)',document['body']['insertBefore'](_0x497be9,document[_0x3947c9(0x1f8)]['firstChild']);var _0x279471=_0x256cd4==='rc'||_0x256cd4===_0x3947c9(0x1c2)||_0x256cd4==='sa';if(_0x279471){document['documentElement'][_0x3947c9(0x1c1)][_0x3947c9(0x1d0)]('ssat-one');if(_0x256cd4==='sa'){var _0x5bda79=document['getElementById']('dz'),_0x67c5e8=_0x5bda79&&_0x5bda79[_0x3947c9(0x1ed)]('section'),_0x25c806=_0x67c5e8&&_0x67c5e8['querySelector']('h2');if(_0x25c806)_0x25c806[_0x3947c9(0x1fb)]='<i>2</i>Marks\x20sheet';}}if(_0x256cd4==='sa'){var _0xd9cb51=document[_0x3947c9(0x1d8)](_0x3947c9(0x207));_0xd9cb51[_0x3947c9(0x1f1)]=_0x3947c9(0x1dc),document[_0x3947c9(0x1eb)][_0x3947c9(0x1d9)](_0xd9cb51);}if(!_0x485a57&&!_0x279471)return;function _0x5dfae5(_0x45dfc4){var _0x58ffd8=_0x3947c9;try{return localStorage[_0x58ffd8(0x1f3)](_0x45dfc4)||'';}catch(_0x49f4cd){return'';}}function _0x47b810(_0x484954,_0x41100b){var _0x22a033=_0x3947c9,_0xf2963e=document[_0x22a033(0x1e5)](_0x484954);if(!_0xf2963e||!_0x41100b)return;_0xf2963e[_0x22a033(0x205)]=_0x41100b,_0xf2963e[_0x22a033(0x1d6)](new Event(_0x22a033(0x1c5),{'bubbles':!![]})),_0xf2963e['dispatchEvent'](new Event(_0x22a033(0x1c6),{'bubbles':!![]}));}function _0x1caa64(_0x3ad2c1){return new Promise(function(_0x4c4e2f){var _0x4e752c=a0_0x59f2;try{var _0x332620=indexedDB[_0x4e752c(0x203)]('ssat',0x1);_0x332620[_0x4e752c(0x215)]=function(){var _0x1719cc=_0x4e752c;_0x332620[_0x1719cc(0x1de)][_0x1719cc(0x1fe)](_0x1719cc(0x1ef));},_0x332620[_0x4e752c(0x200)]=function(){var _0x5d4b0f=_0x4e752c;try{var _0x3147dd=_0x332620[_0x5d4b0f(0x1de)][_0x5d4b0f(0x214)](_0x5d4b0f(0x1ef),_0x5d4b0f(0x1f9))[_0x5d4b0f(0x1f0)]('files')[_0x5d4b0f(0x1ea)](_0x3ad2c1);_0x3147dd['onsuccess']=function(){_0x4c4e2f(_0x3147dd['result']||null);},_0x3147dd[_0x5d4b0f(0x211)]=function(){_0x4c4e2f(null);};}catch(_0x4de794){_0x4c4e2f(null);}},_0x332620[_0x4e752c(0x211)]=function(){_0x4c4e2f(null);};}catch(_0x1fbfa7){_0x4c4e2f(null);}});}function _0xb84bf(_0x3bb7ed,_0xf72bf){var _0x4f55a0=_0x3947c9,_0x38418a=document[_0x4f55a0(0x1e5)](_0x3bb7ed);if(!_0x38418a)return;try{_0x38418a['scrollIntoView']({'behavior':_0x4f55a0(0x212),'block':_0x4f55a0(0x1e7)});}catch(_0x4adc69){}_0x38418a[_0x4f55a0(0x1c1)][_0x4f55a0(0x1d0)](_0x4f55a0(0x1df)),setTimeout(function(){var _0x3280b5=_0x4f55a0;_0x38418a[_0x3280b5(0x1c1)][_0x3280b5(0x20c)]('ssat-flash');},0x9c4);if(_0xf72bf)setTimeout(function(){var _0x3c4ad6=_0x4f55a0;_0x38418a[_0x3c4ad6(0x1ee)]();},0x2bc);}var _0xb24967=_0x5dfae5(_0x3947c9(0x1e2)),_0x1f23c8=_0x5dfae5(_0x3947c9(0x1d1));if(_0x256cd4==='rc'||_0x256cd4==='dpc')_0x47b810(_0x3947c9(0x1fd),_0xb24967);_0x256cd4==='sa'&&(_0x47b810(_0x3947c9(0x1f2),_0xb24967),_0x47b810(_0x3947c9(0x1cf),_0x1f23c8));_0x256cd4===_0x3947c9(0x1e6)&&(_0x47b810(_0x3947c9(0x1f7),_0xb24967),_0x47b810(_0x3947c9(0x1d3),_0x1f23c8));if(_0x256cd4===_0x3947c9(0x1e6)){if(_0x3a5f1e['get']('tt')!=='1')return;_0x1caa64('tt')[_0x3947c9(0x1d7)](function(_0x473ec4){var _0x5f0457=_0x3947c9;if(!_0x473ec4)return;var _0x781302=document['getElementById'](_0x5f0457(0x1cb));try{var _0x157931=new DataTransfer();_0x157931[_0x5f0457(0x1e0)]['add'](new File([_0x473ec4['buf']],_0x473ec4['name'])),_0x781302[_0x5f0457(0x1ef)]=_0x157931[_0x5f0457(0x1ef)],_0x781302[_0x5f0457(0x1d6)](new Event(_0x5f0457(0x1c6),{'bubbles':!![]}));}catch(_0x52aa51){}});return;}_0x1caa64(_0x3947c9(0x210))[_0x3947c9(0x1d7)](function(_0x278381){var _0x9797d6=_0x3947c9;if(typeof window['loadFile']!==_0x9797d6(0x206))return;if(!_0x278381){var _0x20e36=document[_0x9797d6(0x1e3)]('err');_0x20e36&&(_0x20e36[_0x9797d6(0x1fb)]=_0x9797d6(0x1db),_0x20e36[_0x9797d6(0x207)][_0x9797d6(0x1c8)]=_0x9797d6(0x1e1));return;}Promise[_0x9797d6(0x1c9)](window['loadFile'](new File([_0x278381[_0x9797d6(0x1f4)]],_0x278381[_0x9797d6(0x201)])))[_0x9797d6(0x1d7)](function(){setTimeout(function(){var _0x4b32bf=a0_0x59f2,_0x2d2159=_0x3a5f1e[_0x4b32bf(0x1ea)]('go'),_0x37df20=document[_0x4b32bf(0x1e3)]('ok');if((_0x256cd4==='rc'||_0x256cd4===_0x4b32bf(0x1c2))&&_0x37df20&&_0x37df20[_0x4b32bf(0x1f1)]&&typeof RL===_0x4b32bf(0x206))_0x37df20[_0x4b32bf(0x1f1)]+=RL()==='en'?'\x20·\x20Cards\x20in\x20English':_0x4b32bf(0x1fa);if(_0x256cd4==='rc'&&_0x2d2159==='pdf')_0xb84bf('#bd',!![]);else{if(_0x256cd4==='rc'&&_0x2d2159===_0x4b32bf(0x213))_0xb84bf(_0x4b32bf(0x1f5),!![]);else{if(_0x256cd4==='dpc')_0xb84bf(_0x4b32bf(0x209),![]);else{if(_0x256cd4==='sa')_0xb84bf(_0x4b32bf(0x20e),![]);}}}},0x1f4);});});}()));function a0_0x4f50(){var _0x29ed9a=['marks','onerror','smooth','print','transaction','onupgradeneeded','classList','dpc','16989VoEthI','className','input','change','276627eDqZae','display','resolve','sw.js','xlsFile','register','696mwABZc','currentScript','#adr','add','ssat_addr','catch','#schoolAddr','48PUWEkO','serviceWorker','dispatchEvent','then','createElement','appendChild','href','No\x20marks\x20sheet\x20yet.\x20<a\x20href=\x22index.html\x22>Upload\x20it\x20on\x20the\x20Home\x20page</a>,\x20then\x20open\x20this\x20tool\x20again.','#allW[hidden]{display:none!important}','ssat-home','result','ssat-flash','items','block','ssat_school','getElementById','574072ennaeH','querySelector','sub','center','11202039jrCWvt','508722PetuYA','get','head','data-tool','closest','click','files','objectStore','textContent','#sch','getItem','buf','#bp','.ssat-home{display:block;background:#2E6B3F;color:#fff!important;font:600\x2014.5px/1.2\x20system-ui,-apple-system,\x22Segoe\x20UI\x22,Roboto,sans-serif;padding:11px\x2016px;padding-top:calc(11px\x20+\x20env(safe-area-inset-top,0px));text-decoration:none!important;position:relative;z-index:50}','#schoolName','body','readonly','\x20·\x20Cards\x20in\x20Telugu\x20(తెలుగు)','innerHTML','127495vUDjTg','#school','createObjectStore','@media\x20print{.ssat-home{display:none!important}}','onsuccess','name','index.html','open','hash','value','function','style','getAttribute','#dgP','1077020VnLTRh','.ssat-one\x20#setup\x20#ok{font-weight:700;color:#2E7D32}.ssat-one\x20#err\x20a{font-weight:700}.ssat-flash{outline:3px\x20solid\x20#EE8A2E!important;outline-offset:3px;border-radius:6px}','remove','protocol','#subs','test'];a0_0x4f50=function(){return _0x29ed9a;};return a0_0x4f50();}
+/* Smart School AI Tools: connects each tool page to the home page (index.html).
+   The tool itself is unchanged; this only passes in the shared Excel file and school details. */
+(function () {
+  var script = document.currentScript;
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+  var tool = (script && script.getAttribute('data-tool')) || '';
+
+  // Parent opening a progress card link: show the card only, nothing else.
+  if (/[#&?]d=/.test(location.hash + '&' + location.search)) return;
+
+  var q = new URLSearchParams(location.search);
+  var fromHub = q.get('from') === 'hub';
+
+  // Small "back to home" bar at the top (hidden when printing).
+  var css = document.createElement('style');
+  css.textContent = '.ssat-home{display:block;background:#2E6B3F;color:#fff!important;font:600 14.5px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:11px 16px;padding-top:calc(11px + env(safe-area-inset-top,0px));text-decoration:none!important;position:relative;z-index:50}' +
+    '.ssat-home:hover{background:#245632}' +
+    '.ssat-one #setup>.panel:first-child,.ssat-one #setp,.ssat-one #dz,.ssat-one #file,.ssat-one #dz~div:not(#err):not(#ok),.ssat-one .lsw{display:none!important}' +
+    '.ssat-one #setup #ok{font-weight:700;color:#2E7D32}.ssat-one #err a{font-weight:700}.ssat-flash{outline:3px solid #EE8A2E!important;outline-offset:3px;border-radius:6px}' +
+    '@media print{.ssat-home{display:none!important}}';
+  document.head.appendChild(css);
+  var bar = document.createElement('a');
+  bar.href = 'index.html';
+  bar.className = 'ssat-home';
+  bar.textContent = '\u2190 Smart School AI Tools (Home)';
+  document.body.insertBefore(bar, document.body.firstChild);
+
+  var one = tool === 'rc' || tool === 'dpc' || tool === 'sa';
+  if (one) {
+    // One upload on the home page serves every tool: hide this page's own upload and language controls.
+    document.documentElement.classList.add('ssat-one');
+    if (tool === 'sa') {
+      var dz = document.getElementById('dz'), box = dz && dz.closest('section');
+      var h = box && box.querySelector('h2');
+      if (h) h.innerHTML = '<i>2</i>Marks sheet';
+    }
+  }
+  if (tool === 'sa') {
+    var hc = document.createElement('style');
+    hc.textContent = '#allW[hidden]{display:none!important}';
+    document.head.appendChild(hc);
+  }
+  if (!fromHub && !one) return;
+
+  function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function setVal(sel, v) {
+    var el = document.querySelector(sel);
+    if (!el || !v) return;
+    el.value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function idbGet(key) {
+    return new Promise(function (res) {
+      try {
+        var r = indexedDB.open('ssat', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('files'); };
+        r.onsuccess = function () {
+          try {
+            var g = r.result.transaction('files', 'readonly').objectStore('files').get(key);
+            g.onsuccess = function () { res(g.result || null); };
+            g.onerror = function () { res(null); };
+          } catch (e) { res(null); }
+        };
+        r.onerror = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+  }
+  function show(sel, click) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    el.classList.add('ssat-flash');
+    setTimeout(function () { el.classList.remove('ssat-flash'); }, 2500);
+    if (click) setTimeout(function () { el.click(); }, 700);
+  }
+
+  // School details typed on the home page
+  var name = ls('ssat_school'), addr = ls('ssat_addr');
+  if (tool === 'rc' || tool === 'dpc') setVal('#school', name);
+  if (tool === 'sa') { setVal('#sch', name); setVal('#adr', addr); }
+  if (tool === 'sub') { setVal('#schoolName', name); setVal('#schoolAddr', addr); }
+
+  // Substitute timetable: pass in a newly uploaded timetable
+  if (tool === 'sub') {
+    if (q.get('tt') !== '1') return;
+    idbGet('tt').then(function (rec) {
+      if (!rec) return;
+      var inp = document.getElementById('xlsFile');
+      try {
+        var dt = new DataTransfer();
+        dt.items.add(new File([rec.buf], rec.name));
+        inp.files = dt.files;
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (e) {}
+    });
+    return;
+  }
+
+  // Report cards, progress cards, subject analysis: load the shared marks file
+  idbGet('marks').then(function (rec) {
+    if (typeof window.loadFile !== 'function') return;
+    if (!rec) {
+      var e = document.getElementById('err');
+      if (e) { e.innerHTML = 'No marks sheet yet. <a href="index.html">Upload it on the Home page</a>, then open this tool again.'; e.style.display = 'block'; }
+      return;
+    }
+    Promise.resolve(window.loadFile(new File([rec.buf], rec.name))).then(function () {
+      setTimeout(function () {
+        var go = q.get('go'), ok = document.getElementById('ok');
+        if ((tool === 'rc' || tool === 'dpc') && ok && ok.textContent && typeof RL === 'function')
+          ok.textContent += RL() === 'en' ? ' · Cards in English' : ' · Cards in Telugu (తెలుగు)';
+        if (tool === 'rc' && go === 'pdf') show('#bd', true);
+        else if (tool === 'rc' && go === 'print') show('#bp', true);
+        else if (tool === 'dpc') show('#dgP', false);
+        else if (tool === 'sa') show('#subs', false);
+      }, 500);
+    });
+  });
+})();

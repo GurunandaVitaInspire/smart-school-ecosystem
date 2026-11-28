@@ -1,1 +1,274 @@
-function a0_0x2a89(){const _0x343ed6=['1463FTQWqh','cls','RANK\x20LIST','వ\x20స్థానం.\x20మొదటి\x20స్థానానికి\x20కొంచెం\x20దూరమే,\x20ఇంకొంచెం\x20కృషి\x20చేయి.','join','FA-3','Sheets','FA-1','replace','test','SSAT','hasCls','160HOsoMc','Rank\x20','sheet_to_json','XLSX','No\x20usable\x20sheet\x20found.','SA-2','every','Required\x20column\x20\x22STUDENT\x20NAME\x22\x20was\x20not\x20found.\x20Check\x20that\x20the\x20header\x20rows\x20are\x20intact.','100eHLkNF','some','తరగతిలో\x20మొదటి\x20స్థానం\x20సాధించావు,\x20అభినందనలు!\x20ఇదే\x20స్థాయిని\x20కొనసాగించు.',',\x20a\x20good\x20rank.\x20With\x20effort\x20you\x20can\x20reach\x20the\x20top\x203.','1080305XyJXYf','FA-2','match','slice','pathname','\x20మందిలో)','school','scale','8164888NVIiRv','forEach','meta','639306IKactB','push','search','findIndex','SSAT_SCALE','stu','number','SA-1','length','trim','sort','assign','add','subs','\x20of\x20','4599605VLLNBi','has','MIX','indexOf','toUpperCase','values','charAt','classes','FA-4','flatMap','map','reduce','max','SSAT_CLS','1248zZzrhV','No\x20student\x20rows\x20found\x20below\x20the\x20header.','34803Aqudws','roll','utils','378762pWrFkI','tmax','వ\x20స్థానం.\x20కృషి\x20చేస్తే\x20టాప్\x205లో\x20చేరవచ్చు.','తరగతిలో\x20','.\x20With\x20effort\x20you\x20can\x20reach\x20the\x20top\x205.','No\x20exam\x20columns\x20found.\x20Exam\x20names\x20(e.g.\x20FA-1,\x20SA-1)\x20must\x20be\x20in\x20the\x20first\x20header\x20row\x20above\x20the\x20subject\x20names.','att','min','SheetNames','sec','.\x20కృషి\x20చేస్తే\x20టాప్\x2010లో\x20చేరవచ్చు.','filter','వ\x20స్థానం,\x20మంచి\x20ర్యాంక్.\x20కృషి\x20చేస్తే\x20టాప్\x203లో\x20చేరవచ్చు.','picked','find'];a0_0x2a89=function(){return _0x343ed6;};return a0_0x2a89();}function a0_0x5ecb(_0x3c6594,_0x4cd550){_0x3c6594=_0x3c6594-0x13f;const _0x2a8976=a0_0x2a89();let _0x5ecb62=_0x2a8976[_0x3c6594];return _0x5ecb62;}(function(_0x201d33,_0x504793){const _0x4cdc96=a0_0x5ecb,_0x2d3b29=_0x201d33();while(!![]){try{const _0x5d5241=parseInt(_0x4cdc96(0x16b))/0x1+-parseInt(_0x4cdc96(0x144))/0x2+-parseInt(_0x4cdc96(0x141))/0x3*(-parseInt(_0x4cdc96(0x15f))/0x4)+-parseInt(_0x4cdc96(0x185))/0x5+parseInt(_0x4cdc96(0x13f))/0x6*(-parseInt(_0x4cdc96(0x153))/0x7)+parseInt(_0x4cdc96(0x173))/0x8+-parseInt(_0x4cdc96(0x176))/0x9*(parseInt(_0x4cdc96(0x167))/0xa);if(_0x5d5241===_0x504793)break;else _0x2d3b29['push'](_0x2d3b29['shift']());}catch(_0x5e26f2){_0x2d3b29['push'](_0x2d3b29['shift']());}}}(a0_0x2a89,0xab592),(function(){const _0xb1f9fc=a0_0x5ecb,_0xd78532=_0x2e29d3=>String(_0x2e29d3==null?'':_0x2e29d3)[_0xb1f9fc(0x15b)](/\s+/g,'\x20')[_0xb1f9fc(0x17f)](),_0x107e3f=_0x156eaa=>typeof _0x156eaa===_0xb1f9fc(0x17c);function _0x183838(_0x22db06){const _0x4f4735=_0xb1f9fc;if(typeof _0x22db06==='number')return _0x22db06;const _0x2e2252=_0xd78532(_0x22db06);if(/^(ab|a|absent)$/i[_0x4f4735(0x15c)](_0x2e2252))return'AB';return _0x2e2252!==''&&!isNaN(_0x2e2252)?+_0x2e2252:'-';}const _0xb82983=_0x2b3e91=>_0xd78532(_0x2b3e91)[_0xb1f9fc(0x189)]()||'-',_0x1fba79=/^(jan|feb|mar(?!k)|apr|may|jun|jul|aug|sep|oct|nov|dec|జన|ఫిబ్ర|మార్చి|ఏప్రి|మే|జూన్|జూలై|జులై|ఆగ|సెప్టె|అక్టో|నవం|డిసెం)/i,_0x4fa80e=/^(grade|grades|grd|gr|gpa|%|percent(age)?|గ్రేడ్|గ్రేడు)\.?$/i,_0xd15287=/^(fails?|key|ukey|failed\s*subjects?|att\s*%)$|ps\s*\+\s*bs|\(ps\s*\+\s*bs\)/i,_0x1f1338=[/tel|తెలుగు/i,/hin|హిందీ/i,/eng|ఇంగ్లీ|ఆంగ్ల/i,/mat|గణిత|లెక్క/i,/phy|^p\.?\s?s\b|భౌతిక/i,/bio|^b\.?\s?s\b|^n\.?\s?s\b|జీవ/i,/^g\.?\s?s\b|gen\.?\s*sci/i,/evs|environ/i,/soc|^s\.?\s?s\b|సాంఘిక/i,/sci|సైన్స్/i],_0x180b55=_0xf23f1c=>{const _0x2f6c3d=_0xb1f9fc,_0x4fec2f=_0x1f1338['findIndex'](_0x3f5d19=>_0x3f5d19[_0x2f6c3d(0x15c)](String(_0xf23f1c)[_0x2f6c3d(0x17f)]()));return _0x4fec2f<0x0?0x63:_0x4fec2f;},_0xda7cf3=_0x434202=>{const _0x3989db=_0xb1f9fc,_0x19c380=_0xd78532(_0x434202)[_0x3989db(0x16d)](/(\d+)/),_0x1c186a=_0x19c380?+_0x19c380[0x1]:0x0;return _0x1c186a>0x0&&_0x1c186a<=0x1f?_0x1c186a:0x0;},_0x39a3a3=_0x5bcadc=>_0xd78532(_0x5bcadc)['replace'](/[\s\-:(\/]*\d+.*$/,'')[_0xb1f9fc(0x15b)](/[\s\-:(]+$/,'')||_0xd78532(_0x5bcadc),_0x15eb15=_0x19138a=>{const _0x3a8735=_0xd78532(_0x19138a)['match'](/\(\s*\/\s*(\d+)/);return _0x3a8735?+_0x3a8735[0x1]:0x0;},_0x235ec0=_0x310d6f=>{const _0x3abd85=_0xb1f9fc;let _0x43b6a0=_0xd78532(_0x310d6f);for(let _0x24261a=0x0;_0x24261a<0x3;_0x24261a++)_0x43b6a0=_0x43b6a0[_0x3abd85(0x15b)](/\s*\([^)]*\)\s*$/,'');return _0x43b6a0[_0x3abd85(0x17f)]()||_0xd78532(_0x310d6f);};function _0x4fe03f(_0x4357de){const _0x492a5b=_0xb1f9fc,_0x576cd4=_0x4357de[_0x492a5b(0x179)](_0x19d54e=>_0x19d54e&&_0x19d54e[_0x492a5b(0x168)](_0x37685e=>/student\s*name/i[_0x492a5b(0x15c)](_0xd78532(_0x37685e))));if(_0x576cd4<0x0)throw new Error(_0x492a5b(0x166));const _0x565535=_0x4357de[_0x576cd4],_0x1a7207=_0x4357de[_0x576cd4+0x1]||[],_0x5ed354=_0x379ffb=>_0x565535[_0x492a5b(0x179)](_0x8d9cb7=>_0x379ffb[_0x492a5b(0x15c)](_0xd78532(_0x8d9cb7))),_0x26e921=_0x5ed354(/student\s*name/i),_0x13c67c=_0x5ed354(/^(class|cls|std|standard|తరగతి)\.?$/i),_0x4c8b18=_0x5ed354(/^(section|sec)\.?$/i),_0x50be06=_0x13c67c>=0x0?_0x4c8b18:_0x5ed354(/section|class/i),_0x42dac8=_0x5ed354(/^s\.?\s*no|roll/i),_0x1e6cc8=_0x5ed354(/father/i),_0x1008ba=_0x5ed354(/gender|sex/i),_0x232c55=(_0x5bb131=>{const _0x299b75=_0x492a5b;let _0x26edfe=_0x5ed354(_0x5bb131);if(_0x26edfe<0x0)_0x26edfe=_0x1a7207[_0x299b75(0x179)](_0x3b9f04=>_0x5bb131[_0x299b75(0x15c)](_0xd78532(_0x3b9f04)));return _0x26edfe;})(/child\s*[_\-.]?\s*(id|info|no)|childid|apaa?r|అపార|చైల్డ్|student\s*id|^pen(\s*no)?$|^uid/i),_0x53cdaf=_0x5ed354(/phone|mobile|cell|whats|ఫోన్/i),_0xca00ba=_0x5ed354(/^dob|date\s*of\s*birth/i),_0xe28f7f=_0x323d87=>_0x323d87&&_0xd78532(_0x323d87[_0x26e921])!==''&&!/student\s*name/i[_0x492a5b(0x15c)](_0xd78532(_0x323d87[_0x26e921]))&&(_0x42dac8<0x0||_0xd78532(_0x323d87[_0x42dac8])!==''&&!isNaN(_0xd78532(_0x323d87[_0x42dac8]))),_0x47c22e=_0xe28f7f(_0x4357de[_0x576cd4+0x2])?0x2:0x3,_0x3447d2=_0x47c22e===0x3?_0x4357de[_0x576cd4+0x2]||[]:[],_0x4b670c=_0x4357de[_0x492a5b(0x16e)](_0x576cd4+0x1,_0x576cd4+0x5)[_0x492a5b(0x152)](_0x5016aa=>_0x5016aa&&_0x5016aa[_0x492a5b(0x168)](_0x38ff7e=>/working\s*days/i[_0x492a5b(0x15c)](_0xd78532(_0x38ff7e))))||[],_0x14d451=Math[_0x492a5b(0x191)](_0x565535[_0x492a5b(0x17e)],_0x1a7207[_0x492a5b(0x17e)],_0x3447d2['length']),_0x39ef99=Math['max'](_0x26e921,_0x1e6cc8,_0x1008ba,_0x5ed354(/mother/i)),_0x1b4f48=Math['max'](_0x39ef99,...[_0x232c55,_0x53cdaf,_0xca00ba,_0x50be06,_0x13c67c][_0x492a5b(0x14f)](_0x29a70a=>_0x29a70a>_0x39ef99&&_0x29a70a<=_0x39ef99+0x5)),_0x1004ba=new Set(),_0x184b01=[];[_0x232c55,_0x53cdaf,_0xca00ba,_0x50be06,_0x13c67c,_0x1008ba][_0x492a5b(0x174)](_0x161f74=>{if(_0x161f74>=0x0)_0x1004ba['add'](_0x161f74);});let _0x4d0bc6=-0x1,_0x29f03d=0x0,_0x361f7b=-0x1;for(let _0x21af0a=_0x1b4f48+0x1;_0x21af0a<_0x14d451;_0x21af0a++){const _0x5a70a0=_0xd78532(_0x565535[_0x21af0a]),_0x1e2760=_0xd78532(_0x1a7207[_0x21af0a]);/attend|హాజరు/i[_0x492a5b(0x15c)](_0x5a70a0)&&(_0x361f7b=_0x21af0a,_0x29f03d=_0x29f03d||_0xda7cf3(_0x5a70a0['replace'](/attend\S*/i,'')));const _0x5cf531=_0x1fba79[_0x492a5b(0x15c)](_0x1e2760)?_0x1e2760:_0x1fba79['test'](_0x5a70a0)?_0x5a70a0:'';if(!_0x5cf531)continue;const _0x44a066=_0xda7cf3(_0x5cf531)||_0xda7cf3(_0x4b670c[_0x21af0a])||(_0x5cf531===_0x5a70a0?_0xda7cf3(_0x1a7207[_0x21af0a])||_0xda7cf3(_0x3447d2[_0x21af0a]):_0xda7cf3(_0x3447d2[_0x21af0a]));_0x184b01['push']({'m':_0x39a3a3(_0x5cf531),'j':_0x21af0a,'wd':_0x44a066}),_0x1004ba['add'](_0x21af0a);}if(_0x184b01['length']){const _0x19cd68=_0x184b01[_0x184b01[_0x492a5b(0x17e)]-0x1]['j'],_0x184964=_0x184b01[0x0]['j'];for(let _0x5acb9f=_0x19cd68+0x1;_0x5acb9f<=Math[_0x492a5b(0x14b)](_0x19cd68+0x3,_0x14d451-0x1);_0x5acb9f++){const _0x24d49d=_0xd78532(_0x1a7207[_0x5acb9f])+'\x20'+_0xd78532(_0x565535[_0x5acb9f]);/total|మొత్తం/i[_0x492a5b(0x15c)](_0x24d49d)&&_0x4d0bc6<0x0&&(_0x4d0bc6=_0x5acb9f,_0x29f03d=_0x29f03d||_0xda7cf3(_0x4b670c[_0x5acb9f])||_0xda7cf3(_0x3447d2[_0x5acb9f])||_0xda7cf3(_0xd78532(_0x1a7207[_0x5acb9f])['replace'](/total/i,'')));if(/total|మొత్తం|att\s*%|%/i[_0x492a5b(0x15c)](_0x24d49d))_0x1004ba['add'](_0x5acb9f);}if(_0x361f7b>=0x0&&_0x361f7b<_0x184964){for(let _0x1c4d5e=_0x361f7b;_0x1c4d5e<_0x184964;_0x1c4d5e++)_0x1004ba[_0x492a5b(0x182)](_0x1c4d5e);}}const _0x5d258e=[];for(let _0xfee2a8=_0x1b4f48+0x1;_0xfee2a8<_0x14d451;_0xfee2a8++)if(_0xd78532(_0x565535[_0xfee2a8])&&!_0x1004ba[_0x492a5b(0x186)](_0xfee2a8))_0x5d258e[_0x492a5b(0x177)](_0xfee2a8);const _0x4f9a3f=[];let _0xfa42e2=_0x184b01[_0x492a5b(0x17e)]?{'ms':_0x184b01,'tc':_0x4d0bc6,'tw':_0x29f03d}:null;_0x5d258e[_0x492a5b(0x174)]((_0x1e382c,_0x5a05a8)=>{const _0x222eb6=_0x492a5b;let _0x387e08=_0x5d258e[_0x5a05a8+0x1]||_0x14d451;for(let _0x3a3be0=_0x1e382c;_0x3a3be0<_0x387e08;_0x3a3be0++)if(_0x1004ba[_0x222eb6(0x186)](_0x3a3be0)){_0x387e08=_0x3a3be0;break;}const _0x3a683f=_0xd78532(_0x565535[_0x1e382c]);if(/attend|హాజరు/i[_0x222eb6(0x15c)](_0x3a683f)&&!_0xfa42e2){const _0x417d31=[];let _0x561859=-0x1,_0x445e98=_0xda7cf3(_0x3a683f[_0x222eb6(0x15b)](/attend\S*/i,''));for(let _0x406103=_0x1e382c;_0x406103<_0x387e08;_0x406103++){const _0x11b639=_0xd78532(_0x1a7207[_0x406103]);if(/total/i[_0x222eb6(0x15c)](_0x11b639))_0x561859=_0x406103,_0x445e98=_0x445e98||_0xda7cf3(_0x11b639[_0x222eb6(0x15b)](/total/i,''));else{if(_0x11b639)_0x417d31['push']({'m':_0x39a3a3(_0x11b639),'j':_0x406103,'wd':_0xda7cf3(_0x11b639)||_0xda7cf3(_0x3447d2[_0x406103])});}}_0xfa42e2={'ms':_0x417d31,'tc':_0x561859,'tw':_0x445e98};return;}if(/attend|హాజరు/i[_0x222eb6(0x15c)](_0x3a683f))return;const _0x26cded={'k':(_0x3a683f[_0x222eb6(0x16d)](/\(([^)]+)\)\s*$/)||_0x3a683f[_0x222eb6(0x16d)](/\(([^)]+)\)/)||[0x0,_0x3a683f])[0x1][_0x222eb6(0x17f)]()[_0x222eb6(0x189)]()[_0x222eb6(0x15b)](/\s*EXAM(INATION)?S?$/,'')||_0x3a683f[_0x222eb6(0x189)](),'name':_0x3a683f[_0x222eb6(0x15b)](/\s*\([^)]*\)\s*$/,''),'subs':[],'tc':-0x1,'rc':-0x1,'sc':-0x1,'tmax':0x0};for(let _0x4afc6e=_0x1e382c;_0x4afc6e<_0x387e08;_0x4afc6e++){const _0x4d2d13=_0xd78532(_0x1a7207[_0x4afc6e]);if(!_0x4d2d13)continue;if(_0xd15287['test'](_0x4d2d13))continue;if(/^total/i[_0x222eb6(0x15c)](_0x4d2d13))_0x26cded['tc']=_0x4afc6e,_0x26cded['tmax']=_0x15eb15(_0x4d2d13);else{if(/result/i['test'](_0x4d2d13))_0x26cded['sc']=_0x4afc6e;else{if(/rank/i['test'](_0x4d2d13))_0x26cded['rc']=_0x4afc6e;else{if(!_0x4fa80e[_0x222eb6(0x15c)](_0x4d2d13))_0x26cded[_0x222eb6(0x183)][_0x222eb6(0x177)]({'n':_0x235ec0(_0x4d2d13),'j':_0x4afc6e,'mx':_0x15eb15(_0x4d2d13)});}}}}_0x26cded[_0x222eb6(0x183)]['sort']((_0x2abd8c,_0x272f79)=>_0x180b55(_0x2abd8c['n'])-_0x180b55(_0x272f79['n'])||_0x2abd8c['j']-_0x272f79['j']),_0x26cded['subs'][_0x222eb6(0x17e)]&&(_0x26cded['fa']=/^F/i[_0x222eb6(0x15c)](_0x26cded['k']),_0x4f9a3f[_0x222eb6(0x177)](_0x26cded));});if(!_0x4f9a3f['length'])throw new Error(_0x492a5b(0x149));const _0x29ebdb=_0xab99d3=>{const _0x5719b8=_0xb82983(_0xab99d3);return/^([A-E][12+]?|AB|F)$/['test'](_0x5719b8)?_0x5719b8:'-';},_0x268262=[];for(const _0x130a95 of _0x4357de[_0x492a5b(0x16e)](_0x576cd4+_0x47c22e)){if(!_0x130a95||!_0xd78532(_0x130a95[_0x26e921]))continue;if(_0x42dac8>=0x0&&(_0xd78532(_0x130a95[_0x42dac8])===''||isNaN(_0xd78532(_0x130a95[_0x42dac8]))))continue;const _0x4c719b=_0x13c67c>=0x0?_0xd78532(_0x130a95[_0x13c67c])['replace'](/^class\s*/i,''):'',_0x144193=_0x50be06>=0x0?_0xd78532(_0x130a95[_0x50be06]):'',_0x429938={'name':_0xd78532(_0x130a95[_0x26e921]),'c':_0x4c719b,'cls':_0x13c67c>=0x0?_0x4c719b?_0x4c719b+(_0x144193?'-'+_0x144193:''):_0x144193:_0x144193,'sec':_0x144193,'roll':_0x42dac8>=0x0?_0xd78532(_0x130a95[_0x42dac8]):'','father':_0x1e6cc8>=0x0?_0xd78532(_0x130a95[_0x1e6cc8]):'','apaar':_0x232c55>=0x0?_0xd78532(_0x130a95[_0x232c55]):'','ph':_0x53cdaf>=0x0?_0xd78532(_0x130a95[_0x53cdaf])['replace'](/\D/g,''):'','gen':_0x1008ba>=0x0?_0xd78532(_0x130a95[_0x1008ba])['toUpperCase']()[_0x492a5b(0x18b)](0x0):'','dob':_0xca00ba>=0x0?_0xd78532(_0x130a95[_0xca00ba]):'','ex':{}};_0x4f9a3f[_0x492a5b(0x174)](_0x20aec9=>{const _0x2e22e4=_0x492a5b;let _0xc0242a=_0x20aec9[_0x2e22e4(0x183)]['map'](_0x198e80=>({'n':_0x198e80['n'],'m':_0x183838(_0x130a95[_0x198e80['j']]),'g':_0x29ebdb(_0x130a95[_0x198e80['j']+0x1]),'mx':_0x198e80['mx']}));if(!_0xc0242a['some'](_0x411989=>_0x411989['m']==='AB'||_0x107e3f(_0x411989['m'])&&_0x411989['m']>0x0))return;_0xc0242a=_0xc0242a[_0x2e22e4(0x14f)](_0x456168=>_0x456168['m']!=='-'||_0x456168['g']!=='-');let _0x910bed=_0x20aec9['tc']>=0x0?_0x183838(_0x130a95[_0x20aec9['tc']]):'-';if(!_0x107e3f(_0x910bed)){const _0x47ad99=_0xc0242a[_0x2e22e4(0x14f)](_0x178b14=>_0x107e3f(_0x178b14['m']));_0x910bed=_0x47ad99[_0x2e22e4(0x17e)]?_0x47ad99[_0x2e22e4(0x190)]((_0x1d0627,_0x483dbe)=>_0x1d0627+_0x483dbe['m'],0x0):_0xc0242a[_0x2e22e4(0x165)](_0xf9bfcf=>_0xf9bfcf['m']==='AB')?'AB':'-';}const _0x21d506=_0xc0242a[_0x2e22e4(0x190)]((_0x3ca528,_0x47e894)=>_0x3ca528+(_0x47e894['mx']||0x0),0x0)||_0x20aec9[_0x2e22e4(0x145)];_0x429938['ex'][_0x20aec9['k']]={'subs':_0xc0242a,'tm':_0x910bed,'tmax':_0x21d506,'tg':_0x20aec9['tc']>=0x0?_0x29ebdb(_0x130a95[_0x20aec9['tc']+0x1]):'-','res':_0x20aec9['sc']>=0x0?_0xd78532(_0x130a95[_0x20aec9['sc']])[_0x2e22e4(0x189)]()['replace'](/^OK$/,''):'','rk':_0x20aec9['rc']>=0x0?_0x183838(_0x130a95[_0x20aec9['rc']]):'-'};});if(_0xfa42e2){const _0x35d435=_0xfa42e2['ms']['map'](_0x32bbfe=>({'m':_0x32bbfe['m'],'wd':_0x32bbfe['wd'],'at':_0x183838(_0x130a95[_0x32bbfe['j']])}))[_0x492a5b(0x14f)](_0x431133=>_0x107e3f(_0x431133['at']));if(_0x35d435[_0x492a5b(0x17e)]){const _0x21414b=_0x35d435[_0x492a5b(0x190)]((_0x1e8e71,_0x530d74)=>_0x1e8e71+_0x530d74['at'],0x0),_0x2c62e9=_0x35d435[_0x492a5b(0x190)]((_0x121746,_0x8b5c4a)=>_0x121746+_0x8b5c4a['wd'],0x0);_0x429938[_0x492a5b(0x14a)]={'ms':_0x35d435,'ta':_0x21414b,'tw':_0x2c62e9||_0xfa42e2['tw']||0x0};}else{if(_0xfa42e2['tc']>=0x0&&_0x107e3f(_0x183838(_0x130a95[_0xfa42e2['tc']])))_0x429938[_0x492a5b(0x14a)]={'ms':[],'ta':_0x183838(_0x130a95[_0xfa42e2['tc']]),'tw':_0xfa42e2['tw']||0x0};}}_0x268262['push'](_0x429938);}if(!_0x268262[_0x492a5b(0x17e)])throw new Error(_0x492a5b(0x140));const _0x543caa=(_0x5a71a8,_0x3e8b41)=>_0x13c67c<0x0||_0x5a71a8['c']===_0x3e8b41['c'];if(_0x13c67c>=0x0)_0x268262[_0x492a5b(0x174)](_0x28ec02=>{_0x28ec02['cn']=_0x268262['filter'](_0x3c62fb=>_0x3c62fb['c']===_0x28ec02['c'])['length'];});_0x4f9a3f[_0x492a5b(0x174)](_0x3339e1=>{const _0x4b0532=_0x492a5b;_0x268262[_0x4b0532(0x174)](_0x131114=>{const _0x58c0ed=_0x4b0532,_0x6041f5=_0x131114['ex'][_0x3339e1['k']];if(_0x6041f5&&!_0x107e3f(_0x6041f5['rk'])&&_0x107e3f(_0x6041f5['tm']))_0x6041f5['rk']=0x1+_0x268262[_0x58c0ed(0x14f)](_0x13e524=>_0x543caa(_0x131114,_0x13e524)&&_0x13e524['ex'][_0x3339e1['k']]&&_0x107e3f(_0x13e524['ex'][_0x3339e1['k']]['tm'])&&_0x13e524['ex'][_0x3339e1['k']]['tm']>_0x6041f5['tm'])[_0x58c0ed(0x17e)];});});const _0x44af7d=_0x4f9a3f[_0x492a5b(0x14f)](_0x4cfe95=>_0x268262[_0x492a5b(0x168)](_0x18681d=>_0x18681d['ex'][_0x4cfe95['k']])),_0x1d1d62=_0x268262[_0x492a5b(0x18e)](_0x4610eb=>Object[_0x492a5b(0x18a)](_0x4610eb['ex'])[_0x492a5b(0x18e)](_0x27b62f=>_0x27b62f[_0x492a5b(0x183)][_0x492a5b(0x18f)](_0x5dfbbd=>_0x5dfbbd['g']))),_0x3def55=_0x1d1d62[_0x492a5b(0x168)](_0x4a416b=>/\+/[_0x492a5b(0x15c)](_0x4a416b))||_0x44af7d[_0x492a5b(0x168)](_0x409e7e=>_0x409e7e[_0x492a5b(0x183)][_0x492a5b(0x168)](_0xa3d182=>/evs/i[_0x492a5b(0x15c)](_0xa3d182['n'])))?'P':'HS';window[_0x492a5b(0x17a)]=_0x3def55;const _0x1c3f2d=_0x13c67c>=0x0?[...new Set(_0x268262['map'](_0x26e716=>_0x26e716['c']))][_0x492a5b(0x180)]((_0x1ad897,_0x1f8241)=>(parseFloat(_0x1ad897)||0x63)-(parseFloat(_0x1f8241)||0x63)||String(_0x1ad897)['localeCompare'](_0x1f8241)):[];return{'stu':_0x268262,'ex':_0x44af7d,'meta':{'scale':_0x3def55,'model':_0x44af7d[_0x492a5b(0x168)](_0x517eb4=>_0x517eb4['subs'][_0x492a5b(0x168)](_0x19602d=>_0x19602d['mx'])),'hasCls':_0x13c67c>=0x0,'classes':_0x1c3f2d}};}const _0xa1a95d=[_0xb1f9fc(0x15a),_0xb1f9fc(0x16c),_0xb1f9fc(0x17d),_0xb1f9fc(0x158),_0xb1f9fc(0x18d),_0xb1f9fc(0x164),'PRE-FINAL'];function _0xc0ce2e(_0x2bb73c,_0x122791){const _0x3b5383=_0xb1f9fc,_0x40fa3f=window['XLSX'],_0xde0495=[];_0x122791[_0x3b5383(0x174)](_0x455b9f=>{const _0x5750d6=_0x3b5383,_0x1b331d=String(_0x455b9f)[_0x5750d6(0x16d)](/\d+/)[0x0];try{const _0x189790=_0x4fe03f(_0x40fa3f[_0x5750d6(0x143)][_0x5750d6(0x161)](_0x2bb73c[_0x5750d6(0x159)][_0x455b9f],{'header':0x1,'defval':null}));if(_0x189790[_0x5750d6(0x17b)][_0x5750d6(0x17e)])_0xde0495[_0x5750d6(0x177)]({'c':_0x1b331d,'r':_0x189790});}catch(_0x45e70e){}});if(!_0xde0495[_0x3b5383(0x17e)])throw new Error('No\x20student\x20names\x20found.\x20Type\x20the\x20names\x20in\x20the\x20Class\x20tabs,\x20or\x20make\x20the\x20sheet\x20from\x20your\x20UDISE+\x20list.');const _0x362260=[],_0x2c02a3={},_0x5be55c=[];_0xde0495['forEach'](({c:_0x24c100,r:_0x3f3230})=>{const _0x4d601c=_0x3b5383,_0x1bc86a=_0x26aea3=>{const _0x31828b=parseFloat(_0x26aea3);return isNaN(_0x31828b)?0x3b9aca00:_0x31828b;};_0x3f3230[_0x4d601c(0x17b)][_0x4d601c(0x180)]((_0x2f9a21,_0x23ee35)=>_0x1bc86a(_0x2f9a21[_0x4d601c(0x142)])-_0x1bc86a(_0x23ee35[_0x4d601c(0x142)])),_0x3f3230[_0x4d601c(0x17b)][_0x4d601c(0x174)](_0x5dd6c6=>{const _0x4c3031=_0x4d601c;_0x5dd6c6['c']=_0x24c100,_0x5dd6c6[_0x4c3031(0x154)]=_0x24c100+(_0x5dd6c6[_0x4c3031(0x14d)]?'-'+_0x5dd6c6[_0x4c3031(0x14d)]:''),_0x5dd6c6['scale']=_0x3f3230[_0x4c3031(0x175)][_0x4c3031(0x172)],_0x5dd6c6['cn']=_0x3f3230[_0x4c3031(0x17b)][_0x4c3031(0x17e)],_0x362260[_0x4c3031(0x177)](_0x5dd6c6);}),_0x2c02a3[_0x24c100]=_0x3f3230['ex'],_0x3f3230['ex'][_0x4d601c(0x174)](_0x4e4e99=>{const _0x4e25f8=_0x4d601c;let _0x4a2ea3=_0x5be55c[_0x4e25f8(0x152)](_0x2f7d5a=>_0x2f7d5a['k']===_0x4e4e99['k']);!_0x4a2ea3&&(_0x4a2ea3=Object[_0x4e25f8(0x181)]({},_0x4e4e99,{'subs':[]}),_0x5be55c[_0x4e25f8(0x177)](_0x4a2ea3)),_0x4e4e99[_0x4e25f8(0x183)][_0x4e25f8(0x174)](_0x41f4c6=>{const _0x495fb8=_0x4e25f8;if(!_0x4a2ea3[_0x495fb8(0x183)][_0x495fb8(0x168)](_0x50c4d2=>_0x50c4d2['n']===_0x41f4c6['n']))_0x4a2ea3[_0x495fb8(0x183)][_0x495fb8(0x177)](Object[_0x495fb8(0x181)]({},_0x41f4c6));});});}),_0x5be55c[_0x3b5383(0x180)]((_0x12f0c8,_0x1db079)=>(_0xa1a95d[_0x3b5383(0x188)](_0x12f0c8['k'])+0x1||0x63)-(_0xa1a95d[_0x3b5383(0x188)](_0x1db079['k'])+0x1||0x63));const _0x10fa41=_0xde0495[_0x3b5383(0x18f)](_0x51c0ce=>_0x51c0ce['c']),_0x35e6da=[...new Set(_0xde0495[_0x3b5383(0x18f)](_0x401d8f=>_0x401d8f['r'][_0x3b5383(0x175)][_0x3b5383(0x172)]))],_0x41d4e6=_0x2bb73c[_0x3b5383(0x159)][_0x3b5383(0x155)],_0xd45396=_0x41d4e6&&_0x41d4e6['A2']?_0xd78532(_0x41d4e6['A2']['v']):'';return window[_0x3b5383(0x192)]=_0x10fa41[_0x3b5383(0x17e)]===0x1?_0x10fa41[0x0]:'',{'stu':_0x362260,'ex':_0x5be55c,'meta':{'scale':_0x35e6da[_0x3b5383(0x17e)]===0x1?_0x35e6da[0x0]:_0x3b5383(0x187),'model':_0xde0495[_0x3b5383(0x168)](_0x2e37f5=>_0x2e37f5['r'][_0x3b5383(0x175)]['model']),'hasCls':!![],'classes':_0x10fa41,'exBy':_0x2c02a3,'cls':_0x10fa41[_0x3b5383(0x157)](',\x20'),'school':/type your school/i[_0x3b5383(0x15c)](_0xd45396)?'':_0xd45396}};}function _0x40376a(_0x1ba566){const _0x5d33dc=_0xb1f9fc,_0x1b5ebd=window[_0x5d33dc(0x162)],_0x4932f2=_0x1ba566[_0x5d33dc(0x14c)][_0x5d33dc(0x14f)](_0x81b36d=>/^class\s*\d{1,2}$/i[_0x5d33dc(0x15c)](String(_0x81b36d)[_0x5d33dc(0x17f)]()));if(_0x4932f2[_0x5d33dc(0x17e)])return _0xc0ce2e(_0x1ba566,_0x4932f2);const _0x4b5950=_0x1ba566[_0x5d33dc(0x14c)]['slice']()[_0x5d33dc(0x180)]((_0x5390fd,_0x5b2349)=>(/^data$/i[_0x5d33dc(0x15c)](_0x5b2349)?0x1:0x0)-(/^data$/i[_0x5d33dc(0x15c)](_0x5390fd)?0x1:0x0));let _0x2f0282=null,_0x4ae627=null;for(const _0x4f894c of _0x4b5950){try{_0x2f0282=_0x4fe03f(_0x1b5ebd[_0x5d33dc(0x143)][_0x5d33dc(0x161)](_0x1ba566[_0x5d33dc(0x159)][_0x4f894c],{'header':0x1,'defval':null}));break;}catch(_0x545dee){_0x4ae627=_0x4ae627||_0x545dee;}}if(!_0x2f0282)throw _0x4ae627||new Error(_0x5d33dc(0x163));const _0x20b21c=_0x1ba566[_0x5d33dc(0x159)]['RANK\x20LIST'],_0x54f148=_0x20b21c&&_0x20b21c['I1']?_0xd78532(_0x20b21c['I1']['v']):'',_0x58d3e6=_0x20b21c&&_0x20b21c['A2']?_0xd78532(_0x20b21c['A2']['v']):'';_0x2f0282[_0x5d33dc(0x175)][_0x5d33dc(0x171)]=/type your school/i['test'](_0x58d3e6)?'':_0x58d3e6;if(_0x2f0282[_0x5d33dc(0x175)][_0x5d33dc(0x15e)]&&_0x2f0282[_0x5d33dc(0x175)][_0x5d33dc(0x18c)]['some'](_0x4cf09d=>_0x4cf09d))_0x2f0282['stu'][_0x5d33dc(0x174)](_0x1b3591=>{const _0x3e1584=_0x5d33dc;!_0x1b3591['c']&&_0x54f148&&(_0x1b3591['c']=_0x54f148,_0x1b3591[_0x3e1584(0x154)]=_0x54f148+(_0x1b3591[_0x3e1584(0x14d)]?'-'+_0x1b3591[_0x3e1584(0x14d)]:''));}),_0x2f0282[_0x5d33dc(0x175)][_0x5d33dc(0x18c)]=[...new Set(_0x2f0282[_0x5d33dc(0x17b)][_0x5d33dc(0x18f)](_0x414719=>_0x414719['c']))][_0x5d33dc(0x180)]((_0x15d55a,_0xb73653)=>(parseFloat(_0x15d55a)||0x63)-(parseFloat(_0xb73653)||0x63)),_0x2f0282['meta'][_0x5d33dc(0x154)]=_0x2f0282['meta'][_0x5d33dc(0x18c)][_0x5d33dc(0x157)](',\x20'),_0x2f0282[_0x5d33dc(0x17b)][_0x5d33dc(0x174)](_0x1cabd=>{const _0xf5f6d4=_0x5d33dc;_0x1cabd['cn']=_0x2f0282[_0xf5f6d4(0x17b)]['filter'](_0x3aa958=>_0x3aa958['c']===_0x1cabd['c'])[_0xf5f6d4(0x17e)];}),window[_0x5d33dc(0x192)]=_0x2f0282[_0x5d33dc(0x175)][_0x5d33dc(0x18c)][_0x5d33dc(0x17e)]===0x1?_0x2f0282['meta'][_0x5d33dc(0x18c)][0x0]:'';else{_0x2f0282['meta'][_0x5d33dc(0x154)]=_0x54f148,window[_0x5d33dc(0x192)]=_0x54f148;if(_0x54f148)_0x2f0282['stu'][_0x5d33dc(0x174)](_0x2762be=>{const _0x14ed2b=_0x5d33dc;_0x2762be['c']=_0x54f148,_0x2762be['cls']=_0x54f148+(_0x2762be[_0x14ed2b(0x14d)]?'-'+_0x2762be[_0x14ed2b(0x14d)]:'');});_0x2f0282[_0x5d33dc(0x175)][_0x5d33dc(0x18c)]=_0x54f148?[_0x54f148]:[],_0x2f0282['meta']['hasCls']=![];if(_0x2f0282[_0x5d33dc(0x17b)][_0x5d33dc(0x168)](_0x5223aa=>_0x5223aa['cn']))_0x2f0282[_0x5d33dc(0x17b)][_0x5d33dc(0x174)](_0x3c6683=>{delete _0x3c6683['cn'];});}return _0x2f0282;}const _0x4b1f71={'A1':0xa,'A2':0x9,'B1':0x8,'B2':0x7,'C1':0x6,'C2':0x5,'D1':0x4,'D2':0x3,'A+':0xa,'A':8.5,'B+':0x7,'B':5.5,'C':0x4};function _0x5babfb(_0x75525,_0xea9ad8,_0x29b396){const _0x526b1e=_0xb1f9fc;if(!_0x107e3f(_0x75525))return'';const _0x28ff10=_0x29b396!=='en';if(_0x75525===0x1)return _0x28ff10?_0x526b1e(0x169):'First\x20in\x20the\x20class,\x20congratulations!\x20Keep\x20it\x20up.';if(_0x75525<=0x3)return _0x28ff10?_0x526b1e(0x147)+_0x75525+_0x526b1e(0x156):_0x526b1e(0x160)+_0x75525+'\x20in\x20the\x20class.\x20The\x20first\x20place\x20is\x20within\x20reach.';if(_0x75525<=0x5)return _0x28ff10?_0x526b1e(0x147)+_0x75525+_0x526b1e(0x150):_0x526b1e(0x160)+_0x75525+_0x526b1e(0x16a);if(_0x75525<=0xa)return _0x28ff10?_0x526b1e(0x147)+_0x75525+_0x526b1e(0x146):_0x526b1e(0x160)+_0x75525+_0x526b1e(0x148);return _0x28ff10?_0x526b1e(0x147)+_0x75525+'వ\x20స్థానం'+(_0xea9ad8?'\x20('+_0xea9ad8+_0x526b1e(0x170):'')+_0x526b1e(0x14e):'Rank\x20'+_0x75525+(_0xea9ad8?_0x526b1e(0x184)+_0xea9ad8:'')+'.\x20With\x20effort\x20you\x20can\x20reach\x20the\x20top\x2010.';}function _0x22d9cd(_0x2a0f68){const _0x1611b0=_0xb1f9fc,_0x3436b4=_0x40376a(_0x2a0f68),_0x21efd9=new URLSearchParams(location[_0x1611b0(0x178)]),_0x511086=_0x21efd9['get'](_0x1611b0(0x154)),_0x6c9106=_0x21efd9['get']('sec');if(!_0x511086||!/(report-card|progress-card|rank-sheets|subject-analysis)\.html/[_0x1611b0(0x15c)](location[_0x1611b0(0x16f)]))return _0x3436b4;const _0x283020=_0x3436b4[_0x1611b0(0x17b)][_0x1611b0(0x14f)](_0x5dda10=>String(_0x5dda10['c'])===_0x511086&&(!_0x6c9106||String(_0x5dda10[_0x1611b0(0x14d)])[_0x1611b0(0x189)]()===_0x6c9106['toUpperCase']()));if(!_0x283020[_0x1611b0(0x17e)])return _0x3436b4;return _0x3436b4['stu']=_0x283020,_0x3436b4[_0x1611b0(0x175)][_0x1611b0(0x18c)]=[_0x511086],_0x3436b4[_0x1611b0(0x175)][_0x1611b0(0x154)]=_0x511086,_0x3436b4[_0x1611b0(0x175)][_0x1611b0(0x151)]={'c':_0x511086,'sec':_0x6c9106||''},window[_0x1611b0(0x192)]=_0x511086,_0x3436b4;}window[_0xb1f9fc(0x15d)]={'parse':_0x4fe03f,'fromWorkbook':_0x22d9cd,'fromWorkbookAll':_0x40376a,'GP':_0x4b1f71,'rankLine':_0x5babfb,'cl':_0xd78532,'mk':_0x183838};}()));
+/* Smart School AI Tools — shared marks-sheet reader.
+   Reads the class-wise model sheets (Classes 1-5, 6-7, 8-9, 10) and older sheets.
+   Returns {stu, ex, meta} in the format every tool already uses. */
+(function () {
+  const cl = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  const isN = v => typeof v === 'number';
+  function mk(v) { if (typeof v === 'number') return v; const t = cl(v); if (/^(ab|a|absent)$/i.test(t)) return 'AB'; return t !== '' && !isNaN(t) ? +t : '-'; }
+  const gr = v => cl(v).toUpperCase() || '-';
+  const MON = /^(jan|feb|mar(?!k)|apr|may|jun|jul|aug|sep|oct|nov|dec|జన|ఫిబ్ర|మార్చి|ఏప్రి|మే|జూన్|జూలై|జులై|ఆగ|సెప్టె|అక్టో|నవం|డిసెం)/i;
+  const NOSUB = /^(grade|grades|grd|gr|gpa|%|percent(age)?|గ్రేడ్|గ్రేడు)\.?$/i;
+  // helper / combined columns that are NOT subjects
+  const SKIP = /^(fails?|key|ukey|failed\s*subjects?|att\s*%)$|ps\s*\+\s*bs|\(ps\s*\+\s*bs\)/i;
+  const SORD = [/tel|తెలుగు/i, /hin|హిందీ/i, /eng|ఇంగ్లీ|ఆంగ్ల/i, /mat|గణిత|లెక్క/i, /phy|^p\.?\s?s\b|భౌతిక/i, /bio|^b\.?\s?s\b|^n\.?\s?s\b|జీవ/i, /^g\.?\s?s\b|gen\.?\s*sci/i, /evs|environ/i, /soc|^s\.?\s?s\b|సాంఘిక/i, /sci|సైన్స్/i];
+  const sord = n => { const i = SORD.findIndex(r => r.test(String(n).trim())); return i < 0 ? 99 : i; };
+  const wdOf = v => { const m = cl(v).match(/(\d+)/); const n = m ? +m[1] : 0; return n > 0 && n <= 31 ? n : 0; };
+  const monName = v => cl(v).replace(/[\s\-:(\/]*\d+.*$/, '').replace(/[\s\-:(]+$/, '') || cl(v);
+  const maxOf = t => { const m = cl(t).match(/\(\s*\/\s*(\d+)/); return m ? +m[1] : 0; };
+  const subName = t => { let s = cl(t); for (let i = 0; i < 3; i++) s = s.replace(/\s*\([^)]*\)\s*$/, ''); return s.trim() || cl(t); };
+
+  function parse(rows) {
+    const h = rows.findIndex(r => r && r.some(c => /student\s*name/i.test(cl(c))));
+    if (h < 0) throw new Error('Required column "STUDENT NAME" was not found. Check that the header rows are intact.');
+    const r0 = rows[h], r1 = rows[h + 1] || [];
+    const col = re => r0.findIndex(c => re.test(cl(c)));
+    const cN = col(/student\s*name/i), cK = col(/^(class|cls|std|standard|తరగతి)\.?$/i), cS = col(/^(section|sec)\.?$/i), cC = cK >= 0 ? cS : col(/section|class/i), cR = col(/^s\.?\s*no|roll/i), cF = col(/father/i), cG = col(/gender|sex/i),
+      cA = (re => { let i = col(re); if (i < 0) i = r1.findIndex(c => re.test(cl(c))); return i; })(/child\s*[_\-.]?\s*(id|info|no)|childid|apaa?r|అపార|చైల్డ్|student\s*id|^pen(\s*no)?$|^uid/i),
+      cP = col(/phone|mobile|cell|whats|ఫోన్/i), cD = col(/^dob|date\s*of\s*birth/i);
+    const isData = r => r && cl(r[cN]) !== '' && !/student\s*name/i.test(cl(r[cN])) && (cR < 0 || cl(r[cR]) !== '' && !isNaN(cl(r[cR])));
+    const hd = isData(rows[h + 2]) ? 2 : 3, r2 = hd === 3 ? (rows[h + 2] || []) : [];
+    // model sheets: one row with each month's working days, typed once for all students
+    const wdRow = rows.slice(h + 1, h + 5).find(r => r && r.some(c => /working\s*days/i.test(cl(c)))) || [];
+    const W = Math.max(r0.length, r1.length, r2.length);
+    const b0 = Math.max(cN, cF, cG, col(/mother/i)), base = Math.max(b0, ...[cA, cP, cD, cC, cK].filter(x => x > b0 && x <= b0 + 5));
+    const AC = new Set(), am = []; [cA, cP, cD, cC, cK, cG].forEach(x => { if (x >= 0) AC.add(x); }); let atT = -1, atW = 0, atS = -1;
+    for (let i = base + 1; i < W; i++) {
+      const a0 = cl(r0[i]), a1 = cl(r1[i]);
+      if (/attend|హాజరు/i.test(a0)) { atS = i; atW = atW || wdOf(a0.replace(/attend\S*/i, '')); }
+      const lab = MON.test(a1) ? a1 : MON.test(a0) ? a0 : ''; if (!lab) continue;
+      const wd = wdOf(lab) || wdOf(wdRow[i]) || (lab === a0 ? wdOf(r1[i]) || wdOf(r2[i]) : wdOf(r2[i]));
+      am.push({ m: monName(lab), j: i, wd }); AC.add(i);
+    }
+    if (am.length) {
+      const last = am[am.length - 1].j, first = am[0].j;
+      for (let i = last + 1; i <= Math.min(last + 3, W - 1); i++) {
+        const t = cl(r1[i]) + ' ' + cl(r0[i]);
+        if (/total|మొత్తం/i.test(t) && atT < 0) { atT = i; atW = atW || wdOf(wdRow[i]) || wdOf(r2[i]) || wdOf(cl(r1[i]).replace(/total/i, '')); }
+        if (/total|మొత్తం|att\s*%|%/i.test(t)) AC.add(i);
+      }
+      if (atS >= 0 && atS < first) for (let i = atS; i < first; i++) AC.add(i);
+    }
+    const st = [];
+    for (let i = base + 1; i < W; i++) if (cl(r0[i]) && !AC.has(i)) st.push(i);
+    const ex = []; let att = am.length ? { ms: am, tc: atT, tw: atW } : null;
+    st.forEach((s, k) => {
+      let e = st[k + 1] || W; for (let j = s; j < e; j++) if (AC.has(j)) { e = j; break; }
+      const lab = cl(r0[s]);
+      if (/attend|హాజరు/i.test(lab) && !att) {
+        const ms = []; let tc = -1, tw = wdOf(lab.replace(/attend\S*/i, ''));
+        for (let j = s; j < e; j++) { const t = cl(r1[j]); if (/total/i.test(t)) { tc = j; tw = tw || wdOf(t.replace(/total/i, '')); } else if (t) ms.push({ m: monName(t), j, wd: wdOf(t) || wdOf(r2[j]) }); }
+        att = { ms, tc, tw }; return;
+      }
+      if (/attend|హాజరు/i.test(lab)) return;
+      const b = { k: (lab.match(/\(([^)]+)\)\s*$/) || lab.match(/\(([^)]+)\)/) || [0, lab])[1].trim().toUpperCase().replace(/\s*EXAM(INATION)?S?$/, '') || lab.toUpperCase(), name: lab.replace(/\s*\([^)]*\)\s*$/, ''), subs: [], tc: -1, rc: -1, sc: -1, tmax: 0 };
+      for (let j = s; j < e; j++) {
+        const t = cl(r1[j]); if (!t) continue;
+        if (SKIP.test(t)) continue;
+        if (/^total/i.test(t)) { b.tc = j; b.tmax = maxOf(t); }
+        else if (/result/i.test(t)) b.sc = j;
+        else if (/rank/i.test(t)) b.rc = j;
+        else if (!NOSUB.test(t)) b.subs.push({ n: subName(t), j, mx: maxOf(t) });
+      }
+      b.subs.sort((x, y) => sord(x.n) - sord(y.n) || x.j - y.j);
+      if (b.subs.length) { b.fa = /^F/i.test(b.k); ex.push(b); }
+    });
+    if (!ex.length) throw new Error('No exam columns found. Exam names (e.g. FA-1, SA-1) must be in the first header row above the subject names.');
+    const gv = v => { const g = gr(v); return /^([A-E][12+]?|AB|F)$/.test(g) ? g : '-'; };
+    const stu = [];
+    for (const r of rows.slice(h + hd)) {
+      if (!r || !cl(r[cN])) continue; if (cR >= 0 && (cl(r[cR]) === '' || isNaN(cl(r[cR])))) continue;
+      const k0 = cK >= 0 ? cl(r[cK]).replace(/^class\s*/i, '') : '', s0 = cC >= 0 ? cl(r[cC]) : '';
+      const s = { name: cl(r[cN]), c: k0, cls: cK >= 0 ? (k0 ? k0 + (s0 ? '-' + s0 : '') : s0) : s0, sec: s0, roll: cR >= 0 ? cl(r[cR]) : '', father: cF >= 0 ? cl(r[cF]) : '', apaar: cA >= 0 ? cl(r[cA]) : '',
+        ph: cP >= 0 ? cl(r[cP]).replace(/\D/g, '') : '', gen: cG >= 0 ? cl(r[cG]).toUpperCase().charAt(0) : '', dob: cD >= 0 ? cl(r[cD]) : '', ex: {} };
+      ex.forEach(b => {
+        let subs = b.subs.map(x => ({ n: x.n, m: mk(r[x.j]), g: gv(r[x.j + 1]), mx: x.mx }));
+        if (!subs.some(x => x.m === 'AB' || isN(x.m) && x.m > 0)) return;
+        subs = subs.filter(x => x.m !== '-' || x.g !== '-');           // e.g. EVS left blank for Classes 1 & 2
+        // AB in a subject = fail in that subject (D2 / C); grade column already says so
+        let tm = b.tc >= 0 ? mk(r[b.tc]) : '-';
+        if (!isN(tm)) { const v = subs.filter(x => isN(x.m)); tm = v.length ? v.reduce((a, x) => a + x.m, 0) : subs.every(x => x.m === 'AB') ? 'AB' : '-'; }
+        const tmax = subs.reduce((a, x) => a + (x.mx || 0), 0) || b.tmax;
+        s.ex[b.k] = { subs, tm, tmax, tg: b.tc >= 0 ? gv(r[b.tc + 1]) : '-', res: b.sc >= 0 ? cl(r[b.sc]).toUpperCase().replace(/^OK$/, '') : '', rk: b.rc >= 0 ? mk(r[b.rc]) : '-' };
+      });
+      if (att) {
+        const ms = att.ms.map(x => ({ m: x.m, wd: x.wd, at: mk(r[x.j]) })).filter(x => isN(x.at));
+        if (ms.length) { const ta = ms.reduce((a, x) => a + x.at, 0), sw = ms.reduce((a, x) => a + x.wd, 0); s.att = { ms, ta, tw: sw || att.tw || 0 }; }
+        else if (att.tc >= 0 && isN(mk(r[att.tc]))) s.att = { ms: [], ta: mk(r[att.tc]), tw: att.tw || 0 };
+      }
+      stu.push(s);
+    }
+    if (!stu.length) throw new Error('No student rows found below the header.');
+    const same = (a, o) => cK < 0 || a.c === o.c;
+    if (cK >= 0) stu.forEach(s => { s.cn = stu.filter(o => o.c === s.c).length; });
+    ex.forEach(b => { stu.forEach(s => { const e = s.ex[b.k]; if (e && !isN(e.rk) && isN(e.tm)) e.rk = 1 + stu.filter(o => same(s, o) && o.ex[b.k] && isN(o.ex[b.k].tm) && o.ex[b.k].tm > e.tm).length; }); });
+    const exU = ex.filter(b => stu.some(s => s.ex[b.k]));
+    const anyG = stu.flatMap(s => Object.values(s.ex).flatMap(e => e.subs.map(x => x.g)));
+    const scale = anyG.some(g => /\+/.test(g)) || exU.some(b => b.subs.some(x => /evs/i.test(x.n))) ? 'P' : 'HS';
+    window.SSAT_SCALE = scale;
+    const classes = cK >= 0 ? [...new Set(stu.map(s => s.c))].sort((a, b) => (parseFloat(a) || 99) - (parseFloat(b) || 99) || String(a).localeCompare(b)) : [];
+    return { stu, ex: exU, meta: { scale, model: exU.some(b => b.subs.some(x => x.mx)), hasCls: cK >= 0, classes } };
+  }
+
+  // Whole workbook: prefer the DATA tab; class number comes from the RANK LIST tab (cell I1)
+  // One-file school sheet: a tab per class ("Class 6" …). Each tab is parsed on its own and merged.
+  const EXO = ['FA-1', 'FA-2', 'SA-1', 'FA-3', 'FA-4', 'SA-2', 'PRE-FINAL'];
+  function fromSchoolBook(wb, tabs) {
+    const X = window.XLSX, parts = [];
+    tabs.forEach(n => { const c = String(n).match(/\d+/)[0];
+      try { const r = parse(X.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: null })); if (r.stu.length) parts.push({ c, r }); } catch (e) {} });
+    if (!parts.length) throw new Error('No student names found. Type the names in the Class tabs, or make the sheet from your UDISE+ list.');
+    const stu = [], exBy = {}, ex = [];
+    parts.forEach(({ c, r }) => {
+      const rn = v => { const n = parseFloat(v); return isNaN(n) ? 1e9 : n; };
+      r.stu.sort((a, b) => rn(a.roll) - rn(b.roll));
+      r.stu.forEach(s => { s.c = c; s.cls = c + (s.sec ? '-' + s.sec : ''); s.scale = r.meta.scale; s.cn = r.stu.length; stu.push(s); });
+      exBy[c] = r.ex;
+      r.ex.forEach(b => { let u = ex.find(x => x.k === b.k);
+        if (!u) { u = Object.assign({}, b, { subs: [] }); ex.push(u); }
+        b.subs.forEach(x => { if (!u.subs.some(y => y.n === x.n)) u.subs.push(Object.assign({}, x)); }); });
+    });
+    ex.sort((a, b) => (EXO.indexOf(a.k) + 1 || 99) - (EXO.indexOf(b.k) + 1 || 99));
+    const classes = parts.map(p => p.c), sc = [...new Set(parts.map(p => p.r.meta.scale))];
+    const rl = wb.Sheets['RANK LIST'], school = rl && rl.A2 ? cl(rl.A2.v) : '';
+    window.SSAT_CLS = classes.length === 1 ? classes[0] : '';
+    return { stu, ex, meta: { scale: sc.length === 1 ? sc[0] : 'MIX', model: parts.some(p => p.r.meta.model), hasCls: true, classes, exBy, cls: classes.join(', '),
+      school: /type your school/i.test(school) ? '' : school } };
+  }
+
+  function fromWorkbook(wb) {
+    const X = window.XLSX;
+    const tabs = wb.SheetNames.filter(n => /^class\s*\d{1,2}$/i.test(String(n).trim()));
+    if (tabs.length) return fromSchoolBook(wb, tabs);
+    const names = wb.SheetNames.slice().sort((a, b) => (/^data$/i.test(b) ? 1 : 0) - (/^data$/i.test(a) ? 1 : 0));
+    let res = null, last = null;
+    for (const n of names) { try { res = parse(X.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: null })); break; } catch (e) { last = last || e; } }
+    if (!res) throw last || new Error('No usable sheet found.');
+    const rl = wb.Sheets['RANK LIST'];
+    const cls = rl && rl.I1 ? cl(rl.I1.v) : '';
+    const school = rl && rl.A2 ? cl(rl.A2.v) : '';
+    res.meta.school = /type your school/i.test(school) ? '' : school;
+    if (res.meta.hasCls && res.meta.classes.some(c => c)) {
+      // CLASS column filled: every student carries own class; blanks fall back to the selected class
+      res.stu.forEach(s => { if (!s.c && cls) { s.c = cls; s.cls = cls + (s.sec ? '-' + s.sec : ''); } });
+      res.meta.classes = [...new Set(res.stu.map(s => s.c))].sort((a, b) => (parseFloat(a) || 99) - (parseFloat(b) || 99));
+      res.meta.cls = res.meta.classes.join(', ');
+      res.stu.forEach(s => { s.cn = res.stu.filter(o => o.c === s.c).length; });
+      window.SSAT_CLS = res.meta.classes.length === 1 ? res.meta.classes[0] : '';
+    } else {
+      res.meta.cls = cls; window.SSAT_CLS = cls;
+      if (cls) res.stu.forEach(s => { s.c = cls; s.cls = cls + (s.sec ? '-' + s.sec : ''); });
+      res.meta.classes = cls ? [cls] : []; res.meta.hasCls = false;
+      if (res.stu.some(s => s.cn)) res.stu.forEach(s => { delete s.cn; });
+    }
+    return res;
+  }
+
+  // Grade points so that A1…D2 and A+…C can be compared on one scale
+  const GP = { A1: 10, A2: 9, B1: 8, B2: 7, C1: 6, C2: 5, D1: 4, D2: 3, 'A+': 10, A: 8.5, 'B+': 7, B: 5.5, C: 4 };
+  // ===== honest teacher voice: every sentence follows the child's real numbers =====
+  const gpo = g => (GP[g] != null ? GP[g] : null);
+  function rankLine(rk, n, lang) {
+    if (!isN(rk)) return '';
+    const te = lang !== 'en', p = n ? rk / n : null, of = n ? (te ? ` (${n} మందిలో)` : ` of ${n}`) : '';
+    if (rk === 1) return te ? 'తరగతిలో మొదటి స్థానం సాధించావు, అభినందనలు! ఇదే స్థాయిని కొనసాగించు.' : 'First in the class, congratulations! Keep it up.';
+    if (rk <= 3) return te ? `తరగతిలో ${rk}వ స్థానం${of}. మొదటి స్థానానికి కొంచెం దూరమే; ఇంకొంచెం కృషి చేస్తే చేరవచ్చు.` : `Rank ${rk}${of}. The first place is within reach.`;
+    if (p == null) return te ? `తరగతిలో ${rk}వ స్థానం.` : `Rank ${rk}.`;
+    if (p <= .25) return te ? `తరగతిలో ${rk}వ స్థానం${of}. మంచి స్థానం; బలహీనమైన సబ్జెక్టులపై కొంచెం ఎక్కువ శ్రద్ధ పెడితే ఇంకా పైకి వెళ్లవచ్చు.` : `Rank ${rk}${of}. A good position; a little more attention to the weaker subjects can take you higher.`;
+    if (p <= .6) return te ? `తరగతిలో ${rk}వ స్థానం${of}. మధ్య స్థాయిలో ఉన్నావు; బలహీన సబ్జెక్టులపై రోజూ కొంత సమయం పెడితే ర్యాంకు మెరుగుపడుతుంది.` : `Rank ${rk}${of}. You are in the middle of the class; a little daily time on the weaker subjects will improve your rank.`;
+    if (p <= .85) return te ? `తరగతిలో ${rk}వ స్థానం${of}. తరగతి సగటు కంటే వెనుక ఉన్నావు; క్రమం తప్పకుండా ప్రతిరోజూ చదివితే ముందుకు రావచ్చు.` : `Rank ${rk}${of}. You are behind the class average; studying regularly every day will bring you forward.`;
+    return te ? `తరగతిలో ${rk}వ స్థానం${of}. తరగతిలో చివరి వరుసలో ఉన్నావు. ఇది గమనించాల్సిన విషయం; ఉపాధ్యాయుల సహాయంతో పునాది పాఠాలను మళ్ళీ నేర్చుకుని, రోజూ చదివితే తప్పకుండా మెరుగుపడతావు.` : `Rank ${rk}${of}. You are in the last group of the class. This needs attention; relearn the basics with your teachers' help and study daily, and you will improve.`;
+  }
+  function rankTrend(fk, fr, lk, lr, n, lang) {
+    const te = lang !== 'en', d = fr - lr, sig = Math.max(3, Math.round((n || 30) * .1));
+    if (d >= sig) return te ? `${fk} లో ${fr}వ ర్యాంకు నుండి ${lk} లో ${lr}వ ర్యాంకుకు మెరుగయ్యావు. మంచి పురోగతి; ఇదే కొనసాగించు.` : `Your rank improved from ${fr} in ${fk} to ${lr} in ${lk}. Good progress; keep it up.`;
+    if (d > 0) return te ? `ర్యాంకు కొద్దిగా మెరుగుపడింది (${fr} నుండి ${lr}); ఇదే క్రమం కొనసాగించు.` : `Your rank improved slightly (${fr} to ${lr}); keep going the same way.`;
+    if (d === 0) return lr === 1 ? (te ? `${fk} నుండి ${lk} వరకు మొదటి ర్యాంకు నిలబెట్టుకున్నావు, అద్భుతం!` : `You kept the first rank from ${fk} to ${lk}, excellent!`)
+      : (te ? `ర్యాంకు ${lr} వద్ద అలాగే ఉంది; ముందుకు వెళ్లడానికి ఇంకొంచెం కృషి అవసరం.` : `Your rank stayed at ${lr}; a little more effort is needed to move ahead.`);
+    if (d > -sig) return te ? `ర్యాంకు కొద్దిగా తగ్గింది (${fr} నుండి ${lr}); ఏ సబ్జెక్టులో మార్కులు తగ్గాయో చూసుకుని సరిదిద్దుకో.` : `Your rank slipped slightly (${fr} to ${lr}); check which subject lost marks and correct it.`;
+    return te ? `ర్యాంకు ${fr} నుండి ${lr} కి గణనీయంగా తగ్గింది. ఇది హెచ్చరిక సంకేతం: చదివే పద్ధతిని, హాజరును ఒకసారి సమీక్షించుకుని, ఉపాధ్యాయులతో మాట్లాడి మళ్ళీ పైకి రావడానికి ప్రణాళిక వేసుకో. ఇది తప్పకుండా సాధ్యమే.` : `Your rank fell sharply from ${fr} to ${lr}. This is a warning sign: review how you study and how regularly you attend, talk to your teachers, and make a plan to climb back. It is certainly possible.`;
+  }
+  function opening(lang, e, GPm, failN) {
+    const te = lang !== 'en';
+    let g = GPm[e && e.tg];
+    if (g == null && e && isN(e.tm) && e.tmax > 0) { const q = e.tm * 100 / e.tmax; g = q >= 90 ? 10 : q >= 75 ? 8 : q >= 60 ? 6.5 : q >= 50 ? 5.5 : q >= 35 ? 4.5 : 3; }
+    if (g == null && !failN) return '';
+    if (failN || g == null || g < 4.5) return te ? 'ఈ పరీక్షల ఫలితాలు ఆశించినంతగా లేవు. నిజాయితీగా చెప్పాలంటే, ఇప్పుడే శ్రద్ధ పెట్టడం అవసరం. ' : 'The results in these exams are not what they should be. To be honest, attention is needed right now. ';
+    if (g < 6.5) return te ? 'మార్కులు సగటు స్థాయిలోనే ఉన్నాయి; ఇంకా మెరుగుపడాల్సిన అవకాశం ఉంది. ' : 'Marks are at an average level; there is room to improve. ';
+    return te ? 'ఫలితాలు సంతృప్తికరంగా ఉన్నాయి, కానీ ఏ సబ్జెక్టులోనూ ఇంకా ఉన్నత స్థాయి చేరలేదు; క్రమబద్ధమైన సాధనతో ఇంకా పెరుగుతాయి. ' : 'Results are satisfactory, but no subject has reached the top level yet; regular practice will raise them further. ';
+  }
+  function gradeTrend(lang, fk, lk, pg, eg, GPm) {
+    const te = lang !== 'en', d = GPm[eg] - GPm[pg];
+    if (!d || isNaN(d)) return '';
+    if (d >= 2) return te ? `${fk} నుండి ${lk} కి మొత్తం గ్రేడ్ ${pg} నుండి ${eg} కి బాగా మెరుగుపడింది, శభాష్!` : `Your overall grade rose well from ${pg} in ${fk} to ${eg} in ${lk}, well done!`;
+    if (d > 0) return te ? `${fk} నుండి ${lk} కి మొత్తం గ్రేడ్ ${pg} నుండి ${eg} కి కొద్దిగా మెరుగుపడింది.` : `Your overall grade improved a little from ${pg} to ${eg}.`;
+    if (d > -2) return te ? `${fk} తో పోలిస్తే ${lk} లో మొత్తం గ్రేడ్ ${pg} నుండి ${eg} కి కొద్దిగా తగ్గింది; కారణం చూసుకుని సరిదిద్దుకో.` : `Your overall grade slipped a little from ${pg} to ${eg}; find the reason and correct it.`;
+    return te ? `${fk} తో పోలిస్తే ${lk} లో మొత్తం గ్రేడ్ ${pg} నుండి ${eg} కి గణనీయంగా తగ్గింది. ఇది గమనించాల్సిన విషయం; ఏ సబ్జెక్టులు తగ్గించాయో చూసి ప్రణాళికతో సరిదిద్దుకో.` : `Your overall grade fell clearly from ${pg} to ${eg}. This needs attention; see which subjects pulled it down and correct them with a plan.`;
+  }
+  function attVerdict(lang, pc) {
+    const te = lang !== 'en';
+    if (pc >= 90) return te ? 'చాలా మంచి హాజరు! ఇదే క్రమశిక్షణను కొనసాగించు.' : 'Very good attendance! Keep up this discipline.';
+    if (pc >= 75) return te ? 'హాజరు బాగానే ఉంది; 90% పైగా వస్తే పాఠాలు పూర్తిగా అర్థమై మార్కులు ఇంకా పెరుగుతాయి.' : 'Attendance is fine; above 90% you will follow every lesson and score even more.';
+    if (pc >= 60) return te ? 'హాజరు 75% కంటే తక్కువగా ఉంది. తరచుగా బడికి రాకపోతే పాఠాలు తప్పిపోయి చదువులో వెనుకబడతావు. ఇకపై ప్రతిరోజూ తప్పకుండా బడికి రా.' : 'Attendance is below 75%. Missing school means missing lessons and falling behind. Come to school every day from now on.';
+    return te ? 'హాజరు చాలా తక్కువగా ఉంది. ఇంత తక్కువ హాజరుతో చాలా పాఠాలు తప్పిపోతాయి, అది నేరుగా మార్కులను దెబ్బతీస్తుంది. కారణాలేమిటో తల్లిదండ్రులు, ఉపాధ్యాయులు కలిసి మాట్లాడుకుని సరిచేయడం అవసరం.' : 'Attendance is very low. Missing so many days means missing many lessons, and that hurts marks directly. Parents and teachers should talk about the reasons and fix them.';
+  }
+  const V = { rankLine, rankTrend, opening, gradeTrend, attVerdict };
+  // A tool opened from the Home page with &cls= / &sec= shows only that class / section.
+  function pickRes(res) {
+    const q = new URLSearchParams(location.search), c = q.get('cls'), sec = q.get('sec');
+    if (!c || !/(report-card|progress-card|rank-sheets|subject-analysis)\.html/.test(location.pathname)) return res;
+    const keep = res.stu.filter(s => String(s.c) === c && (!sec || String(s.sec).toUpperCase() === sec.toUpperCase()));
+    if (!keep.length) return res;
+    res.stu = keep; res.meta.classes = [c]; res.meta.cls = c; res.meta.picked = { c, sec: sec || '' }; window.SSAT_CLS = c;
+    return res;
+  }
+  function fromWorkbookPicked(wb) { return pickRes(fromWorkbook(wb)); }
+
+  /* ---- Read the Excel file ONCE, keep the result on this phone, and let every tool reuse it ----
+     Same device only (IndexedDB, next to the file itself); nothing is sent anywhere.
+     PV must be changed whenever the reading rules above change, so an old saved result is never reused. */
+  const PV = '2026-11-26a';
+  function hashBuf(buf) {
+    const u = new Uint8Array(buf); let h = 2166136261 >>> 0;
+    for (let i = 0; i < u.length; i++) { h ^= u[i]; h = Math.imul(h, 16777619) >>> 0; }
+    return u.length + ':' + h;
+  }
+  function idbOpen() {
+    return new Promise((ok, no) => { try { const r = indexedDB.open('ssat', 1); r.onupgradeneeded = () => { r.result.createObjectStore('files'); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } });
+  }
+  async function cacheGet() {
+    try { const d = await idbOpen(); return await new Promise(ok => { const g = d.transaction('files', 'readonly').objectStore('files').get('parsed'); g.onsuccess = () => ok(g.result || null); g.onerror = () => ok(null); }); } catch (e) { return null; }
+  }
+  async function cachePut(v) {
+    try { const d = await idbOpen(); await new Promise(ok => { const t = d.transaction('files', 'readwrite'); t.objectStore('files').put(v, 'parsed'); t.oncomplete = ok; t.onerror = ok; t.onabort = ok; }); } catch (e) {}
+  }
+  function needXLSX() {
+    return window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/xlsx.full.min.js'; s.onload = ok; s.onerror = () => no(new Error('The spreadsheet tool did not load. Check the internet connection and reload.')); document.head.appendChild(s); });
+  }
+  async function load(buf) {
+    const h = PV + '|' + hashBuf(buf), c = await cacheGet();
+    let all;
+    if (c && c.h === h && c.res) { all = c.res; window.SSAT_SCALE = c.scale; window.SSAT_CLS = c.cls; }
+    else {
+      await needXLSX();
+      all = fromWorkbook(XLSX.read(buf, { type: 'array' }));
+      if (typeof structuredClone === 'function') { try { cachePut({ h, res: structuredClone(all), scale: window.SSAT_SCALE, cls: window.SSAT_CLS }); } catch (e) {} }
+    }
+    return pickRes(all);
+  }
+  window.SSAT = { parse, fromWorkbook: fromWorkbookPicked, fromWorkbookAll: fromWorkbook, load, GP, rankLine, cl, mk, V };
+
+  /* ---- the big PDF library is loaded only when it is needed (or quietly in idle time), so tools open faster ---- */
+  (function () {
+    const LIB = { html2pdf: 'vendor/html2pdf.bundle.min.js' };
+    Object.keys(LIB).forEach(function (n) {
+      if (n in window) return;
+      let val, syncTried = false, pre = false;
+      function sync() { if (syncTried) return; syncTried = true; try { const x = new XMLHttpRequest(); x.open('GET', LIB[n], false); x.send(); if (x.status === 200 || x.status === 0) (0, eval)(x.responseText); } catch (e) {} }
+      Object.defineProperty(window, n, { configurable: true, get() { if (val === undefined) sync(); return val; }, set(v) { val = v; } });
+      if (/(report-card|progress-card|rank-sheets|subject-analysis)\.html/.test(location.pathname) && !/[#&?]d=/.test(location.hash + '&' + location.search)) {
+        const go = () => { if (val !== undefined || pre || syncTried) return; pre = true; const s = document.createElement('script'); s.src = LIB[n]; document.head.appendChild(s); };
+        addEventListener('load', () => (window.requestIdleCallback || (f => setTimeout(f, 1500)))(go, { timeout: 10000 }));
+      }
+    });
+  })();
+})();
