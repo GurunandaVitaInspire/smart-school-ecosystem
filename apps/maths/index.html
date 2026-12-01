@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Trail</title>
+<meta name="description" content="Math Trail: an interactive, game-based maths journey from the basics to Class 10, in English and Telugu.">
+<meta name="theme-color" content="#FFB627">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/motion.css?v=10">
+<link rel="stylesheet" href="css/rail.css?v=10">
+<link rel="stylesheet" href="css/syllabus.css?v=10">
+<link rel="stylesheet" href="css/fx.css?v=10">
+</head>
+<body>
+<div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="topbar">
+  <a class="logo" href="#/home" aria-label="Math Trail home">
+    <svg viewBox="0 0 32 40" width="26" height="32" aria-hidden="true"><path d="M16 2C8.3 2 3 7.6 3 14.6 3 24 16 38 16 38s13-14 13-23.4C29 7.6 23.7 2 16 2z" fill="#FF5A5F" stroke="#1E1B3A" stroke-width="2.5"/><circle cx="16" cy="14.5" r="5.5" fill="#fff" stroke="#1E1B3A" stroke-width="2"/></svg>
+    <span>Math<b>Trail</b></span>
+  </a>
+  <nav class="nav">
+    <a href="#/map" data-nav="map">🗺️ <span data-i18n="nav_journey">Journey</span></a>
+    <a href="#/syllabus" data-nav="syllabus">📚 <span data-i18n="nav_syllabus">Syllabus</span></a>
+    <a href="#/formulas" data-nav="formulas">📌 <span data-i18n="nav_formulas">Formula Wall</span></a>
+    <a href="#/notebook" data-nav="notebook">📓 <span data-i18n="nav_notebook">Mistake Notebook</span><i class="badge" id="mbadge"></i></a>
+  </nav>
+  <div class="hud">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <span class="thumb"></span>
+      <button data-lang="en">EN</button>
+      <button data-lang="te">తెలుగు</button>
+    </div>
+    <span class="xp" id="xp" title="Experience points">⭐ 0</span>
+    <div class="toggles">
+      <button class="icon-btn" id="musicBtn" data-i18n-title="t_music">🎵</button>
+      <button class="icon-btn" id="soundBtn" data-i18n-title="t_sfx">🔊</button>
+      <button class="icon-btn" id="voiceBtn" data-i18n-title="t_voice">🗣️</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div id="sheetWrap" class="sheet-wrap" aria-live="polite"></div>
+<div id="toast" class="toast" role="status"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="js/core.js?v=10"></script>
+<script src="js/i18n.js?v=10"></script>
+<script src="js/audio.js?v=10"></script>
+<script src="js/games/basics.js?v=10"></script>
+<script src="js/games/algebra.js?v=10"></script>
+<script src="js/games/geometry.js?v=10"></script>
+<script src="js/games/data.js?v=10"></script>
+<script src="js/games/extra.js?v=10"></script>
+<script src="js/syllabus.js?v=10"></script>
+<script src="js/rail.js?v=10"></script>
+<script src="js/fx.js?v=12"></script>
+<script src="js/app.js?v=13"></script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage("warm")).catch(()=>{}))</script></body>
+</html>

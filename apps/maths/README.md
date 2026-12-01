@@ -1,0 +1,36 @@
+# Math Trail
+
+An interactive, game-based maths journey for students, from the basics up to Class 10 (CBSE). It is available in English and Telugu.
+
+Students travel a road map of 15 stops. Each stop opens with a curtain reveal of one "big idea", then a hands-on game: hopping frogs, balance scales, parabola cannons, a trig telescope, a mean seesaw, a probability lab and more. Every wrong answer is explained, read aloud and saved to a Mistake Notebook for revision.
+
+## Run it
+
+It's a static site with no build step. Serve the folder and open it in a browser:
+
+```bash
+python -m http.server 5178
+```
+
+Then visit http://localhost:5178.
+
+## Features
+
+- 15 games covering Integers, Fractions, Linear Equations, Real Numbers, Polynomials, Pairs of Linear Equations, Quadratics, AP, Coordinate Geometry, Triangles, Trigonometry, Areas of Circles, Surface Areas & Volumes, Statistics and Probability
+- Mistake Notebook and Formula Wall for revision
+- Background music, sound effects and voice explanations, each with its own on/off button (all generated in the browser, no audio files)
+- English / Telugu interface switch
+- Progress, XP and stars saved in the browser
+
+## Structure
+
+```
+index.html
+css/style.css      base design system
+css/motion.css     palette refresh and animation layer
+js/core.js         helpers, state, sound, mascot, level engine
+js/i18n.js         English and Telugu text
+js/audio.js        background music and voice
+js/games/*.js      the games
+js/app.js          screens and router
+```

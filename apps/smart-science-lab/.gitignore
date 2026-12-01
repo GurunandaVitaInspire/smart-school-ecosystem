@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+.claude
+# secrets: never commit real keys (the empty template is fine)
+.env
+.env.*
+!.env.example

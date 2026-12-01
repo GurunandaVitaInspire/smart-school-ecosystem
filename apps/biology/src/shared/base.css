@@ -1,0 +1,523 @@
+/* Bio Explorer design system — "Life is a landscape": paper, ink and one sun. */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/noto-serif-telugu/wght.css';
+@import '@fontsource-variable/anek-telugu/wght.css';
+@import '@fontsource/gurajada/400.css';
+
+:root {
+  --paper: #faf6ec;
+  --paper-2: #f3ecdc;
+  --paper-3: #eadfc8;
+  --ink: #1c1b18;
+  --ink-2: #4a463e;
+  --muted: #7a7366;
+  --line: rgba(28, 27, 24, 0.14);
+  --line-2: rgba(28, 27, 24, 0.28);
+  --sun: #f2453d;
+  --sun-deep: #c82e28;
+  --turmeric: #e3a02b;
+  --leaf: #3f6b4a;
+  --river: #2e4a7a;
+  --plum: #7a4fb0;
+  --good: #2f7d4a;
+  --bad: #c8322b;
+  --display: 'Fraunces Variable', 'Noto Serif Telugu Variable', Georgia, serif;
+  --display-te: 'Noto Serif Telugu Variable', 'Fraunces Variable', serif;
+  --font: 'Anek Telugu Variable', 'Noto Sans Telugu', 'Nirmala UI', system-ui, sans-serif;
+  --hand: 'Gurajada', 'Anek Telugu Variable', cursive;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-size: 17px;
+  line-height: 1.55;
+  font-variation-settings: 'wdth' 100;
+}
+html[lang='te'] body {
+  line-height: 1.65;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 560;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+}
+html[lang='te'] h1,
+html[lang='te'] h2,
+html[lang='te'] h3 {
+  font-family: var(--display-te);
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+em,
+.em-sun {
+  font-style: italic;
+  color: var(--sun);
+}
+html[lang='te'] em {
+  font-style: normal;
+}
+:focus-visible {
+  outline: 2.5px solid var(--sun);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.muted {
+  color: var(--muted);
+}
+.hand {
+  font-family: var(--hand);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.ico {
+  width: 1.25em;
+  height: 1.25em;
+  display: inline-block;
+  vertical-align: -0.22em;
+  flex: none;
+}
+
+/* Paper fibre: a fixed, softly moving grain over everything */
+.paper-grain {
+  position: fixed;
+  inset: -40px;
+  z-index: 999;
+  pointer-events: none;
+  background-size: 180px 180px;
+}
+.paper-grain.alive {
+  animation: fibre 1.2s steps(5) infinite;
+}
+@keyframes fibre {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-14px, 9px); }
+  50% { transform: translate(11px, -16px); }
+  75% { transform: translate(-19px, -6px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --c: var(--ink);
+  --fg: var(--paper);
+  position: relative;
+  border: 1.5px solid var(--c);
+  border-radius: 999px;
+  padding: 10px 22px;
+  min-height: 48px;
+  font-weight: 600;
+  font-size: 16.5px;
+  background: var(--c);
+  color: var(--fg);
+  transition: transform 0.25s var(--ease), background 0.25s, color 0.25s, box-shadow 0.25s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -14px var(--c);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn.sun {
+  --c: var(--sun);
+  --fg: #fff;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--c);
+}
+.btn.ghost:hover {
+  background: var(--c);
+  color: var(--fg);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn .arrow {
+  transition: transform 0.3s var(--ease);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+.icon-btn {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-2);
+  background: var(--paper);
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.2s, background 0.2s;
+}
+.icon-btn:hover {
+  border-color: var(--ink);
+}
+.icon-btn.on {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.lang-btn {
+  font-family: var(--display-te);
+  font-weight: 600;
+}
+
+/* ---------- Stars chip ---------- */
+.xp-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-2);
+  background: rgba(250, 246, 236, 0.82);
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.xp-chip .xp-star {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sun);
+  display: inline-block;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.12);
+}
+.xp-chip b {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.xp-chip .xp-lv {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.xp-chip i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: var(--p);
+  background: var(--sun);
+  transition: width 0.6s;
+}
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(28, 27, 24, 0.28);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.modal.open {
+  display: flex;
+  animation: fadeIn 0.25s ease-out;
+}
+.modal-card {
+  position: relative;
+  width: min(580px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 28px;
+  padding: 26px 22px 22px;
+  box-shadow: 10px 10px 0 var(--ink);
+  animation: popIn 0.45s var(--ease);
+}
+.modal-card h3 {
+  font-size: 30px;
+  margin-bottom: 4px;
+  padding-right: 40px;
+}
+.modal-x {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-2);
+  background: var(--paper);
+  font-size: 16px;
+}
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.badge {
+  text-align: center;
+  padding: 14px 6px 10px;
+  border-radius: 18px;
+  border: 1.5px dashed var(--line-2);
+  opacity: 0.45;
+}
+.badge.got {
+  opacity: 1;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-2);
+}
+.badge span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: var(--paper-3);
+}
+.badge.got span {
+  background: var(--sun);
+  color: #fff;
+}
+.badge span .ico {
+  width: 26px;
+  height: 26px;
+}
+.badge small {
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.25;
+  display: block;
+}
+
+/* ---------- Effects ---------- */
+.fx-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 900;
+}
+.fx-burst {
+  position: fixed;
+  z-index: 901;
+  pointer-events: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.fx-toasts {
+  position: fixed;
+  z-index: 950;
+  left: 50%;
+  top: calc(var(--safe-t) + 74px);
+  transform: translateX(-50%);
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+  width: min(440px, calc(100% - 32px));
+}
+.fx-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-weight: 500;
+  transform: translateY(-14px) rotate(-1deg);
+  opacity: 0;
+  transition: transform 0.45s var(--ease), opacity 0.3s;
+}
+.fx-toast.in {
+  transform: none;
+  opacity: 1;
+}
+.fx-toast.good {
+  box-shadow: 5px 5px 0 var(--good);
+}
+.fx-toast.bad {
+  box-shadow: 5px 5px 0 var(--sun);
+}
+.fx-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.fx-badge .ico {
+  width: 26px;
+  height: 26px;
+}
+.fx-toast small {
+  display: block;
+  color: var(--sun);
+  font-size: 13px;
+  font-weight: 600;
+}
+.fx-toast b {
+  display: block;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 560;
+}
+
+/* ---------- Sun reveal (signature page transition) ---------- */
+.sun-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  pointer-events: none;
+  background: var(--c, var(--sun));
+  clip-path: circle(0px at 50% 50%);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-1.5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Voice explanations ---------- */
+.voice-btn {
+  padding: 0 14px 0 10px;
+}
+.voice-btn .vlabel {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.voice-btn .vlabel b {
+  font-weight: 700;
+}
+.voice-btn:not(.on) {
+  color: var(--muted);
+  border-style: dashed;
+}
+@media (max-width: 480px) {
+  .voice-btn .vlabel {
+    display: none;
+  }
+}
+.voice-btn.on {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--sun);
+}
+.listen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 12px 4px 8px;
+  min-height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+}
+.listen-btn .ico {
+  width: 18px;
+  height: 18px;
+}
+.listen-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.why {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* Smooth cross-page fade (Chrome/Edge 126+), instead of a white flash between pages */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}

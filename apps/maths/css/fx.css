@@ -1,0 +1,57 @@
+/* ============ FX: maths-desk cover + pleated cloth curtain ============ */
+
+/* --- yellow cover --- */
+.tear-cover{outline:none; cursor:grab; touch-action:none}
+.tear-cover.grabbing{cursor:grabbing}
+.tear-cover .half{transition:none; will-change:transform}
+.tear-cover .face{overflow:hidden; background:radial-gradient(120% 90% at 30% 20%, #ffc845, var(--mustard) 55%, #f4a300);
+  background-image:radial-gradient(rgba(90,60,0,.06) 1px, transparent 1.4px), radial-gradient(120% 90% at 30% 20%, #ffc845, var(--mustard) 55%, #f4a300); background-size:6px 6px, auto}
+.tear-cover .face .desk{position:absolute; inset:0; width:100%; height:100%}
+.tear-cover .fringe{background:#fffdf8}
+.tear-cover .desk .px{will-change:transform}
+.tear-msg{left:5%; top:9%; max-width:620px; pointer-events:none}
+.tear-msg h1{font-size:clamp(40px,6vw,84px); line-height:1.02; text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.tear-msg p{font-size:19px; margin-top:6px}
+.tear-chip{display:inline-block; margin-bottom:12px; padding:6px 14px; border-radius:99px; background:var(--ink); color:var(--sun); font-family:var(--f-body); font-weight:800; font-size:14px; letter-spacing:.06em;
+  animation:chipPulse 2.4s var(--ease-io) infinite}
+@keyframes chipPulse{50%{transform:scale(1.06) rotate(-2deg)}}
+.tear-msg h1, .tear-msg p, .tear-chip{opacity:0; animation:msgIn .9s var(--ease) both}
+.tear-msg h1{animation-delay:.15s} .tear-msg p{animation-delay:.35s}
+.tear-chip{animation:msgIn .9s var(--ease) both, chipPulse 2.4s var(--ease-io) 1.2s infinite}
+@keyframes msgIn{from{opacity:0; transform:translateY(24px); filter:blur(6px)}to{opacity:1; transform:none; filter:none}}
+.tear-cover.open .tear-msg{opacity:0; transition:opacity .35s var(--ease)}
+.curl{right:4.5%; height:190px; will-change:transform; z-index:4;
+  background:linear-gradient(90deg,#8d8b8b,#fff 28%,#f6f6f6 52%,#c4c4c4 78%,#8a8a8a); box-shadow:-14px 8px 22px rgba(90,60,0,.35)}
+.curl::after{content:none}
+.curl-hint{position:absolute; right:calc(100% + 14px); top:76px; white-space:nowrap; font-family:var(--f-hand); font-size:32px; font-weight:700; color:var(--ink); animation:hintNudge 1.4s var(--ease-io) infinite}
+@keyframes hintNudge{50%{transform:translateX(-10px)}}
+.tear-cover.grabbing .curl, .tear-cover.open .curl{animation:none}
+.tear-cover.grabbing .curl-hint{opacity:0; transition:opacity .2s}
+
+/* --- cloth curtain --- */
+.cloth{position:absolute; inset:0; z-index:5; cursor:pointer; overflow:hidden}
+.theatre.open .cloth{pointer-events:none}
+.rod{position:absolute; left:-6px; right:-6px; top:4px; height:14px; border-radius:99px; z-index:3;
+  background:linear-gradient(to bottom,#c9b48a,#f6e7bf 30%,#b08a4a 70%,#6e5326); box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.rod .cap{position:absolute; top:-5px; width:24px; height:24px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fff3cf,#c09a52 55%,#6e5326)}
+.rod .cap.l{left:4px} .rod .cap.r{right:4px}
+.pleats{position:absolute; inset:0}
+.pleat{position:absolute; top:10px; bottom:-6px; left:0; width:calc(100% / 18 + 3px); transform-origin:50% 0; will-change:transform;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 2px, transparent 2px 4px),
+    linear-gradient(90deg,#c9c3b6 0%,#ece8de 14%,#fffef9 38%,#ffffff 48%,#f1eee6 66%,#d8d2c4 86%,#b9b2a3 100%);
+  border-radius:0 0 46% 46% / 0 0 14px 14px;
+  box-shadow:inset -4px 0 8px rgba(80,64,30,.12)}
+.pleat:nth-child(odd){background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 2px, transparent 2px 4px),
+    linear-gradient(90deg,#bdb6a7 0%,#e6e1d5 18%,#fbfaf4 42%,#f4f1e9 60%,#d3ccbd 84%,#aea697 100%)}
+.pleat .ring{position:absolute; top:-9px; left:50%; width:16px; height:16px; margin-left:-8px; border-radius:50%; border:3px solid #a98545; background:transparent; z-index:2}
+.pleat .fold{position:absolute; inset:0; border-radius:inherit; background:linear-gradient(90deg,rgba(40,30,10,.45),transparent 30%,transparent 62%,rgba(40,30,10,.5)); opacity:.12; pointer-events:none}
+.cloth-msg{position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; font-family:var(--f-head); pointer-events:none; will-change:opacity,transform}
+.cloth-msg h2{font-size:clamp(28px,4vw,50px); margin:0 0 4px; text-shadow:0 2px 0 #fff}
+.cloth-msg .cm-game{margin:0 0 10px; font-weight:700; color:var(--ink-2)}
+.cloth-msg p{font-size:17px; font-weight:700; color:var(--ink-2); margin:0}
+.theatre .puller{right:auto; z-index:6; transition:transform .25s var(--spring), box-shadow .25s}
+.theatre .puller.held{animation:none; transform:translateY(-50%) scale(1.12); box-shadow:0 2px 0 var(--ink); cursor:grabbing}
+.theatre.open .puller{display:none}
+@media (prefers-reduced-motion: reduce){ .tear-msg h1,.tear-msg p,.tear-chip{animation:none; opacity:1} }

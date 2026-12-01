@@ -1,0 +1,25 @@
+{
+  "name": "bio-explorer",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "Interactive 3D biology for students — ZPHS Gurajanapalli",
+  "dependencies": {
+    "@fontsource-variable/anek-telugu": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/noto-serif-telugu": "^5.3.0",
+    "@fontsource/gurajada": "^5.3.0",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "type": "module",
+  "private": true
+}

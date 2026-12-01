@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- Dev-only tool: renders the real 3D organ models into thumbnail images (public/thumbs/*.webp).
+     Open with the dev server running: http://localhost:5174/tools/render.html -->
+<html>
+<head><meta charset="utf-8" /><title>Render thumbnails</title></head>
+<body style="margin:0;background:#888">
+<canvas id="c" width="900" height="900"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { rbcGeo } from '/src/blood/three-cells.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(900, 900, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.setClearColor(0x000000, 0);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('/draco/'));
+const load = (n) => loader.loadAsync(`/models/${n}.glb`).then((g) => g.scene);
+
+function studio() {
+  const scene = new THREE.Scene();
+  scene.environment = env;
+  scene.add(new THREE.HemisphereLight(0xfff4e2, 0xb89a78, 1.0));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(2, 3, 4);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffd9c2, 1.2);
+  rim.position.set(-3, 1, -2);
+  scene.add(rim);
+  return scene;
+}
+/** Center an object, scale it to fit, and return a group. */
+function fit(obj, size = 2, rot = [0, 0, 0]) {
+  const holder = new THREE.Group();
+  holder.rotation.set(...rot);
+  holder.add(obj);
+  const box = new THREE.Box3().setFromObject(holder);
+  obj.position.sub(box.getCenter(new THREE.Vector3()));
+  const s = box.getSize(new THREE.Vector3());
+  const g = new THREE.Group();
+  g.add(holder);
+  g.scale.setScalar(size / Math.max(s.x, s.y, s.z));
+  return g;
+}
+function shot(scene, camPos = [0, 0.3, 4.2], fov = 32) {
+  const cam = new THREE.PerspectiveCamera(fov, 1, 0.01, 100);
+  cam.position.set(...camPos);
+  cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam);
+  return canvas.toDataURL('image/webp', 0.86);
+}
+
+window.renderAll = async () => {
+  const out = {};
+  // heart
+  {
+    const s = studio();
+    s.add(fit(await load('heart'), 2.3, [0, -0.35, 0]));
+    out.heart = shot(s);
+  }
+  // lungs
+  {
+    const s = studio();
+    s.add(fit(await load('lung'), 2.5, [0, 0, 0]));
+    out.lung = shot(s, [0, 0.2, 4.2]);
+  }
+  // liver
+  {
+    const s = studio();
+    // front-underside view with the gallbladder showing
+    const lv = fit(await load('liver'), 2.5, [0, -0.6, 0]);
+    lv.rotation.y = 2.6;
+    s.add(lv);
+    out.liver = shot(s, [0, 0.5, 4.2]);
+  }
+  // kidneys: the model and its mirror, side by side
+  {
+    const s = studio();
+    const k = await load('kidney');
+    const left = fit(k, 1.45);
+    const right = fit(k.clone(true), 1.45);
+    right.scale.x *= -1;
+    left.position.x = -0.62;
+    right.position.x = 0.62;
+    s.add(left, right);
+    out.kidney = shot(s, [0, 0.2, 4.2]);
+  }
+  // red blood cells (real biconcave shape)
+  {
+    const s = studio();
+    const mat = new THREE.MeshPhysicalMaterial({ color: 0x8e110c, roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.4, sheen: 0.35, sheenColor: new THREE.Color(0xff7a5c), envMapIntensity: 0.6 });
+    const geo = rbcGeo(96);
+    const cells = [
+      [0, 0.1, 0, 1.05, 1.1, 0.3],
+      [-0.95, -0.55, -0.6, 0.7, 0.4, 1.2],
+      [0.95, -0.45, -0.3, 0.75, 1.6, -0.6],
+      [-0.7, 0.85, -0.9, 0.55, 0.9, 2.2],
+      [0.85, 0.85, -1.2, 0.5, 2.4, 0.8],
+      [0.15, -1.05, 0.4, 0.5, -0.6, 1.0],
+    ];
+    for (const [x, y, z, sc, rx, ry] of cells) {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      m.scale.setScalar(sc);
+      m.rotation.set(rx, ry, 0);
+      s.add(m);
+    }
+    out.cells = shot(s, [0, 0, 6.2]);
+  }
+  // all four organs together, roughly as they sit in the body
+  {
+    const s = studio();
+    const lung = fit(await load('lung'), 2.3);
+    lung.position.set(0, 0.55, -0.15);
+    const heart = fit(await load('heart'), 0.95, [0, -0.35, 0]);
+    heart.position.set(0.18, 0.2, 0.45);
+    const liver = fit(await load('liver'), 1.45, [0, -0.6, 0]);
+    liver.rotation.y = 2.6;
+    liver.position.set(-0.3, -0.75, 0.25);
+    const k = await load('kidney');
+    const kl = fit(k, 0.7);
+    kl.position.set(0.55, -1.15, -0.3);
+    const kr = fit(k.clone(true), 0.7);
+    kr.scale.x *= -1;
+    kr.position.set(-0.55, -1.25, -0.3);
+    s.add(lung, heart, liver, kl, kr);
+    out.body = shot(s, [0, 0, 5.4]);
+  }
+  return out;
+};
+window.ready = true;
+</script>
+</body>
+</html>

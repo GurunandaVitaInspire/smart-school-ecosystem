@@ -1,0 +1,81 @@
+/* ============ Chapter Rack (hanging deck rail) ============ */
+.rack{position:relative; margin:64px 0 10px; padding:30px 0 26px; border-radius:28px; background:var(--paper); border:2.5px solid var(--ink); box-shadow:var(--shadow); overflow:hidden; isolation:isolate}
+.rack::before{content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(90% 75% at 22% 18%, rgba(30,27,58,.06), transparent 70%), radial-gradient(70% 60% at 50% 55%, rgba(255,182,39,.10), transparent 80%)}
+.rack-head{text-align:center; padding:0 20px}
+.rack-head .eyebrow{font-size:12px; font-weight:800; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+.rack-head h2{font-size:clamp(24px,3vw,36px); font-weight:600}
+.rack-scroll{overflow-x:auto; overflow-y:hidden; scrollbar-width:none; cursor:grab; scroll-behavior:auto; -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.rack-scroll::-webkit-scrollbar{display:none}
+.rack-scroll:active{cursor:grabbing}
+.rack-track{position:relative; display:flex; gap:30px; width:max-content; min-width:100%; justify-content:center; padding:62px 56px 58px;
+  background-image:radial-gradient(circle, rgba(30,27,58,.08) 0 1.3px, transparent 1.8px); background-size:22px 22px; background-position:11px 6px}
+.rack-bar{position:absolute; left:10px; right:10px; top:26px; height:12px; border-radius:99px; z-index:5; pointer-events:none;
+  background:linear-gradient(to bottom,#8b89a0 0%,#4B4867 18%,#1E1B3A 46%,#14122a 80%,#0b0a18 100%); box-shadow:0 7px 10px -4px rgba(0,0,0,.35)}
+.rack-bar::after{content:""; position:absolute; left:8px; right:8px; top:2px; height:1px; background:rgba(255,255,255,.35); border-radius:99px}
+.rack-bar .br{position:absolute; top:50%; width:14px; height:34px; transform:translateY(-50%); border-radius:4px; background:linear-gradient(90deg,#6b6980,#1E1B3A 55%,#0b0a18); box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.rack-bar .br.l{left:0} .rack-bar .br.r{right:0}
+
+.deck{position:relative; flex:0 0 auto; width:68px; height:286px; padding:0; border:0; background:none; cursor:pointer; outline:none; transition:transform .6s var(--spring); -webkit-tap-highlight-color:transparent}
+.deck:focus-visible .d-turn{outline:3px solid var(--blue); outline-offset:6px; border-radius:30px}
+.deck.nudge-l{transform:translateX(-12px)} .deck.nudge-r{transform:translateX(12px)}
+.d-swing{position:absolute; inset:0; transform-origin:50% -24px}
+.d-hook{position:absolute; left:calc(50% - 7px); top:-32px; width:26px; height:44px; overflow:visible; z-index:6}
+.d-turn{position:absolute; inset:0; transform:perspective(900px) rotateY(var(--rest)); transform-origin:50% 3.4%;
+  transition:transform .8s var(--spring), filter .6s var(--ease); filter:drop-shadow(5px 6px 4px rgba(30,27,58,.28))}
+.deck.front .d-turn{transform:perspective(900px) rotateY(0deg) translateZ(40px) scale(1.07); filter:drop-shadow(16px 20px 14px rgba(30,27,58,.3))}
+.deck-svg{display:block; width:100%; height:100%; overflow:visible}
+.d-shade{transition:opacity .6s var(--ease)}
+.deck.front .d-shade{opacity:0}
+.d-glint{opacity:0; transform:translateX(0) skewX(-14deg); transform-box:fill-box}
+.deck.front .d-glint{animation:glint 1s var(--ease) both}
+@keyframes glint{0%{opacity:0; transform:translateX(0) skewX(-14deg)}40%{opacity:.95}100%{opacity:0; transform:translateX(250%) skewX(-14deg)}}
+.d-tag{position:absolute; left:calc(50% + 4px); top:3.4%; z-index:7; transform-origin:top left; transform:rotate(-9deg); pointer-events:none}
+.d-tag i{display:block; width:1px; height:12px; background:rgba(30,27,58,.45)}
+.d-tag b{display:block; margin-left:-8px; white-space:nowrap; padding:7px 6px 4px; border-radius:3px; font-size:10px; line-height:1; letter-spacing:.04em; color:var(--ink);
+  background:var(--paper); border:1px solid rgba(30,27,58,.15); box-shadow:0 2px 6px rgba(0,0,0,.22); position:relative}
+.d-tag b::before{content:""; position:absolute; left:8px; top:2px; width:3px; height:3px; border-radius:50%; background:rgba(30,27,58,.35)}
+.d-open{position:absolute; left:50%; top:calc(100% + 18px); transform:translate(-50%,6px); white-space:nowrap; padding:5px 11px; border-radius:99px; background:var(--red); color:#fff;
+  font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; opacity:0; transition:opacity .25s, transform .4s var(--spring); pointer-events:none; border:2px solid var(--ink)}
+.deck.front .d-open{opacity:1; transform:translate(-50%,0)}
+.deck.lifted .d-swing{visibility:hidden}
+.rack-cap{text-align:center; min-height:3.2rem; padding:0 20px}
+.cap-name{margin:0; font-family:var(--f-head); font-weight:600; font-size:20px}
+.cap-sub{margin:4px 0 0; color:var(--muted); font-weight:700; font-size:14px; min-height:1em}
+.rack-act{display:flex; justify-content:center; margin-top:12px}
+
+/* detail: lifted deck */
+.deck-detail{position:fixed; inset:0; z-index:180; display:flex; padding:64px 24px 24px; overflow-y:auto}
+.deck-detail > .dd-grid{margin:auto}
+.dd-bg{position:fixed; inset:0; background:rgba(255,253,248,.86); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); opacity:0; transition:opacity .35s var(--ease)}
+.deck-detail.show .dd-bg{opacity:1}
+.dd-close{position:absolute; right:18px; top:16px; z-index:3; border:2px solid var(--ink); background:var(--paper); border-radius:99px; padding:7px 14px; font-weight:800; opacity:0; transition:opacity .3s; box-shadow:0 3px 0 var(--ink)}
+.deck-detail.show .dd-close{opacity:1}
+.dd-grid{position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(20px,5vw,56px); align-items:center; width:min(860px,100%)}
+.dd-fig{position:relative; height:min(70svh,600px); aspect-ratio:.238; transform-origin:top center; cursor:grab; touch-action:pan-y; perspective:1200px}
+.dd-fig:active{cursor:grabbing}
+.dd-shadow{position:absolute; inset:2% -4% -2% 6%; background:rgba(30,27,58,.25); filter:blur(18px); border-radius:60px}
+.dd-spin{position:absolute; inset:0; transform-style:preserve-3d}
+.dd-face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden}
+.dd-face.grip{transform:rotateY(180deg)}
+.dd-info{display:flex; flex-direction:column; gap:10px; min-width:0; opacity:0; transform:translateY(10px); transition:opacity .5s var(--ease) .15s, transform .6s var(--spring) .15s}
+.deck-detail.show .dd-info{opacity:1; transform:none}
+.dd-count{margin:0; font-family:ui-monospace,Consolas,monospace; font-size:12px; letter-spacing:.18em; color:var(--muted)}
+.dd-info h3{margin:0; font-size:clamp(24px,3.4vw,38px)}
+.dd-stars{margin:0; font-size:20px} .dd-stars span{font-size:14px; font-weight:800; color:var(--muted)}
+.dd-big{margin:0; font-weight:800; font-size:18px}
+.dd-info .formula{align-self:flex-start; margin:0; font-size:clamp(18px,2.2vw,24px)}
+.dd-real{margin:0; color:var(--ink-2); font-weight:600}
+.dd-seg{position:relative; display:inline-flex; align-self:flex-start; border:2px solid var(--ink); border-radius:99px; padding:3px; background:var(--paper-2)}
+.dd-seg button{position:relative; z-index:1; border:0; background:none; padding:6px 16px; font-weight:800; font-size:13px; border-radius:99px; min-width:90px}
+.seg-thumb{position:absolute; top:3px; bottom:3px; left:3px; width:calc(50% - 3px); border-radius:99px; background:var(--mustard); box-shadow:0 2px 0 var(--ink); transition:transform .45s var(--spring)}
+.dd-seg[data-side="grip"] .seg-thumb{transform:translateX(100%)}
+.dd-acts{margin-top:6px}
+@media (max-width:640px){
+  .dd-grid{grid-template-columns:1fr; justify-items:center; text-align:center}
+  .dd-fig{height:min(40svh,380px)}
+  .dd-bg{position:fixed}
+  .dd-info{align-items:center} .dd-info .formula,.dd-seg{align-self:center}
+  .deck{width:58px; height:244px} .rack-track{gap:22px; padding:58px 34px 54px}
+}
+@media (prefers-reduced-motion: reduce){ .deck.front .d-glint{animation:none} }
+.st-card .gname{display:block; font-size:12px; font-weight:700; color:var(--muted); margin:-2px 0 2px}

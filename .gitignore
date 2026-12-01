@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.expo/
+.env*
+!.env.example
+.qa/
+build.log
+*.br
+__pycache__/
+.venv/

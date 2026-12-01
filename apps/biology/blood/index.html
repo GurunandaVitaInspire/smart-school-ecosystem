@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf6ec" />
+  <meta name="description" content="Blood Group Adventure: 3D blood cells, a typing lab, the blood bank hero game, family genes and a quiz. V. V. Ramana Murthy, ZPHS Gurajanapalli." />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>Blood Group Adventure – ZPHS Gurajanapalli</title>
+</head>
+<body class="bga">
+  <canvas id="stream" aria-hidden="true"></canvas>
+  <div class="bga-dim" id="dim" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="top-row">
+      <a class="icon-btn" href="/#worlds" aria-label="Home" data-ico="home"></a>
+      <a class="brand" href="#home">
+        <svg class="drop" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 1C15 1 2 17 2 25a13 13 0 0 0 26 0C28 17 15 1 15 1Z" fill="var(--sun)"/><path d="M8 26a7 7 0 0 0 6 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span class="brand-name"><b data-i18n="appTitle">Blood Group Adventure</b><small>V. V. Ramana Murthy · ZPHS Gurajanapalli</small></span>
+      </a>
+      <div class="top-actions" id="topActions">
+        <button class="icon-btn" id="soundBtn" aria-label="Sound"></button>
+        <button class="icon-btn lang-btn" id="langBtn">English</button>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <button data-view="home" data-i18n="navHome">Home</button>
+      <button data-view="learn" data-i18n="navLearn">3D Lab</button>
+      <button data-view="donate" data-i18n="navDonate">Who Gives?</button>
+      <button data-view="game" data-i18n="navGame">Blood Bank Hero</button>
+      <button data-view="family" data-i18n="navFamily">Family Genes</button>
+      <button data-view="quiz" data-i18n="navQuiz">Quiz</button>
+      <button data-view="india" data-i18n="navIndia">India &amp; Facts</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="view" id="v-home">
+      <div class="hero">
+        <p class="hero-kicker"><span class="dot"></span><span data-i18n="appTitle">Blood Group Adventure</span></p>
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <p class="hero-sub" data-i18n="heroSub"></p>
+        <div class="hero-cta">
+          <button class="btn sun big" data-go="learn"><span data-i18n="start">Let’s start</span><span class="arrow" data-ico="arrow"></span></button>
+          <button class="btn ghost" id="replayBtn"><span data-ico="play"></span><span data-i18n="replay">Play intro</span></button>
+        </div>
+      </div>
+      <div class="tiles" id="tiles">
+        <button class="tile" data-go="learn" style="--c:var(--turmeric)"><span class="em" data-ico="cell"></span><span><b data-i18n="navLearn"></b><span data-i18n="tLearn"></span></span></button>
+        <button class="tile" data-go="donate" style="--c:var(--gB)"><span class="em" data-ico="wheel"></span><span><b data-i18n="navDonate"></b><span data-i18n="tDonate"></span></span></button>
+        <button class="tile" data-go="game" style="--c:var(--sun)"><span class="em" data-ico="bag"></span><span><b data-i18n="navGame"></b><span data-i18n="tGame"></span></span></button>
+        <button class="tile" data-go="family" style="--c:var(--plum)"><span class="em" data-ico="dna"></span><span><b data-i18n="navFamily"></b><span data-i18n="tFamily"></span></span></button>
+        <button class="tile" data-go="quiz" style="--c:var(--river)"><span class="em" data-ico="timer"></span><span><b data-i18n="navQuiz"></b><span data-i18n="tQuiz"></span></span></button>
+        <button class="tile" data-go="india" style="--c:#c8742b"><span class="em" data-ico="india"></span><span><b data-i18n="navIndia"></b><span data-i18n="tIndia"></span></span></button>
+      </div>
+    </section>
+
+    <!-- 3D LAB -->
+    <section class="view" id="v-learn">
+      <div class="view-head"><h2 data-i18n="labTitle">3D Cell Lab</h2><p data-i18n="labHint"></p></div>
+      <div class="grid-2">
+        <div>
+          <div class="stage" id="labStage">
+            <canvas id="labCanvas" aria-label="3D red blood cell"></canvas>
+            <div class="badge" id="labBadge">A+</div>
+            <div class="mix-banner" id="mixBanner" hidden></div>
+            <div class="hint" data-i18n="dragHint">Drag to spin</div>
+          </div>
+          <div class="legend">
+            <span><i class="lg-a"></i><span data-i18n="lgA"></span></span>
+            <span><i class="lg-b"></i><span data-i18n="lgB"></span></span>
+            <span><i class="lg-d"></i><span data-i18n="lgD"></span></span>
+            <span><i class="lg-y" style="color:var(--gA)">Y</i><span data-i18n="lgAA"></span></span>
+            <span><i class="lg-y" style="color:var(--gB)">Y</i><span data-i18n="lgAB"></span></span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="gsel" id="labABO"></div>
+          <div class="gsel" id="labRh" style="margin-top:8px"></div>
+          <div class="facts-list" id="labFacts"></div>
+          <p id="labNote" style="margin-top:12px"></p>
+          <p id="labRhNote" class="muted small" style="margin-top:6px"></p>
+          <div id="labStar"></div>
+        </div>
+      </div>
+
+      <div class="panel mix-panel">
+        <h3 data-i18n="mixTitle">Transfusion test</h3>
+        <p class="muted" data-i18n="mixDesc"></p>
+        <div class="mix-row">
+          <span class="mix-who"><small data-i18n="patient">Patient</small><b id="mixPatient">A+</b></span>
+          <span class="mix-arrow">⬅</span>
+          <div class="mix-donors" id="mixDonors"></div>
+        </div>
+        <div class="feedback" id="mixFb"></div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3 class="sec-h" data-i18n="detTitle">Blood Typing Detective 🔍</h3>
+        <p class="muted" style="margin-top:4px;max-width:70ch" data-i18n="detDesc"></p>
+        <div class="wells" id="wells"></div>
+        <div class="row">
+          <button class="btn" id="mixBtn" data-i18n="mix">Mix the drops</button>
+          <button class="btn ghost" id="newSampleBtn" data-i18n="newSample">New sample</button>
+          <span class="muted" id="detScore"></span>
+        </div>
+        <p style="margin-top:14px;font-weight:700" data-i18n="whichGroup">Which group is it?</p>
+        <div class="answer-grid" id="detAnswers"></div>
+        <div class="feedback" id="detFeedback"></div>
+      </div>
+    </section>
+
+    <!-- WHO GIVES -->
+    <section class="view" id="v-donate">
+      <div class="view-head"><h2 data-i18n="donTitle">Who Can Give to Whom?</h2><p data-i18n="donDesc"></p></div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="seg" role="group">
+            <button id="modeGive" aria-pressed="true" data-i18n="modeGive">Can give to ➜</button>
+            <button id="modeRecv" aria-pressed="false" data-i18n="modeRecv">Can receive from ⬅</button>
+          </div>
+          <svg class="wheel" id="wheel" viewBox="0 0 440 440" role="img" aria-label="Blood donation wheel"></svg>
+        </div>
+        <div class="panel">
+          <div id="donResult"></div>
+          <div class="rule" data-i18n="goldenRule"></div>
+          <p class="note" data-i18n="donNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERO GAME -->
+    <section class="view" id="v-game">
+      <div class="view-head"><h2 data-i18n="gameTitle">Blood Bank Hero 🦸</h2><p data-i18n="gameDesc"></p></div>
+      <div class="panel" id="gameBox"></div>
+    </section>
+
+    <!-- FAMILY -->
+    <section class="view" id="v-family">
+      <div class="view-head"><h2 data-i18n="famTitle">Family Genes 🧬</h2><p data-i18n="famDesc"></p></div>
+      <div class="seg" role="group" style="margin-bottom:14px">
+        <button id="famPlayBtn" aria-pressed="true" data-i18n="famPlay">Guess game</button>
+        <button id="famLabBtn" aria-pressed="false" data-i18n="famLab">Gene lab</button>
+      </div>
+      <div class="panel" id="famPlay"></div>
+      <div class="panel" id="famLab" hidden></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="view" id="v-quiz">
+      <div class="view-head"><h2 data-i18n="quizTitle">Blood Quiz ⏱️</h2><p data-i18n="quizDesc"></p></div>
+      <div class="panel" id="quizBox"></div>
+    </section>
+
+    <!-- INDIA -->
+    <section class="view" id="v-india">
+      <div class="view-head"><h2 data-i18n="indTitle">Blood Groups in India 🇮🇳</h2><p data-i18n="indNote"></p></div>
+      <div class="grid-2">
+        <div class="panel"><div class="bars india-bars" id="indiaBars"></div></div>
+        <div class="panel insight"><p data-i18n="indInsight"></p></div>
+      </div>
+      <h3 class="sec-h" style="margin-top:24px" data-i18n="factsTitle">Amazing facts</h3>
+      <p class="muted small" data-i18n="tapCard"></p>
+      <div class="factgrid" id="factGrid"></div>
+      <div class="panel" style="margin-top:18px">
+        <h3 class="sec-h" data-i18n="donateTitle">Who can donate blood in India?</h3>
+        <ul class="checklist" id="donList"></ul>
+        <p style="margin-top:12px;font-weight:600" data-i18n="dayNational"></p>
+        <p style="font-weight:600" data-i18n="dayWorld"></p>
+      </div>
+      <div class="pledge"><h3 data-i18n="pledge"></h3><p data-i18n="pledgeSub"></p></div>
+    </section>
+  </main>
+
+  <div class="intro" id="intro" hidden>
+    <div class="intro-vignette"></div>
+    <div class="intro-stage"></div>
+    <div class="intro-flash"></div>
+    <button class="intro-skip btn ghost" data-i18n="skip">Skip</button>
+    <p class="intro-credit">V. V. Ramana Murthy · ZPHS Gurajanapalli</p>
+  </div>
+
+  <div class="drop-wipe" id="dropWipe" hidden aria-hidden="true">
+    <svg class="dw-drop" viewBox="0 0 30 38"><path d="M15 1C15 1 2 17 2 25a13 13 0 0 0 26 0C28 17 15 1 15 1Z" fill="#f2453d"/></svg>
+    <div class="dw-pool"></div>
+    <i class="dw-splash"></i><i class="dw-splash"></i><i class="dw-splash"></i><i class="dw-splash"></i><i class="dw-splash"></i><i class="dw-splash"></i>
+  </div>
+
+    <div class="sr" aria-live="polite" id="live"></div>
+  <script type="module" src="/src/blood/main.js"></script>
+</body>
+</html>

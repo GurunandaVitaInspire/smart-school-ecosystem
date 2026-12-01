@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf6ec" />
+  <meta name="description" content="The living land: heart, lungs, liver and kidneys in 3D, a body journey and inside views. V. V. Ramana Murthy, ZPHS Gurajanapalli." />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>The living land – ZPHS Gurajanapalli</title>
+</head>
+<body class="anat">
+  <div class="land-bg" aria-hidden="true">
+    <div class="bg-sun" id="bgSun"></div>
+    <svg class="bg-land" id="bgLand" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+  </div>
+  <canvas id="c" aria-label="3D human body. Tap an organ to explore it."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="icon-btn" href="/#worlds" aria-label="Home" data-ico="home"></a>
+    <h1 class="ttl"><span data-i18n="title">The living land</span><small>V. V. Ramana Murthy · ZPHS Gurajanapalli</small></h1>
+    <div class="tb-right" id="tbRight">
+      <button class="icon-btn" id="soundBtn" aria-label="Sound"></button>
+      <button class="icon-btn lang-btn" id="langBtn">English</button>
+    </div>
+  </header>
+
+  <p class="hint" id="hint"><span data-i18n="tapOrgan"></span><small data-i18n="dragHint"></small></p>
+
+  <aside class="tools" id="tools">
+    <button class="tool on" data-layer="skin" data-i18n-title="skin" data-ico="skin"></button>
+    <button class="tool on" data-layer="bones" data-i18n-title="bones" data-ico="bones"></button>
+    <button class="tool on" data-layer="vessels" data-i18n-title="vessels" data-ico="drop"></button>
+    <button class="tool on" data-layer="labels" data-i18n-title="labels" data-ico="tag"></button>
+    <button class="tool" id="rotBtn" data-i18n-title="rotate" data-ico="rotate"></button>
+    <button class="tool" id="resetBtn" data-i18n-title="reset" data-ico="target"></button>
+  </aside>
+
+  <section class="sheet" id="sheet" aria-live="polite">
+    <button class="sheet-grab" id="sheetGrab" aria-label="Expand"></button>
+    <div class="sheet-head">
+      <span class="sheet-ico" id="sIco"></span>
+      <div class="sheet-names">
+        <p class="sheet-land" id="sLand"></p>
+        <h2 id="sName"></h2>
+        <p id="sTag"></p>
+      </div>
+      <button class="sheet-x" id="sClose" aria-label="Back to body" data-ico="close"></button>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn go-inside" id="insideBtn"><span data-ico="inside"></span><span data-i18n="inside">Go inside</span></button>
+      <button class="btn ghost" id="readBtn"><span data-ico="sound"></span><span data-i18n="read">Read aloud</span></button>
+    </div>
+    <div class="sheet-body">
+      <div class="stats" id="sStats"></div>
+      <p class="desc" id="sDesc"></p>
+      <div class="facts">
+        <h3 data-i18n="facts">Did you know?</h3>
+        <div class="fact-card" id="sFact"></div>
+        <div class="fact-dots" id="sFactDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="journey" id="journey" hidden>
+    <div class="j-steps" id="jSteps"></div>
+    <p class="j-text" id="jText"></p>
+    <div class="j-actions">
+      <button class="btn ghost" id="jStop" data-i18n="stopJourney">Stop journey</button>
+      <button class="btn" id="jNext" data-i18n="next">Next</button>
+    </div>
+  </div>
+
+  <nav class="dock" id="dock" aria-label="Organs"></nav>
+
+  <!-- The four lands chooser -->
+  <section class="lands" id="lands" hidden>
+    <div class="lands-head">
+      <h2 data-i18n="lands">Four lands inside you</h2>
+      <p class="muted" data-i18n="landsSub"></p>
+    </div>
+    <div class="land-list" id="landList"></div>
+    <div class="lands-foot">
+      <button class="btn ghost" id="wholeBtn"><span data-ico="body"></span><span data-i18n="wholeBody">See the whole body</span></button>
+      <button class="btn ghost" id="landsJourney"><span data-ico="compass"></span><span data-i18n="journey">Body journey</span></button>
+    </div>
+  </section>
+
+  <section class="inside" id="inside" hidden>
+    <div class="in-top">
+      <button class="btn ghost" id="inBack"><span data-ico="back"></span><span data-i18n="back">Back to body</span></button>
+      <h2 id="inTitle"></h2>
+    </div>
+    <div class="in-stage" id="inStage"></div>
+    <div class="in-panel">
+      <div class="in-ctrl" id="inCtrl"></div>
+      <div class="in-card" id="inCard"></div>
+      <div class="in-chips" id="inChips"></div>
+    </div>
+  </section>
+
+  <div class="modal" id="gameModal"><div class="modal-card game-card" role="dialog" aria-modal="true"><button class="modal-x" aria-label="Close" data-ico="close"></button><div id="gameBox"></div></div></div>
+
+  <div class="loader" id="loader">
+    <svg class="ld-art" viewBox="0 0 200 160" aria-hidden="true">
+      <circle id="ldSun" cx="100" cy="92" r="46" fill="var(--sun)"/>
+      <rect x="0" y="92" width="200" height="70" fill="var(--paper)"/>
+      <path d="M10 92 H190" stroke="var(--ink)" stroke-width="2"/>
+      <path id="ldArc" d="M10 92 H190" stroke="var(--sun)" stroke-width="4" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+    </svg>
+    <p class="ld-pct"><span id="ldPct">0</span>%</p>
+    <p class="ld-t" data-i18n="loading">Building the body</p>
+    <p class="ld-h" data-i18n="loadingHint"></p>
+    <p class="ld-credit">V. V. Ramana Murthy · ZPHS Gurajanapalli</p>
+  </div>
+
+  <script type="module" src="/src/anatomy/main.js"></script>
+</body>
+</html>
