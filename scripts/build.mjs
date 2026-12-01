@@ -45,14 +45,16 @@ function compress(dir) {
   console.log(`compressed ${(before / 1e6).toFixed(1)} MB -> ${(after / 1e6).toFixed(1)} MB`);
 }
 
-const only = process.argv.slice(2);
+// --post: skip install/build and only add offline files (used by each app's own Vercel build).
+const post = process.argv.includes('--post');
+const only = process.argv.slice(2).filter((a) => a !== '--post');
 const failed = [];
 for (const app of apps) {
   if (!app.dir || (only.length && !only.includes(app.id))) continue;
   const cwd = resolve(root, app.dir.split('/').slice(0, 2).join('/')); // apps/<folder>
   console.log(`\n=== ${app.id}`);
   try {
-    if (app.build) {
+    if (app.build && !post) {
       if (!existsSync(resolve(cwd, 'node_modules'))) execSync('npm ci', { cwd, stdio: 'inherit' });
       execSync(app.build, { cwd, stdio: 'inherit' });
     }

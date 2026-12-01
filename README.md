@@ -40,6 +40,21 @@ After the first visit, each app downloads all its files in the background, 4 at 
 Service workers need `https://` or `localhost`. They do not run on a plain `http://192.168.x.x` LAN address.
 Each app keeps its own port because the apps use root paths (`/assets`, `/models`) and root service workers.
 
+## Deploy on Vercel
+
+Make one Vercel project per row, all importing this repo. Do not use the "Services" preset: every app needs its own domain root.
+
+| Project | Root Directory | Framework preset |
+|---|---|---|
+| Hub | `./` | Other (settings come from `vercel.json`) |
+| Physics | `apps/physics-lab-activities` | Vite |
+| Chemistry | `apps/smart-science-lab` | Vite (add its env keys from `.env.example`) |
+| Maths | `apps/maths` | Other, no build command |
+| Biology | `apps/biology` | Vite |
+| Maps | `apps/open-map-lab` | Other |
+
+Then put each app's Vercel URL into `url` in `frontend/apps.js` and push. The hub redeploys and the cards link to the live apps.
+
 ## Add an app
 
 1. Put its folder in `apps/` (no nested `.git` folder).
