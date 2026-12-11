@@ -6,8 +6,9 @@
 // Usage: node scripts/build.mjs            (all apps)
 //        node scripts/build.mjs biology    (one app; the rest of dist/ is kept)
 import { execSync } from 'node:child_process';
-import { cpSync, rmSync, mkdirSync, existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { cpSync, rmSync, mkdirSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve, relative } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'dist');
@@ -15,11 +16,29 @@ const out = join(root, 'dist');
 const apps = {
   teacher: { to: '', copy: '.', skip: ['api'] },
   physics: { cmd: 'npm run build' },
-  chemistry: { cmd: 'npm run build' },
+  chemistry: { cmd: 'npm run build', offline: true },
   biology: { cmd: 'npm run build', env: { BASE_PATH: '/biology/' } },
-  maths: { copy: '.' },
-  maps: { cmd: 'npx expo export -p web', env: { EXPO_PUBLIC_BASE_PATH: '/maps' } },
+  maths: { copy: '.', offline: true },
+  maps: { cmd: 'npx expo export -p web', env: { EXPO_PUBLIC_BASE_PATH: '/maps' }, offline: true },
 };
+
+// Apps without their own service worker get scripts/sw.js, a precache.json listing every file,
+// and a line in each page that registers the worker and asks it to save the app once loaded.
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+function addOffline(dest, to) {
+  // videos stream with range requests, which the worker never caches
+  const files = walk(dest).filter((f) => !/\.(map|md|mp4|webm)$|[\\/](sw\.js|precache\.json)$/.test(f));
+  const register = `<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/${to}/sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage("warm")).catch(()=>{}))</script>`;
+  for (const f of files.filter((f) => f.endsWith('.html'))) {
+    const html = readFileSync(f, 'utf8');
+    if (!html.includes('serviceWorker')) writeFileSync(f, html.replace('</body>', `${register}</body>`));
+  }
+  const hash = createHash('sha1'); // changes whenever any file changes, so phones fetch the new version
+  for (const f of files) hash.update(f).update(readFileSync(f));
+  const urls = files.map((f) => `/${to}/` + relative(dest, f).split('\\').join('/').replace(/(^|\/)index\.html$/, '$1'));
+  writeFileSync(join(dest, 'precache.json'), JSON.stringify(urls));
+  writeFileSync(join(dest, 'sw.js'), readFileSync(join(root, 'scripts/sw.js'), 'utf8').replace('__VERSION__', hash.digest('hex').slice(0, 10)));
+}
 
 const only = process.argv[2];
 if (only && !apps[only]) throw new Error(`Unknown app "${only}". Pick one of: ${Object.keys(apps).join(', ')}`);
@@ -37,10 +56,12 @@ for (const [name, app] of Object.entries(apps)) {
     run(app.cmd);
   }
   const from = join(dir, app.copy ?? 'dist');
-  const skip = new Set(['node_modules', '.gitignore', 'README.md', ...(app.skip ?? [])].map((f) => join(from, f)));
+  const skip = new Set(['node_modules', '.claude', '.gitignore', 'README.md', ...(app.skip ?? [])].map((f) => join(from, f)));
+  if (to) rmSync(dest, { recursive: true, force: true }); // no stale files on a one-app rebuild (teacher is the root, never wiped)
   mkdirSync(dest, { recursive: true });
   cpSync(from, dest, { recursive: true, filter: (src) => !skip.has(src) });
   // a build that wrote nowhere would otherwise deploy as a silent 404
   if (!existsSync(join(dest, 'index.html'))) throw new Error(`${name}: no index.html in dist/${to}`);
+  if (app.offline) addOffline(dest, to);
 }
 console.log('\nDone: dist/ holds the whole site.');

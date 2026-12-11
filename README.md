@@ -14,6 +14,8 @@ One repo, one Vercel project, one deploy. Every teacher and student app is serve
 
 The teacher landing page has a **Student labs** section that links to every student app.
 
+Every app works offline after the first visit. Teacher, physics and biology have their own service workers; the build adds `scripts/sw.js` to maths, chemistry and maps (`offline: true` in `scripts/build.mjs`). Each worker only touches its own cache.
+
 ## Deploy on Vercel (once)
 
 1. Vercel → **Add New → Project** → import this GitHub repo.
