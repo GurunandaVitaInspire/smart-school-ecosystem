@@ -2,7 +2,7 @@
 export function registerSW() {
   if (!('serviceWorker' in navigator) || import.meta.env.DEV) return;
   addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(() => {});
   });
 }
 
@@ -52,8 +52,8 @@ let modelsAsked = false;
 export function prefetchModels() {
   if (modelsAsked || slowOrSaver()) return;
   modelsAsked = true;
-  for (const m of ['heart', 'lung', 'liver', 'kidney']) fetch(`/models/${m}.glb`, { priority: 'low' }).catch(() => {});
-  ['/draco/draco_wasm_wrapper.js', '/draco/draco_decoder.wasm'].forEach((u) => fetch(u, { priority: 'low' }).catch(() => {}));
+  for (const m of ['heart', 'lung', 'liver', 'kidney']) fetch(`${import.meta.env.BASE_URL}models/${m}.glb`, { priority: 'low' }).catch(() => {});
+  ['draco_wasm_wrapper.js', 'draco_decoder.wasm'].map((f) => import.meta.env.BASE_URL + 'draco/' + f).forEach((u) => fetch(u, { priority: 'low' }).catch(() => {}));
 }
 /** Ask the browser to fetch another page ahead of time. */
 export function prefetchPage(href) {

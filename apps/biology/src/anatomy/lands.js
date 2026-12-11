@@ -7,7 +7,7 @@ import { icon } from '../shared/ink.js';
 import { ORGANS, ORDER } from './data.js';
 
 // Real renders of the 3D organ models (made once with tools/render.html, stored in public/thumbs).
-const THUMB = (id) => `/thumbs/${id}.webp`;
+const THUMB = (id) => `${import.meta.env.BASE_URL}thumbs/${id}.webp`;
 
 export function buildLands(root, t, onPick) {
   const list = root.querySelector('#landList');

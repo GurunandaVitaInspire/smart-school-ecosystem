@@ -1,5 +1,6 @@
 /* Bio Explorer service worker: makes the app fast on slow internet and usable offline. */
 const CACHE = 'bio-explorer-v3';
+const BASE = new URL(self.registration.scope).pathname; // '/' standalone, '/biology/' in the combined site
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -7,7 +8,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('bio-explorer') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -15,9 +16,9 @@ self.addEventListener('activate', (e) => {
 /** Save files listed in precache.json. shellOnly skips the big 3D models. */
 async function precacheAll(port, shellOnly = false) {
   try {
-    const res = await fetch('/precache.json', { cache: 'no-store' });
+    const res = await fetch(BASE + 'precache.json', { cache: 'no-store' });
     let { urls } = await res.json();
-    if (shellOnly) urls = urls.filter((u) => !u.startsWith('/models/'));
+    if (shellOnly) urls = urls.filter((u) => !u.startsWith(BASE + 'models/'));
     const cache = await caches.open(CACHE);
     let done = 0;
     for (const u of urls) {
@@ -45,8 +46,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
-  if (url.pathname === '/precache.json') return;
+  if (url.origin !== location.origin || !url.pathname.startsWith(BASE)) return;
+  if (url.pathname === BASE + 'precache.json') return;
 
   // Pages: open the saved copy instantly, and quietly fetch a fresh copy for next time.
   if (req.mode === 'navigate') {
@@ -64,7 +65,7 @@ self.addEventListener('fetch', (e) => {
           e.waitUntil(fresh);
           return hit;
         }
-        return (await fresh) || (await cache.match('/')) || Response.error();
+        return (await fresh) || (await cache.match(BASE)) || Response.error();
       })
     );
     return;

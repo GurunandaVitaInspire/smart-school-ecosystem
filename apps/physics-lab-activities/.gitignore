@@ -1,6 +1,0 @@
-node_modules/
-dist/
-.qa/
-.DS_Store
-*.log
-.claude/

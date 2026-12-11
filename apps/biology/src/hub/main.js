@@ -215,8 +215,8 @@ function buildWorlds() {
     const box = document.getElementById(id).parentElement;
     box.innerHTML = `<span class="world-disc" aria-hidden="true"></span><img src="${src}" alt="${alt}" width="900" height="900" decoding="async">`;
   };
-  art('artBlood', '/thumbs/cells.webp', 'Red blood cells');
-  art('artBody', '/thumbs/body.webp', 'Heart, lungs, liver and kidneys');
+  art('artBlood', import.meta.env.BASE_URL + 'thumbs/cells.webp', 'Red blood cells');
+  art('artBody', import.meta.env.BASE_URL + 'thumbs/body.webp', 'Heart, lungs, liver and kidneys');
 }
 function paintNotes() {}
 
@@ -227,7 +227,7 @@ function activate(w) {
   worlds.forEach((x) => x.classList.toggle('active', x === w));
   sfx('tap');
   // start fetching the chosen world before the student taps Enter
-  prefetchPage(w.dataset.world === 'anatomy' ? '/anatomy/' : '/blood/');
+  prefetchPage(w.dataset.world === 'anatomy' ? import.meta.env.BASE_URL + 'anatomy/' : import.meta.env.BASE_URL + 'blood/');
   if (w.dataset.world === 'anatomy') prefetchModels();
 }
 worlds.forEach((w) => {
@@ -275,8 +275,8 @@ function showHero() {
 }
 async function begin(x, y) {
   sfx('whoosh');
-  prefetchPage('/blood/');
-  prefetchPage('/anatomy/');
+  prefetchPage(import.meta.env.BASE_URL + 'blood/');
+  prefetchPage(import.meta.env.BASE_URL + 'anatomy/');
   await sunReveal(x, y, 'var(--sun)', 0.2);
   history.pushState({ w: 1 }, '', '#worlds');
   pushedWorlds = true;
