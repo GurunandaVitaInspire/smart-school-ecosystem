@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>User Guide · Smart School AI Tools</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#060A11;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.075);--line:rgba(255,255,255,.11);--ink:#EAF0F8;--muted:#9BA9BC;--mint:#5EF2B0;
+  --head:"Baloo Tammudu 2","Baloo 2",system-ui,sans-serif;
+  --body:"Hind Guntur","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
+.top{position:sticky;top:0;z-index:10;background:rgba(6,10,17,.96);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.top a.back{color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 4px}
+.top b{font-family:var(--head);font-weight:700;font-size:1.05rem;color:var(--muted)}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.15;margin:6px 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+h2{font-family:var(--head);font-weight:700;font-size:1.35rem;margin:34px 0 10px;color:#fff}
+h2 i{font-style:normal;color:var(--mint);margin-right:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:1.05rem;color:#fff}
+.card p{margin:0;color:#D5DEEA}
+.card p+p{margin-top:6px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px 14px 56px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--mint);color:#04210F;font-weight:800;display:grid;place-items:center}
+.steps b{color:#fff}
+.tools{list-style:none;padding:0;margin:0;counter-reset:t}
+.tools li{counter-increment:t;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px 52px;margin:10px 0}
+.tools li::before{content:counter(t);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--mint);font-weight:800;display:grid;place-items:center}
+.tools b{display:block;color:#fff}
+.tools span{color:#D5DEEA}
+.tip{border-left:3px solid var(--mint);background:rgba(94,242,176,.07);border-radius:0 14px 14px 0;padding:10px 14px;margin:10px 0;color:#D5DEEA}
+.q{margin:10px 0}
+.q b{display:block;color:#fff}
+.q span{color:#D5DEEA}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chips em{font-style:normal;font-weight:800;font-size:.86rem;padding:3px 10px;border-radius:999px;color:#fff}
+.a1{background:#15803d}.a2{background:#86efac;color:#052e16!important}.b{background:#2563eb}.c{background:#fde047;color:#422006!important}.d1{background:#ea580c}.d2{background:#dc2626}
+footer{max-width:760px;margin:0 auto;padding:10px 16px 34px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line)}
+footer b{color:var(--ink)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Smart School theme (light, with dark mode) over the guide's own layout */
+:root{--bg:#F3F6F4;--panel:#FFFFFF;--panel2:#EDF2EF;--line:#E0E8E3;--ink:#0C241D;--muted:#5D7068;--mint:#0F5C46;--txt:#2D463E;--hi:#0C241D;--tipbg:#E3F6EE;color-scheme:light;
+  --head:"Plus Jakarta Sans","Baloo Tammudu 2","Noto Sans Telugu",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#06150F;--panel:#0C2119;--panel2:#0F281F;--line:#1A3A2E;--ink:#E6F4EE;--muted:#8FAA9E;--mint:#7FF0C0;--txt:#C2D9CF;--hi:#FFFFFF;--tipbg:#0F3427;color-scheme:dark}}
+.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top a.back{color:var(--ink)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h2,.card h3,.steps b,.tools b,.q b{color:var(--hi)}
+.card p,.tools span,.tip,.q span{color:var(--txt)}
+.card,.steps li,.tools li{box-shadow:0 1px 2px rgba(12,36,29,.06),0 8px 24px -14px rgba(12,36,29,.18)}
+.steps li::before{background:var(--mint);color:var(--bg)}
+.tip{background:var(--tipbg)}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a class="back" href="index.html">← Home</a><b>User Guide</b></div></div>
+<main>
+  <h1>User Guide</h1>
+  <p class="sub">Smart School AI Tools ని సులభంగా వాడే విధానం</p>
+
+  <h2><i>▶</i>మొదలుపెట్టడం: 3 అడుగులు</h2>
+  <ol class="steps">
+    <li><b>Marks Entry Sheet తయారు చేయండి</b> (హోమ్ పేజీలో Step 1). UDISE+ నుంచి డౌన్‌లోడ్ చేసిన “Students Details” ఫైల్‌ను హోమ్ పేజీలో ఇవ్వండి. పిల్లల పేర్లతో ఒక షీట్ తనంతట అదే డౌన్‌లోడ్ అవుతుంది. ప్రతి తరగతికి ఒక ట్యాబ్ ఉంటుంది.</li>
+    <li><b>షీట్‌లో మార్కులు నింపండి.</b> పసుపు గడుల్లో మార్కులు టైప్ చేయండి. గ్రేడ్లు, మొత్తాలు, ఫలితం, ర్యాంకులు వాటంతట అవే నిండిపోతాయి. Excel లో లేదా Google Sheets లో తెరవవచ్చు.</li>
+    <li><b>నింపిన షీట్ ఇవ్వండి</b> (హోమ్ పేజీలో Step 2). “Upload Excel file” (.xlsx, .xls, .csv) నొక్కండి, లేదా Google Sheet లింక్ పెట్టి “Load” నొక్కండి. పాఠశాల పేరు, అడ్రస్ ఒక్కసారి రాయండి. షీట్‌ను ఒక్కసారి ఇస్తే చాలు, అన్ని టూల్స్ ఆ షీట్‌నే వాడతాయి.</li>
+  </ol>
+  <div class="tip"><b>Google Sheet అయితే:</b> ముందు Share నొక్కి “Anyone with the link” ను Viewer గా పెట్టండి, తర్వాత ఆ లింక్ కాపీ చేసి ఇవ్వండి.</div>
+  <p>తర్వాత హోమ్ పేజీలో <b>Step 3</b> దగ్గర కావలసిన టూల్ ఎంచుకోండి. ఫోన్‌లో ఒక టూల్ తెరిచి వెనక్కి వస్తే, హోమ్ పేజీ మీరు ఆగిన చోటే ఉంటుంది.</p>
+
+  <h2><i>🌐</i>భాష: తెలుగు | English</h2>
+  <div class="card"><p>హోమ్ పేజీ పైన “తెలుగు | English” లో ఒకటి నొక్కండి. ఎంచుకున్న భాష కింద గీత కనిపిస్తుంది. దాని ప్రకారం <b>Report Cards, Progress Cards, Subject Analysis</b> ఆ భాషలో వస్తాయి. ఒక్క చోట ఎంచుకుంటే చాలు.</p></div>
+
+  <h2><i>🧰</i>టూల్స్ ఏం చేస్తాయి?</h2>
+  <ol class="tools">
+    <li><b>Student Report Cards</b><span>మార్కుల షీట్ నుంచి ప్రతి విద్యార్థికి రిపోర్ట్ కార్డ్. విద్యార్థిని ఎంచుకుని చూడండి; PDF గా డౌన్‌లోడ్, ప్రింట్ లేదా షేర్ చేయవచ్చు. అందరివీ ఒకేసారి డౌన్‌లోడ్ చేయవచ్చు.</span></li>
+    <li><b>Digital Progress Cards</b><span>ప్రతి విద్యార్థికి ఒక వ్యక్తిగత లింక్, ఆడియోతో, తల్లిదండ్రులకు WhatsApp లో పంపడానికి. ఆ లింక్ ఆ ఒక్క విద్యార్థి వివరాలే చూపిస్తుంది కాబట్టి ఆ తల్లిదండ్రులకే పంపండి.</span></li>
+    <li><b>Rank Lists</b><span>ఏ పరీక్షకైనా తరగతి ర్యాంక్ జాబితా, A4 పేజీల్లో సమంగా పంచి, తరగతి గదిలో అతికించడానికి.</span></li>
+    <li><b>Grading Abstract</b><span>సబ్జెక్టుల వారీగా గ్రేడ్ల లెక్కలు (అబ్బాయిలు, అమ్మాయిలు, మొత్తం), పాస్ శాతంతో, ఒకే A4 పేజీలో.</span></li>
+    <li><b>Subject Analysis</b><span>ఒక తరగతిలో ఒక సబ్జెక్ట్ అన్ని పరీక్షల విశ్లేషణ, రెండు పేజీల PDF. 10వ తరగతికి పబ్లిక్ పరీక్ష వివరాలు, మిషన్ మార్చ్ ప్రణాళిక కూడా వస్తాయి.</span></li>
+    <li><b>Class Dashboard</b><span>ఒక తరగతి సంవత్సరమంతా ఒక చూపులో: పాస్ శాతం, గ్రేడ్లు, సబ్జెక్ట్ వృత్తాలు, పరీక్షల ధోరణి, హాజరు హెచ్చరికలు, శ్రద్ధ అవసరమైన పిల్లలు. అంకెలు మాత్రమే, టాపర్ల పేర్లు ఉండవు.</span></li>
+    <li><b>School Dashboard</b><span>అన్ని తరగతులు, అన్ని సబ్జెక్టులు ఒకే చిత్రంలో: ఫలితాలు, గ్రేడ్లు, తరగతి × సబ్జెక్ట్, పరీక్షల ధోరణి, హాజరు. అంకెలు మాత్రమే.</span></li>
+    <li><b>Smart Attendance Tracker</b><span>మార్కుల షీట్‌లోని హాజరు నుంచి మొత్తం పాఠశాల హాజరు. 75% కంటే తక్కువ ఉన్నవారు ఎరుపు, 50% కంటే తక్కువ ఉన్నవారు ముదురు ఎరుపు. తరగతి వారీగా, నెల వారీగా.</span></li>
+    <li><b>బడి పిలుస్తోంది</b><span>ఆ రోజు బడికి రాని పిల్లల తల్లిదండ్రులకు WhatsApp సందేశాలు. ఇది వేరే సైట్, కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది.</span></li>
+    <li><b>Substitute Teacher Time Table</b><span>టైమ్ టేబుల్ ఒక్కసారి ఇవ్వండి, ఆ రోజు రాని టీచర్లను గుర్తించండి, ప్రత్యామ్నాయ టైమ్ టేబుల్‌ను PDF గా డౌన్‌లోడ్ చేయండి. దీనికి మార్కుల షీట్ కాదు, టైమ్ టేబుల్ ఫైల్ కావాలి.</span></li>
+  </ol>
+
+  <h2><i>📋</i>కార్డులోని మార్కుల టేబుల్</h2>
+  <div class="card">
+    <p>మార్కులు నింపిన పరీక్షలే టేబుల్‌లో కనిపిస్తాయి (FA-1 నుంచి SA-2 వరకు). ప్రతి పరీక్షకు “Marks”, “Grade” అని రెండు కాలమ్స్. FA లకు ఒక “Max” కాలమ్, SA లకు ఒక “Max” కాలమ్, గరిష్ట మార్కులు మీ షీట్ నుంచే వస్తాయి.</p>
+    <p>గ్రేడ్‌కు రంగు ఉంటుంది:</p>
+    <div class="chips"><em class="a1">A1</em><em class="a2">A2</em><em class="b">B1</em><em class="b">B2</em><em class="c">C1</em><em class="c">C2</em><em class="d1">D1</em><em class="d2">D2</em></div>
+  </div>
+
+  <h2><i>📲</i>ఫోన్‌లో యాప్‌లా వాడటం</h2>
+  <div class="card">
+    <p>పైన “📲 Install” కనిపిస్తే దాన్ని నొక్కండి. కనిపించకపోతే Chrome లో ⋮ మెనూ → “Install app”. iPhone లో Safari లో Share → “Add to Home Screen”.</p>
+    <p>ఒకసారి ఇంటర్నెట్‌తో తెరిచిన తర్వాత ఇంటర్నెట్ లేకపోయినా పేజీలు తెరుచుకుంటాయి. Google Sheet లింక్‌లు, WhatsApp కి మాత్రం ఇంటర్నెట్ కావాలి.</p>
+  </div>
+
+  <h2><i>🛟</i>సమస్యలు, పరిష్కారాలు</h2>
+  <div class="q"><b>“No marks sheet yet” అని వస్తే?</b><span>హోమ్ పేజీలో Step 2 లో నింపిన షీట్ ఇవ్వండి, తర్వాత టూల్ మళ్ళీ తెరవండి.</span></div>
+  <div class="q"><b>కార్డులో గ్రేడ్ గడులు ఖాళీగా వస్తే?</b><span>షీట్‌లోని గ్రేడ్లు ఫార్ములాల నుంచి వస్తాయి. షీట్‌ను Excel లో లేదా Google Sheets లో తెరిచి, సేవ్ చేసిన తర్వాత మళ్ళీ ఇవ్వండి.</span></div>
+  <div class="q"><b>కొత్త షీట్ ఇస్తే?</b><span>పాత షీట్ స్థానంలో కొత్తది వస్తుంది. అన్ని టూల్స్ కొత్త షీట్‌నే చూపిస్తాయి.</span></div>
+  <div class="q"><b>“Could not read…” అని వస్తే?</b><span>మన Marks Entry Sheet నే వాడుతున్నారో చూడండి. UDISE+ ఫైల్‌ను మార్కుల షీట్‌గా ఇవ్వకండి, అది Step 1 కోసం మాత్రమే.</span></div>
+  <div class="q"><b>విద్యార్థుల వివరాలు ఎక్కడికైనా వెళ్తాయా?</b><span>లేదు. షీట్ మీ ఫోన్ బ్రౌజర్‌లోనే చదవబడుతుంది, ఏ సర్వర్‌కీ పంపబడదు.</span></div>
+</main>
+<footer>
+  <b>V. V. Ramana Murthy, M.Sc., B.Ed.</b><br>ZPHS Gurajanapalli, Karapa Mandal, Kakinada District, AP<br>© 2026 V. V. Ramana Murthy. All rights reserved.
+</footer>
+<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+</body>
+</html>
