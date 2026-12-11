@@ -13,8 +13,8 @@ export default [
     id: 'report-card', side: 'teacher', title: 'Smart School Tools',
     blurb: 'Upload class marks, generate progress cards and send them to parents on WhatsApp or SMS.',
     tag: 'Report cards', color: '#2f6fed', icon: 'card',
-    // Needs its FastAPI backend + Postgres, so locally we link the live deployment.
-    url: 'https://smart-school-tools.vercel.app/',
+    // Reads the marks sheet in the browser; api/tts.js (Telugu voice) and /labs only work on Vercel.
+    dir: 'apps/smart-school', ownSW: true, port: 5176, url: 'https://smart-school-tools.vercel.app/',
   },
   {
     id: 'physics', side: 'student', title: 'Physics Lab 3D',
