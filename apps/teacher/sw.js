@@ -9,6 +9,8 @@ const SHELL = ['./', 'index.html', 'guide.html', 'report-card.html', 'progress-c
 const HEAVY = ['vendor/xlsx.full.min.js', 'vendor/html2pdf.bundle.min.js', 'vendor/jszip.min.js', 'vendor/html2canvas.min.js', 'vendor/jspdf.umd.min.js',
   ['anek-telugu-latin-400-normal.woff2', 'anek-telugu-latin-500-normal.woff2', 'anek-telugu-latin-600-normal.woff2', 'anek-telugu-latin-700-normal.woff2', 'anek-telugu-latin-ext-400-normal.woff2', 'anek-telugu-latin-ext-500-normal.woff2', 'anek-telugu-latin-ext-600-normal.woff2', 'anek-telugu-latin-ext-700-normal.woff2', 'anek-telugu-telugu-400-normal.woff2', 'anek-telugu-telugu-500-normal.woff2', 'anek-telugu-telugu-600-normal.woff2', 'anek-telugu-telugu-700-normal.woff2', 'baloo-2-latin-600-normal.woff2', 'baloo-2-latin-700-normal.woff2', 'baloo-2-latin-800-normal.woff2', 'baloo-2-latin-ext-600-normal.woff2', 'baloo-2-latin-ext-700-normal.woff2', 'baloo-2-latin-ext-800-normal.woff2', 'baloo-tammudu-2-latin-600-normal.woff2', 'baloo-tammudu-2-latin-700-normal.woff2', 'baloo-tammudu-2-latin-800-normal.woff2', 'baloo-tammudu-2-latin-ext-600-normal.woff2', 'baloo-tammudu-2-latin-ext-700-normal.woff2', 'baloo-tammudu-2-latin-ext-800-normal.woff2', 'baloo-tammudu-2-telugu-600-normal.woff2', 'baloo-tammudu-2-telugu-700-normal.woff2', 'baloo-tammudu-2-telugu-800-normal.woff2', 'hind-guntur-latin-400-normal.woff2', 'hind-guntur-latin-500-normal.woff2', 'hind-guntur-latin-600-normal.woff2', 'hind-guntur-latin-700-normal.woff2', 'hind-guntur-latin-ext-400-normal.woff2', 'hind-guntur-latin-ext-500-normal.woff2', 'hind-guntur-latin-ext-600-normal.woff2', 'hind-guntur-latin-ext-700-normal.woff2', 'hind-guntur-telugu-400-normal.woff2', 'hind-guntur-telugu-500-normal.woff2', 'hind-guntur-telugu-600-normal.woff2', 'hind-guntur-telugu-700-normal.woff2', 'hind-latin-400-normal.woff2', 'hind-latin-500-normal.woff2', 'hind-latin-600-normal.woff2', 'hind-latin-700-normal.woff2', 'hind-latin-ext-400-normal.woff2', 'hind-latin-ext-500-normal.woff2', 'hind-latin-ext-600-normal.woff2', 'hind-latin-ext-700-normal.woff2', 'noto-sans-latin-400-normal.woff2', 'noto-sans-latin-600-normal.woff2', 'noto-sans-latin-700-normal.woff2', 'noto-sans-latin-800-normal.woff2', 'noto-sans-latin-ext-400-normal.woff2', 'noto-sans-latin-ext-600-normal.woff2', 'noto-sans-latin-ext-700-normal.woff2', 'noto-sans-latin-ext-800-normal.woff2', 'noto-sans-telugu-latin-400-normal.woff2', 'noto-sans-telugu-latin-600-normal.woff2', 'noto-sans-telugu-latin-700-normal.woff2', 'noto-sans-telugu-latin-ext-400-normal.woff2', 'noto-sans-telugu-latin-ext-600-normal.woff2', 'noto-sans-telugu-latin-ext-700-normal.woff2', 'noto-sans-telugu-telugu-400-normal.woff2', 'noto-sans-telugu-telugu-600-normal.woff2', 'noto-sans-telugu-telugu-700-normal.woff2'].map(f => 'fonts/' + f)].flat();
 
+const OWN_DIRS = ['assets', 'extra-work', 'fonts', 'icons', 'models', 'vendor'];
+
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);
@@ -33,8 +35,8 @@ self.addEventListener('message', e => {
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url); if (u.origin !== self.location.origin) return;     // Google Sheets, WhatsApp, etc.
-  if (u.pathname.startsWith('/api/') || u.pathname.startsWith('/labs')) return;   // Telugu voice service, Science Labs: always live
-  if (/^\/(physics|chemistry|maths|biology|maps)\//.test(u.pathname)) return;      // student apps on this site: they look after their own offline copies
+  // only this app's own files: root pages and its own folders. /api, /labs and the student apps (/physics/ ...) are left alone
+  if (u.pathname.indexOf('/', 1) > 0 && !OWN_DIRS.includes(u.pathname.split('/')[1])) return;
   e.respondWith((async () => {
     const c = await caches.open(VERSION);
     const hit = await c.match(r, { ignoreSearch: true });

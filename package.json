@@ -2,7 +2,6 @@
   "name": "smart-school",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "start": "npx serve dist"
+    "build": "node scripts/build.mjs"
   }
 }

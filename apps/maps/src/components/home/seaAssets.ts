@@ -2,7 +2,7 @@
  * The landing-page sea clip. On the web it is served from `public/scene/` (cached, and only
  * downloaded when the sea comes near the screen); the apps stream the same file from the site.
  */
-const BASE = process.env.EXPO_PUBLIC_BASE_PATH ?? ''; // '/maps' in the combined site
+const BASE = process.env.EXPO_BASE_URL ?? ''; // Expo fills this from experiments.baseUrl ('/maps' in the combined site)
 export const SEA_POSTER = `${BASE}/scene/sea-poster.jpg`;
 export const SEA_VIDEO = [
   { src: `${BASE}/scene/sea.webm`, type: 'video/webm' },
