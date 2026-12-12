@@ -30,7 +30,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keep = new Set([CORE, MEDIA, FONTS]);
     // ssl-te-* holds the Telugu clips; the page (audio.js) names it and clears old versions itself
-    for (const k of await caches.keys()) if (k.startsWith('ssl-core-') && !keep.has(k)) await caches.delete(k); // other apps on this domain keep their caches
+    for (const k of await caches.keys()) if (k.startsWith('ssl-core-') && !keep.has(k)) await caches.delete(k); // other apps on this site keep their caches
     await self.clients.claim();
   })());
 });

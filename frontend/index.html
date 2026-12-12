@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart School</title>
+<meta name="description" content="All learning apps for teachers and students in one place.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6fed'/%3E%3Cpath d='M6 13l10-5 10 5-10 5z' fill='white'/%3E%3Cpath d='M10 15v5c3 3 9 3 12 0v-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --ink: #17181c; --muted: #5d6170; --line: #e4e1d8;
+    --teacher: #2f6fed; --student: #ff7a1a; --shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 24px rgb(0 0 0 / .06);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111216; --surface: #1a1c22; --ink: #f1f2f5; --muted: #a3a7b4; --line: #2a2d36;
+      --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .35); color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding: 20px 0; }
+  header .wrap { display: flex; align-items: center; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; }
+  .logo svg { width: 32px; height: 32px; }
+  .back { margin-left: auto; display: none; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .back:hover { border-color: var(--muted); }
+  body[data-view="teacher"] .back, body[data-view="student"] .back { display: inline-flex; }
+
+  .hero { padding: 40px 0 28px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 12px; max-width: 14ch; }
+  .hero p { color: var(--muted); font-size: 18px; margin: 0; max-width: 52ch; }
+
+  /* 3D tilt cards (vanilla port of the 21st.dev InteractiveTravelCard) */
+  .roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; padding: 8px 0 64px; perspective: 1000px; }
+  .role { position: relative; display: block; width: min(100%, 22rem); height: 26rem; border-radius: 1rem; border: 1px solid rgb(127 127 127 / .2); box-shadow: 0 25px 50px -12px rgb(0 0 0 / .25); transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s cubic-bezier(.2,.8,.3,1.2); color: #fff; }
+  .role .inner { position: absolute; inset: 1rem; display: flex; flex-direction: column; justify-content: space-between; padding: 1.1rem; border-radius: .75rem; overflow: hidden; transform: translateZ(50px); transform-style: preserve-3d; box-shadow: 0 10px 15px -3px rgb(0 0 0 / .2); }
+  .role.teacher .inner { background: radial-gradient(circle at 80% 15%, #6f9bff 0, transparent 45%), linear-gradient(160deg, #2f6fed, #12307f); }
+  .role.student .inner { background: radial-gradient(circle at 80% 15%, #ffc36b 0, transparent 45%), linear-gradient(160deg, #ff7a1a, #b3300a); }
+  .role .art { position: absolute; right: -8%; bottom: 14%; width: 80%; opacity: .22; pointer-events: none; }
+  .role .inner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / .15), transparent 40%, rgb(0 0 0 / .5)); pointer-events: none; }
+  .role .head, .role .btn { position: relative; z-index: 1; }
+  .role .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; transform: translateZ(50px); }
+  .role h2 { margin: 0; font-size: 1.75rem; line-height: 1.15; }
+  .role .sub { margin: 4px 0 0; font-size: .9rem; font-weight: 300; color: rgb(255 255 255 / .85); max-width: 24ch; }
+  .role .arrow { flex: none; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 999px; background: rgb(255 255 255 / .2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); backdrop-filter: blur(4px); transition: transform .2s, background .2s; transform: translateZ(60px); }
+  .role:hover .arrow { background: rgb(255 255 255 / .3); transform: translateZ(60px) scale(1.1) rotate(2.5deg); }
+  .role .btn { display: block; padding: .8rem; border-radius: .5rem; text-align: center; font-weight: 600; background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); backdrop-filter: blur(12px); transition: transform .2s, background .2s; transform: translateZ(40px); }
+  .role:hover .btn { background: rgb(255 255 255 / .22); transform: translateZ(40px) scale(1.03); }
+  .role:active .btn { transform: translateZ(40px) scale(.97); }
+  .role .count { display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px; background: rgb(255 255 255 / .18); font-size: 12px; font-weight: 600; }
+
+  .section-title { display: flex; align-items: baseline; gap: 12px; padding: 32px 0 20px; }
+  .section-title h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); letter-spacing: -.02em; }
+  .section-title span { color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding-bottom: 56px; }
+  .app { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease; }
+  .app:hover, .app:focus-visible { transform: translateY(-3px); border-color: var(--c); }
+  .app .icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+  .app .icon svg { width: 28px; height: 28px; }
+  .app .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c); }
+  .app h3 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .app p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .app .open { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--c); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 16px 0 20px; }
+    .roles { gap: 20px; }
+    .role { height: 19rem; }
+  }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--teacher); outline-offset: 3px; }
+  footer { color: var(--muted); font-size: 13px; padding: 0 0 32px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body data-view="home">
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6fed"/><path d="M6 13l10-5 10 5-10 5z" fill="#fff"/><path d="M10 15v5c3 3 9 3 12 0v-5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+      Smart School
+    </a>
+    <button class="back" type="button" onclick="location.hash=''">&larr; All</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="home">
+    <div class="hero">
+      <h1>Learn by doing. Teach with less effort.</h1>
+      <p>Every classroom app in one place. Pick who you are to see your apps.</p>
+    </div>
+    <div class="roles">
+      <a class="role teacher" href="#teacher" aria-label="Teachers: open teacher apps">
+        <div class="inner">
+          <svg class="art" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><path d="M3 5h18v11H3z"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></svg>
+          <div class="head">
+            <div><h2>Teachers</h2><p class="sub">Report cards, parent links, dashboards and attendance.</p><span class="count" data-count="teacher"></span></div>
+            <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+          <span class="btn">Open teacher apps</span>
+        </div>
+      </a>
+      <a class="role student" href="#student" aria-label="Students: open student apps">
+        <div class="inner">
+          <svg class="art" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>
+          <div class="head">
+            <div><h2>Students</h2><p class="sub">3D labs and games for science, maths and maps.</p><span class="count" data-count="student"></span></div>
+            <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+          <span class="btn">Open student apps</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="list" hidden>
+    <div class="section-title"><h1 id="list-title"></h1><span id="list-count"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="wrap">ZPHS Gurajanapalli · Smart School</footer>
+
+<script type="module">
+  // The apps on this site. Each one is served from its own folder (see scripts/build.mjs).
+  const apps = [
+    { side: 'teacher', href: '/teacher/', title: 'Smart School AI Tools', tag: 'Report cards', color: '#2f6fed', icon: 'card',
+      blurb: 'Upload class marks once: report cards, progress cards for parents on WhatsApp, rank lists, dashboards and attendance.' },
+    { side: 'student', href: '/physics/', title: 'Physics Lab 3D', tag: 'Physics', color: '#ff7a1a', icon: 'bolt',
+      blurb: '22 Class X activities: light, electricity, magnetism and reactions in a 3D lab.' },
+    { side: 'student', href: '/chemistry/', title: 'Smart Science Lab', tag: 'Chemistry', color: '#12a39a', icon: 'flask',
+      blurb: 'Atoms and molecules: 5 games, 100 questions and a 3D element lab.' },
+    { side: 'student', href: '/maths/', title: 'Math Trail', tag: 'Maths', color: '#7c4dff', icon: 'sigma',
+      blurb: '17 stops of hands-on maths games, basics to Class 10, in English and Telugu.' },
+    { side: 'student', href: '/biology/', title: 'Bio Explorer', tag: 'Biology', color: '#e5484d', icon: 'leaf',
+      blurb: 'Interactive 3D anatomy and the journey of blood, in Telugu and English.' },
+    { side: 'student', href: '/maps/', title: 'Open Map Lab', tag: 'Geography', color: '#1f9d55', icon: 'globe',
+      blurb: 'Geography games: India jigsaw, states, rivers and world maps.' },
+  ];
+
+  const ICONS = {
+    card: '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    flask: '<path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
+    sigma: '<path d="M18 4H6l6 8-6 8h12"/>',
+    leaf: '<path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21l8-8"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  };
+  const NAMES = { teacher: 'Teacher apps', student: 'Student apps' };
+
+  for (const el of document.querySelectorAll('[data-count]')) {
+    const n = apps.filter((a) => a.side === el.dataset.count).length;
+    el.textContent = `${n} app${n === 1 ? '' : 's'}`;
+  }
+
+  // 3D tilt: mouse only (touch screens skip it), and not for reduced-motion users.
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    for (const card of document.querySelectorAll('.role')) {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 21}deg`);
+        card.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 21}deg`);
+      });
+      card.addEventListener('pointerleave', () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
+    }
+  }
+
+  const grid = document.getElementById('grid');
+  function render() {
+    const side = location.hash.slice(1);
+    const list = NAMES[side] ? apps.filter((a) => a.side === side) : null;
+    document.body.dataset.view = list ? side : 'home';
+    document.getElementById('home').hidden = !!list;
+    document.getElementById('list').hidden = !list;
+    if (!list) return;
+    document.getElementById('list-title').textContent = NAMES[side];
+    document.getElementById('list-count').textContent = `${list.length} available`;
+    grid.innerHTML = list.map((a) => `<a class="app" style="--c:${a.color}" href="${a.href}">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.icon]}</svg></div>
+        <span class="tag">${a.tag}</span>
+        <h3>${a.title}</h3>
+        <p>${a.blurb}</p>
+        <span class="open">Open &rarr;</span>
+      </a>`).join('');
+    window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>

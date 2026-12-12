@@ -1,5 +1,6 @@
 // Builds every app into one folder, dist/, served by one Vercel project:
-//   /            teacher site (apps/teacher, plain files, no build)
+//   /            landing page with Teacher and Student cards (frontend/, plain files)
+//   /teacher/    teacher tools (apps/teacher, plain files, no build)
 //   /physics/ /chemistry/ /biology/   Vite apps
 //   /maths/      plain files, no build
 //   /maps/       Expo web export
@@ -14,7 +15,8 @@ const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'dist');
 
 const apps = {
-  teacher: { to: '', copy: '.', skip: ['api'] },
+  home: { dir: 'frontend', to: '', copy: '.' },
+  teacher: { copy: '.', skip: ['api'] },
   physics: { cmd: 'npm run build' },
   chemistry: { cmd: 'npm run build', offline: true },
   biology: { cmd: 'npm run build', env: { BASE_PATH: '/biology/' } },
@@ -46,7 +48,7 @@ if (!only) rmSync(out, { recursive: true, force: true });
 
 for (const [name, app] of Object.entries(apps)) {
   if (only && only !== name) continue;
-  const dir = join(root, 'apps', name);
+  const dir = join(root, app.dir ?? join('apps', name));
   const to = app.to ?? name;
   const dest = join(out, to);
   const run = (cmd) => execSync(cmd, { cwd: dir, stdio: 'inherit', env: { ...process.env, ...app.env } });
@@ -57,7 +59,7 @@ for (const [name, app] of Object.entries(apps)) {
   }
   const from = join(dir, app.copy ?? 'dist');
   const skip = new Set(['node_modules', '.claude', '.gitignore', 'README.md', ...(app.skip ?? [])].map((f) => join(from, f)));
-  if (to) rmSync(dest, { recursive: true, force: true }); // no stale files on a one-app rebuild (teacher is the root, never wiped)
+  if (to) rmSync(dest, { recursive: true, force: true }); // no stale files on a one-app rebuild (the root is never wiped)
   mkdirSync(dest, { recursive: true });
   cpSync(from, dest, { recursive: true, filter: (src) => !skip.has(src) });
   // a build that wrote nowhere would otherwise deploy as a silent 404
