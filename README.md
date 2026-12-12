@@ -37,3 +37,4 @@ The local server does not run `/api` functions or the `/maps` deep-link rewrite;
 1. Put it in `apps/<name>/` and make its paths work under `/<name>/` (relative URLs, or a base-path setting).
 2. Add one line to `apps` in `scripts/build.mjs` (`offline: true` if it has no service worker of its own).
 3. Add a card to the `apps` list in `frontend/index.html`.
+4. Add `frontend/thumbs/<name>.webp`, a 640×400 screenshot of the app's front page (the card shows it). Retake a thumbnail when an app's front page changes.

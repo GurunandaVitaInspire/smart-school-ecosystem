@@ -59,6 +59,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding-bottom: 56px; }
   .app { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease; }
   .app:hover, .app:focus-visible { transform: translateY(-3px); border-color: var(--c); }
+  .app .shot { display: block; width: calc(100% + 44px); height: auto; aspect-ratio: 16 / 10; margin: -22px -22px 4px; object-fit: cover; object-position: top; border-radius: 19px 19px 0 0; border-bottom: 1px solid var(--line); background: var(--line); }
   .app .icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
   .app .icon svg { width: 28px; height: 28px; }
   .app .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c); }
@@ -180,7 +181,9 @@
     if (!list) return;
     document.getElementById('list-title').textContent = NAMES[side];
     document.getElementById('list-count').textContent = `${list.length} available`;
+    // thumbs/<app>.webp: a screenshot of that app's own front page
     grid.innerHTML = list.map((a) => `<a class="app" style="--c:${a.color}" href="${a.href}">
+        <img class="shot" src="thumbs/${a.href.split('/')[1]}.webp" alt="${a.title} front page" width="640" height="400" loading="lazy">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.icon]}</svg></div>
         <span class="tag">${a.tag}</span>
         <h3>${a.title}</h3>
