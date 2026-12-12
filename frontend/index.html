@@ -59,7 +59,9 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding-bottom: 56px; }
   .app { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease; }
   .app:hover, .app:focus-visible { transform: translateY(-3px); border-color: var(--c); }
-  .app .shot { display: block; width: calc(100% + 44px); height: auto; aspect-ratio: 16 / 10; margin: -22px -22px 4px; object-fit: cover; object-position: top; border-radius: 19px 19px 0 0; border-bottom: 1px solid var(--line); background: var(--line); }
+  .app .shot { display: block; width: calc(100% + 44px); height: auto; aspect-ratio: 16 / 10; margin: -22px -22px 4px; object-fit: cover; object-position: top; border-radius: 19px 19px 0 0; background: var(--line);
+    /* fades out toward the bottom so the picture melts into the card */
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgb(0 0 0 / .35) 80%, transparent); mask-image: linear-gradient(to bottom, #000 45%, rgb(0 0 0 / .35) 80%, transparent); }
   .app .icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
   .app .icon svg { width: 28px; height: 28px; }
   .app .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c); }
