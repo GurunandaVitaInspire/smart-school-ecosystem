@@ -5,7 +5,7 @@
 // variables, or the x-bh-user / x-bh-key / x-bh-pipeline headers from the app's Settings.
 // Flow (Bhashini docs): 1) pipeline config call → serviceId + callback URL + inference key,
 // 2) compute call to the callback URL with that key.
-import { readJson, send, header } from './_shared.js';
+import { readJson, send, header, sameSite } from './_shared.js';
 
 const CONFIG_URL = 'https://meity-auth.ulcacontrib.org/ulca/apis/v0/model/getModelsPipeline';
 const DEFAULT_PIPELINE = '64392f96daac500b55c543cd';
@@ -48,6 +48,7 @@ async function compute(creds, task, language, input, extra = {}) {
 }
 
 export default async function handler(req, res) {
+  if (!sameSite(req)) return send(res, 403, { error: 'origin' });
   if (req.method !== 'POST') return send(res, 405, { error: 'Use POST' });
   const creds = {
     user: header(req, 'x-bh-user') || process.env.BHASHINI_USER_ID,

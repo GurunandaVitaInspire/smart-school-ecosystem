@@ -3,12 +3,13 @@
 // GET  ?voices=1                          → { voices: [{ id, name }] }
 // The key comes from the ELEVENLABS_API_KEY environment variable, or from the
 // x-el-key header when a teacher typed their own key in the app's Settings.
-import { readJson, send, header } from './_shared.js';
+import { readJson, send, header, sameSite } from './_shared.js';
 
 const API = 'https://api.elevenlabs.io/v1';
 const TELUGU_MODELS = ['eleven_v3', 'eleven_v4', 'eleven_v4_turbo', 'eleven_v3_conversational'];
 
 export default async function handler(req, res) {
+  if (!sameSite(req)) return send(res, 403, { error: 'origin' });
   const key = header(req, 'x-el-key') || process.env.ELEVENLABS_API_KEY;
   if (!key) return send(res, 400, { error: 'No ElevenLabs API key. Add one in Settings or set ELEVENLABS_API_KEY on the server.' });
   try {

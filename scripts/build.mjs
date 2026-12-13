@@ -39,7 +39,10 @@ function addOffline(dest, to) {
   for (const f of files) hash.update(f).update(readFileSync(f));
   const urls = files.map((f) => `/${to}/` + relative(dest, f).split('\\').join('/').replace(/(^|\/)index\.html$/, '$1'));
   writeFileSync(join(dest, 'precache.json'), JSON.stringify(urls));
-  writeFileSync(join(dest, 'sw.js'), readFileSync(join(root, 'scripts/sw.js'), 'utf8').replace('__VERSION__', hash.digest('hex').slice(0, 10)));
+  const sw = readFileSync(join(root, 'scripts/sw.js'), 'utf8');
+  // with skipWaiting a page opened from the old cache would lose its files (404s) right after a deploy
+  if (/skipWaiting\(/.test(sw)) throw new Error('scripts/sw.js must not call skipWaiting()');
+  writeFileSync(join(dest, 'sw.js'), sw.replace('__VERSION__', hash.digest('hex').slice(0, 10)));
 }
 
 const only = process.argv[2];

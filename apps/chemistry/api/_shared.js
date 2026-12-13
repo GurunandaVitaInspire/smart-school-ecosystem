@@ -20,3 +20,12 @@ export const header = (req, name) => {
   const v = req.headers?.[name];
   return Array.isArray(v) ? v[0] : v || '';
 };
+
+/** Only our own pages may spend the server's voice keys (another site's page gets 403).
+    shortcut: a script outside a browser can fake these headers; add rate limiting if the bill shows abuse. */
+export function sameSite(req) {
+  const host = header(req, 'x-forwarded-host') || header(req, 'host');
+  const from = header(req, 'origin') || header(req, 'referer');
+  if (!from) return true; // some browsers send neither on same-origin requests
+  try { return new URL(from).host === host; } catch { return false; }
+}
