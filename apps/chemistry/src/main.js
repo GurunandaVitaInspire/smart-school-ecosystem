@@ -24,7 +24,13 @@ import { startTour, tourDone, tourRunning } from './tour/tour.js';
 import { HOME_TOUR } from './tour/steps.js';
 
 const app = document.getElementById('app');
-initEngine(document.getElementById('gl'));
+if (!initEngine(document.getElementById('gl'))) {
+  // no WebGL (graphics acceleration off or blocked): say why the 3D areas are empty
+  const msg = () => t('3D models need graphics acceleration. In Chrome: Settings → System → turn on “Use graphics acceleration when available”, then relaunch.');
+  const show = () => document.documentElement.style.setProperty('--nogl', JSON.stringify(msg()));
+  show(); document.addEventListener('langchange', show);
+  setTimeout(() => toast(msg(), 15000), 1500);
+}
 initTheme();
 initFx();
 initTilt();

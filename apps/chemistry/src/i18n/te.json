@@ -683,5 +683,6 @@
   "{sym} is not the symbol of any element. {name} is written {a}.": "{sym} ఏ మూలకానికీ సంకేతం కాదు. {name} ను {a} అని రాస్తారు.",
   "{sym} is the symbol of {name}, a different element.": "{sym} అనేది {name} సంకేతం, అది వేరే మూలకం.",
   "{v} goes under {ion}. Now the other one!": "{v} ను {ion} కింద రాయాలి. ఇప్పుడు మరొకటి!",
-  "This device has no Telugu voice.": "ఈ పరికరంలో తెలుగు గొంతు లేదు."
+  "This device has no Telugu voice.": "ఈ పరికరంలో తెలుగు గొంతు లేదు.",
+  "3D models need graphics acceleration. In Chrome: Settings → System → turn on “Use graphics acceleration when available”, then relaunch.": "3D నమూనాలకు గ్రాఫిక్స్ యాక్సిలరేషన్ కావాలి. Chrome లో: Settings → System → “Use graphics acceleration when available” ఆన్ చేసి, Chrome ను మళ్లీ తెరవండి."
 }
