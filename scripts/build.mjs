@@ -67,9 +67,12 @@ for (const [name, app] of Object.entries(apps)) {
   if (!existsSync(join(dest, 'index.html'))) throw new Error(`${name}: no index.html in dist/${to}`);
   // Chrome's Translate bubble fights the apps' own English/Telugu switch, so every page opts out of it.
   for (const f of walk(dest).filter((f) => f.endsWith('.html'))) {
-    const html = readFileSync(f, 'utf8');
-    if (/<html[^>]*translate=/.test(html)) continue;
-    writeFileSync(f, html.replace(/<html\b/, '<html translate="no"').replace(/<head>/i, '<head><meta name="google" content="notranslate">'));
+    let html = readFileSync(f, 'utf8');
+    if (!/<html[^>]*translate=/.test(html))
+      html = html.replace(/<html\b/, '<html translate="no"').replace(/<head>/i, '<head><meta name="google" content="notranslate">');
+    // Google Fonts must not hold up the first paint on a slow phone: show system text, swap when loaded
+    html = html.replace(/<link(?![^>]*\bmedia=)([^>]*fonts\.googleapis\.com\/css[^>]*rel="stylesheet")/g, `<link media="print" onload="this.media='all'"$1`);
+    writeFileSync(f, html);
   }
   if (app.offline) addOffline(dest, to);
 }

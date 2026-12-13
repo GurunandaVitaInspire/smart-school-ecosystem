@@ -30,7 +30,7 @@
   body[data-view="teacher"] .back, body[data-view="student"] .back { display: inline-flex; }
 
   .hero { padding: 40px 0 28px; }
-  .hero h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 12px; max-width: 14ch; }
+  .hero h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 12px; white-space: nowrap; }
   .hero p { color: var(--muted); font-size: 18px; margin: 0; max-width: 52ch; }
 
   /* 3D tilt cards (vanilla port of the 21st.dev InteractiveTravelCard) */
@@ -76,8 +76,13 @@
   }
   [hidden] { display: none !important; }
   :focus-visible { outline: 3px solid var(--teacher); outline-offset: 3px; }
-  footer { color: var(--muted); font-size: 13px; padding: 0 0 32px; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  footer { color: var(--muted); font-size: 13px; padding: 0 0 32px; overflow: hidden; }
+  .marquee { display: flex; width: max-content; animation: roll 50s linear infinite; }
+  .marquee span { padding-right: 4em; white-space: nowrap; }
+  .marquee b { color: var(--ink); font-weight: 600; }
+  @keyframes roll { to { transform: translateX(-50%); } }
+  footer:hover .marquee { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .marquee { animation: none; } }
 </style>
 </head>
 <body data-view="home">
@@ -94,7 +99,7 @@
 <main class="wrap">
   <section id="home">
     <div class="hero">
-      <h1>Learn by doing. Teach with less effort.</h1>
+      <h1>Learn by doing.</h1>
       <p>Every classroom app in one place. Pick who you are to see your apps.</p>
     </div>
     <div class="roles">
@@ -127,9 +132,12 @@
   </section>
 </main>
 
-<footer class="wrap">ZPHS Gurajanapalli · Smart School</footer>
+<footer class="wrap"><div class="marquee"><span>Developed by <b>V.V. Ramana Murthy, M.Sc, B.Ed.</b> · ZPHS Gurajanapalli · Tech support: <b>VitaInspire team · Gurunanda</b></span></div></footer>
 
 <script type="module">
+  // credits marquee: repeat the line so the scroll loops with no gap on wide screens
+  { const m = document.querySelector('.marquee'), c = m.firstElementChild;
+    for (let i = 0; i < 3; i++) { const x = c.cloneNode(true); x.setAttribute('aria-hidden', 'true'); m.append(x); } }
   // The apps on this site. Each one is served from its own folder (see scripts/build.mjs).
   const apps = [
     { side: 'teacher', href: '/teacher/', title: 'Smart School AI Tools', tag: 'Report cards', color: '#2f6fed', icon: 'card',

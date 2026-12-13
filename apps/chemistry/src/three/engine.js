@@ -13,6 +13,8 @@ const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
 let warp = 0, moodColor = new THREE.Color('#22d3ee'), moodTarget = new THREE.Color('#22d3ee');
 let frameTimes = [], quality = 2, W = 0, H = 0;
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// phones: a 3x screen would draw the full-screen background at 1.75x; 1x looks the same behind the UI and is ~3x cheaper
+const phone = window.matchMedia && matchMedia('(pointer: coarse) and (max-width: 900px)').matches;
 
 export function initEngine(canvas) {
   try {
@@ -40,7 +42,7 @@ export function initEngine(canvas) {
 
   buildStars();
   buildBigAtom();
-  buildFloaters();
+  if (!phone) buildFloaters(); // on phones they drift over cards and text
 
   resize();
   addEventListener('resize', resize);
@@ -48,12 +50,14 @@ export function initEngine(canvas) {
     pointer.x = (e.clientX / innerWidth) * 2 - 1;
     pointer.y = (e.clientY / innerHeight) * 2 - 1;
   }, { passive: true });
+  for (const s of stages) s.scene.environment = envTex; // stages made before the engine started
+  setTheme(lightMode);
   renderer.setAnimationLoop(frame);
   return true;
 }
 
 function setPixelRatio() {
-  const max = quality >= 2 ? 1.75 : quality === 1 ? 1.25 : 1;
+  const max = phone ? 1 : quality >= 2 ? 1.75 : quality === 1 ? 1.25 : 1;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, max));
 }
 function resize() {
@@ -68,7 +72,7 @@ function resize() {
 }
 
 function buildStars() {
-  const N = 1600;
+  const N = phone ? 700 : 1600;
   const geo = new THREE.BufferGeometry();
   starPos = new Float32Array(N * 3); starBase = new Float32Array(N);
   const col = new Float32Array(N * 3);
@@ -317,6 +321,7 @@ export class Stage {
 
 /* ---------------- background reactions ---------------- */
 export function pulse(color = '#4ade80') {
+  if (!bgScene) return;
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 96), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
   ring.position.set(0, 0, -2);
   bgScene.add(ring);
