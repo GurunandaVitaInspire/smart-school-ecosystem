@@ -242,6 +242,7 @@ export function startTour(steps, { onClose } = {}) {
   async function close(finished) {
     if (closed) return;
     closed = true;
+    root.style.pointerEvents = 'none'; // the page is usable at once; Ravi's goodbye plays on top
     markDone();
     talkCall?.kill();
     audio.hush();
@@ -251,8 +252,8 @@ export function startTour(steps, { onClose } = {}) {
     gsap.to([bubble, arrow], { opacity: 0, duration: 0.2 });
     gsap.to(spot, { opacity: 0, duration: 0.3 });
     if (finished && readAloud()) audio.say('Have fun, scientist!');
+    gsap.to($('.tour-dim'), { opacity: 0, duration: 0.3 });
     await mascot.leave();
-    await gsap.to($('.tour-dim'), { opacity: 0, duration: 0.3 });
     mascot.destroy();
     root.remove();
     active = null;
