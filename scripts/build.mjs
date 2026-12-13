@@ -8,7 +8,7 @@
 //        node scripts/build.mjs biology    (one app; the rest of dist/ is kept)
 import { execSync } from 'node:child_process';
 import { cpSync, rmSync, mkdirSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve, relative } from 'node:path';
+import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '..');
@@ -27,22 +27,20 @@ const apps = {
     boot: '<div class="boot">Open Map Lab<br><small style="font-weight:500">Loading…</small></div>' },
 };
 
-// Apps without their own service worker get scripts/sw.js, a precache.json listing every file,
-// and a line in each page that registers the worker, checks for a newer one (a plain visit may not), and asks it
-// to save the app once loaded.
+// Apps without their own service worker get scripts/sw.js and a line in each page that registers it and checks
+// for a newer one (a plain visit may not). The worker saves only the files the student actually opens: nothing
+// downloads in the background, so a phone's connection goes to what is on screen.
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 function addOffline(dest, to) {
   // videos stream with range requests, which the worker never caches
-  const files = walk(dest).filter((f) => !/\.(map|md|mp4|webm)$|[\\/](sw\.js|precache\.json)$/.test(f));
-  const register = `<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/${to}/sw.js").then(r=>(r.update().catch(()=>{}),navigator.serviceWorker.ready)).then(r=>{var c=navigator.connection;if(!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||""))))setTimeout(()=>r.active.postMessage("warm"),4000)}).catch(()=>{}))</script>`;
+  const files = walk(dest).filter((f) => !/\.(map|md|mp4|webm)$|[\\/]sw\.js$/.test(f));
+  const register = `<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/${to}/sw.js").then(r=>r.update()).catch(()=>{}))</script>`;
   for (const f of files.filter((f) => f.endsWith('.html'))) {
     const html = readFileSync(f, 'utf8');
     if (!html.includes('serviceWorker.register')) writeFileSync(f, html.replace('</body>', `${register}</body>`));
   }
   const hash = createHash('sha1'); // changes whenever any file changes, so phones fetch the new version
   for (const f of files) hash.update(f).update(readFileSync(f));
-  const urls = files.map((f) => `/${to}/` + relative(dest, f).split('\\').join('/').replace(/(^|\/)index\.html$/, '$1'));
-  writeFileSync(join(dest, 'precache.json'), JSON.stringify(urls));
   writeFileSync(join(dest, 'sw.js'), readFileSync(join(root, 'scripts/sw.js'), 'utf8').replace('__VERSION__', hash.digest('hex').slice(0, 10)));
 }
 

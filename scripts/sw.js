@@ -1,5 +1,6 @@
 // Offline service worker, added by scripts/build.mjs to apps that have none (maths, chemistry, maps).
-// Pages open from cache instantly (no waiting on a slow network); the network updates the cache in the background.
+// It saves each file the first time the student opens it (no background download), so repeat visits are fast
+// and the parts already opened work without internet.
 const BASE = new URL(self.registration.scope).pathname; // this app's folder, e.g. '/maths/'
 const PREFIX = `offline-${BASE}`;
 const CACHE = PREFIX + '__VERSION__';
@@ -19,21 +20,6 @@ self.addEventListener('activate', (e) => {
       .then(() => self.clients.claim())
   );
 });
-
-// The page posts 'warm' after it has loaded, so the full download never competes with first paint.
-self.addEventListener('message', (e) => { if (e.data === 'warm') e.waitUntil(warm()); });
-
-async function warm() {
-  if (self.registration.waiting || self.registration.installing) return; // a newer version fills its own cache
-  const c = await caches.open(CACHE);
-  const urls = await (await fetch(BASE + 'precache.json', { cache: 'no-store' })).json();
-  const todo = [];
-  for (const u of urls) if (!(await c.match(u))) todo.push(u);
-  // 4 at a time so a weak connection is not flooded; one failed file does not stop the rest.
-  for (let i = 0; i < todo.length; i += 4) {
-    await Promise.allSettled(todo.slice(i, i + 4).map((u) => c.add(new Request(u, { cache: 'reload' }))));
-  }
-}
 
 async function fetchAndStore(req) {
   const res = await fetch(req);
@@ -62,6 +48,6 @@ self.addEventListener('fetch', (e) => {
     })());
     return;
   }
-  // ignoreSearch: pages ask for css/style.css?v=10, precache.json saved css/style.css
+  // ignoreSearch: a file saved as css/style.css?v=10 still answers a request without the ?v=10
   e.respondWith(caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true })).then((hit) => hit || fetchAndStore(req)));
 });
