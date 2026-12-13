@@ -49,23 +49,22 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin || !url.pathname.startsWith(BASE)) return;
   if (url.pathname === BASE + 'precache.json') return;
 
-  // Pages: open the saved copy instantly, and quietly fetch a fresh copy for next time.
+  // Pages: network first, so a page saved from an older deploy never asks for files that are gone (blank screen).
+  // The saved copy is used only offline or when the network takes over 3 s.
   if (req.mode === 'navigate') {
     const key = url.pathname;
     e.respondWith(
       caches.open(CACHE).then(async (cache) => {
-        const hit = await cache.match(key, { ignoreSearch: true });
-        const fresh = fetch(req)
-          .then((r) => {
-            if (r.ok) cache.put(key, r.clone());
-            return r;
-          })
-          .catch(() => null);
-        if (hit) {
-          e.waitUntil(fresh);
-          return hit;
+        const fresh = fetch(req).then((r) => {
+          if (r.ok) cache.put(key, r.clone());
+          return r;
+        });
+        e.waitUntil(fresh.catch(() => {}));
+        try {
+          return await Promise.race([fresh, new Promise((_, no) => setTimeout(no, 3000))]);
+        } catch {
+          return (await cache.match(key, { ignoreSearch: true })) || (await cache.match(BASE)) || fresh;
         }
-        return (await fresh) || (await cache.match(BASE)) || Response.error();
       })
     );
     return;

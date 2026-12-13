@@ -46,13 +46,17 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(BASE) || req.headers.has('range')) return;
 
   if (req.mode === 'navigate') {
-    // Stale-while-revalidate: cached page now, fresh copy saved for next time.
+    // Network first: a saved page from an older deploy would ask for files that no longer exist (blank screen).
+    // The saved copy is used only offline or when the network takes over 3 s.
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
-      const hit = await c.match(req, { ignoreSearch: true });
-      const net = fetchAndStore(req).catch(() => null);
-      if (hit) { e.waitUntil(net); return hit; }
-      return (await net) || (await c.match(BASE)) || Response.error(); // app routes (maps) fall back to the app shell
+      const net = fetchAndStore(req);
+      e.waitUntil(net.catch(() => {}));
+      try {
+        return await Promise.race([net, new Promise((_, no) => setTimeout(no, 3000))]);
+      } catch {
+        return (await c.match(req, { ignoreSearch: true })) || (await c.match(BASE)) || net; // app routes (maps) fall back to the app shell
+      }
     })());
     return;
   }

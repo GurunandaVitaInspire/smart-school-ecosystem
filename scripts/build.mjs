@@ -67,6 +67,11 @@ for (const [name, app] of Object.entries(apps)) {
   cpSync(from, dest, { recursive: true, filter: (src) => !skip.has(src) });
   // a build that wrote nowhere would otherwise deploy as a silent 404
   if (!existsSync(join(dest, 'index.html'))) throw new Error(`${name}: no index.html in dist/${to}`);
+  // Chrome's Translate bubble fights the apps' own English/Telugu switch, so every page opts out of it.
+  for (const f of walk(dest).filter((f) => f.endsWith('.html'))) {
+    const html = readFileSync(f, 'utf8');
+    if (!/<html[^>]*translate=/.test(html)) writeFileSync(f, html.replace(/<html\b/, '<html translate="no"'));
+  }
   if (app.offline) addOffline(dest, to);
 }
 console.log('\nDone: dist/ holds the whole site.');
