@@ -16,7 +16,7 @@ const out = join(root, 'dist');
 
 const apps = {
   home: { dir: 'frontend', to: '', copy: '.' },
-  teacher: { copy: '.', skip: ['api'] },
+  teacher: { copy: '.' },
   physics: { cmd: 'npm run build' },
   chemistry: { cmd: 'npm run build', offline: true },
   biology: { cmd: 'npm run build', env: { BASE_PATH: '/biology/' } },
@@ -68,7 +68,8 @@ for (const [name, app] of Object.entries(apps)) {
   // Chrome's Translate bubble fights the apps' own English/Telugu switch, so every page opts out of it.
   for (const f of walk(dest).filter((f) => f.endsWith('.html'))) {
     const html = readFileSync(f, 'utf8');
-    if (!/<html[^>]*translate=/.test(html)) writeFileSync(f, html.replace(/<html\b/, '<html translate="no"'));
+    if (/<html[^>]*translate=/.test(html)) continue;
+    writeFileSync(f, html.replace(/<html\b/, '<html translate="no"').replace(/<head>/i, '<head><meta name="google" content="notranslate">'));
   }
   if (app.offline) addOffline(dest, to);
 }

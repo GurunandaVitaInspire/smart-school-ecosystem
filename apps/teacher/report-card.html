@@ -716,5 +716,5 @@ $('#pick').addEventListener('click',e=>{if(e.target.closest('.pdone'))$('#dd').o
 function lswShow(){document.querySelectorAll('#lsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===RL())))}
 $('#lsw').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;try{localStorage.setItem('ssat_rlang',b.dataset.l)}catch(x){}lswShow();S.forEach(x=>{delete x._an});if(S.length&&!$('#prev').hidden)render()});lswShow();
 </script><script src="bridge.js" data-tool="rc"></script>
-<script src="assets/voice.js"></script><script src="assets/parent-links.js"></script>
+<script src="assets/parent-links.js"></script>
 </body></html>

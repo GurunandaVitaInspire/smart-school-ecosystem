@@ -104,7 +104,6 @@
   "Berzelius suggested writing elements as letter symbols.": "మూలకాలను అక్షర సంకేతాలతో రాయాలని బెర్జీలియస్ సూచించాడు.",
   "Best streak": "ఉత్తమ వరుస",
   "Best {n} pts": "ఉత్తమం {n} పాయింట్లు",
-  "Bhashini machine translation": "Bhashini యంత్ర అనువాదం",
   "Board A": "బోర్డు A",
   "Board B": "బోర్డు B",
   "Board complete": "బోర్డు పూర్తయింది",
@@ -591,7 +590,6 @@
   "Two ways to play": "ఆడటానికి రెండు మార్గాలు",
   "Type": "టైప్ చేయి",
   "Type the answer on the keypad and press Check.": "కీప్యాడ్‌పై జవాబు టైప్ చేసి \"సరిచూడు\" నొక్కు.",
-  "ULCA API key": "ULCA API కీ",
   "Unstoppable · +10 bonus each": "ఆపలేని జోరు · ఒక్కోదానికి +10 బోనస్",
   "Unstoppable!": "నిన్ను ఎవరూ ఆపలేరు!",
   "Used in coins and in stainless steel.": "నాణేలలో, స్టెయిన్‌లెస్ స్టీల్‌లో వాడతారు.",
@@ -680,14 +678,10 @@
   "{n} in a row": "వరుసగా {n}",
   "{n} is the atomic mass of {name}, not its atomic number.": "{n} అనేది {name} పరమాణు ద్రవ్యరాశి, దాని పరమాణు సంఖ్య కాదు.",
   "{n} is the atomic number of {other}.": "{n} అనేది {other} పరమాణు సంఖ్య.",
-  "{n} lines translated with Bhashini.": "Bhashini తో {n} పంక్తులు అనువదించబడ్డాయి.",
   "{n}/3 stars": "{n}/3 నక్షత్రాలు",
   "{opt} means {n} atom(s) in each molecule. {mol} has {m}.": "{opt} అంటే ప్రతి అణువులో {n} పరమాణువు(లు). {mol} లో {m} ఉన్నాయి.",
   "{sym} is not the symbol of any element. {name} is written {a}.": "{sym} ఏ మూలకానికీ సంకేతం కాదు. {name} ను {a} అని రాస్తారు.",
   "{sym} is the symbol of {name}, a different element.": "{sym} అనేది {name} సంకేతం, అది వేరే మూలకం.",
   "{v} goes under {ion}. Now the other one!": "{v} ను {ion} కింద రాయాలి. ఇప్పుడు మరొకటి!",
-  "Auto uses Bhashini for Telugu when it is set up, otherwise the device voice.": "ఆటో ఎంపిక: Bhashini సెటప్ చేసి ఉంటే తెలుగుకు దాన్ని వాడుతుంది, లేకపోతే పరికరం వాయిస్‌ను వాడుతుంది.",
-  "This device has no Telugu voice, so Telugu audio needs Bhashini.": "ఈ పరికరంలో తెలుగు గొంతు లేదు, కాబట్టి తెలుగు ఆడియోకు Bhashini అవసరం.",
-  "This device has no Telugu voice. Add a Bhashini key in Settings to hear Telugu.": "ఈ పరికరంలో తెలుగు గొంతు లేదు. తెలుగు వినడానికి సెట్టింగ్‌లలో Bhashini కీ జోడించు.",
-  "Keys are saved only in this browser and sent only to this app's own server, which passes them to Bhashini. For a school, set them once as Vercel environment variables (BHASHINI_USER_ID, BHASHINI_API_KEY) so students never see them.": "కీలు ఈ బ్రౌజర్‌లో మాత్రమే సేవ్ అవుతాయి, ఈ యాప్ సొంత సర్వర్‌కు మాత్రమే పంపబడతాయి, అది వాటిని Bhashini కి పంపుతుంది. పాఠశాల కోసం, వాటిని ఒక్కసారి Vercel ఎన్విరాన్‌మెంట్ వేరియబుల్స్‌గా (BHASHINI_USER_ID, BHASHINI_API_KEY) సెట్ చేయండి, అప్పుడు విద్యార్థులకు అవి ఎప్పుడూ కనిపించవు."
+  "This device has no Telugu voice.": "ఈ పరికరంలో తెలుగు గొంతు లేదు."
 }

@@ -16,6 +16,15 @@
   <div class="space" aria-hidden="true"><i></i><i></i><i></i><div class="grid-floor"></div></div>
   <canvas id="gl" aria-hidden="true"></canvas>
   <main id="app"></main>
+  <script>
+    // If Chrome Translate still runs, it moves text into <font> tags behind React's back and React's
+    // next update throws, which blanks the page. Skip those two DOM calls when the node was moved.
+    (function () {
+      var rm = Node.prototype.removeChild, ins = Node.prototype.insertBefore;
+      Node.prototype.removeChild = function (c) { return c.parentNode === this ? rm.apply(this, arguments) : c; };
+      Node.prototype.insertBefore = function (n, r) { return r && r.parentNode !== this ? n : ins.apply(this, arguments); };
+    })();
+  </script>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

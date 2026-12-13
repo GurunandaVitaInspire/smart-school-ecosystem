@@ -35,47 +35,9 @@
 ## Telugu (తెలుగు)
 - The **EN / తె** button in the top bar switches every screen, question, explanation and lesson between English and Telugu. The choice is remembered.
 - Built-in Telugu text is in `src/i18n/te.json` (691 lines, keyed by the English text). It uses the AP SCERT Class IX terms (మూలకం, పరమాణు సంఖ్య, సంయోజకత, అయాను…). Chemical symbols and formulas stay as they are. **It was machine-written, so a Telugu-medium teacher should read through it.** Corrections go straight into that file.
-- Optionally, Settings → Bhashini → *Bhashini machine translation* swaps the built-in text for Bhashini translations (cached in the browser).
 
-## Voices: device, Bhashini
-| Engine | English | Telugu | Needs |
-|---|---|---|---|
-| Device voice | ✓ | only if the device has a Telugu voice (most Windows PCs do not) | nothing |
-| Bhashini (MeitY) | – | ✓ | ULCA user ID + API key from bhashini.gov.in |
-
-**Auto** (the default) uses Bhashini, then the device voice for Telugu, and the device voice for English. Clips are cached in the browser so each line is downloaded once.
-
-Keys can be entered in **Settings** (kept only in that browser), or set once on the server so students never see them:
-
-```
-BHASHINI_USER_ID=...
-BHASHINI_API_KEY=...
-BHASHINI_PIPELINE_ID=64392f96daac500b55c543cd   # optional
-```
-
-Put them in Vercel (steps below), or in `.env.local` when running on your own computer. The serverless functions in `api/` (`bhashini.js`, `status.js`) call Bhashini, so the keys never reach the page.
-
-### Adding the keys in Vercel (step by step)
-1. Get the keys:
-   - **Bhashini:** sign in at bhashini.gov.in → **My Profile** → note the **User ID**, then generate a **ULCA API key**. Copy both.
-2. Open vercel.com → your **smart-science-lab** project → **Settings** → **Environment Variables**.
-3. Add each variable: type the **Key** (for example `BHASHINI_API_KEY`), paste the **Value**, tick **Production**, **Preview** and **Development**, and click **Save**. Repeat for:
-
-   | Key | Value |
-   |---|---|
-   | `BHASHINI_USER_ID` | your Bhashini user ID |
-   | `BHASHINI_API_KEY` | your Bhashini ULCA API key |
-   | `BHASHINI_PIPELINE_ID` | optional, leave out to use `64392f96daac500b55c543cd` |
-
-4. Go to **Deployments**, open the menu (⋯) on the latest deployment and click **Redeploy**. New variables only reach a new deployment.
-5. Check it: open the site → gear button (**Settings**). Bhashini should show **Ready (server key)** instead of *Not set up*. Switch to తెలుగు and press **Test the voice**.
-
-With the CLI instead: `npx vercel env add BHASHINI_API_KEY` (it asks for the value and the environments), then `npx vercel --prod`.
-
-### Keys on your own computer (npm run dev)
-Copy `.env.example` to `.env.local`, fill in the values and restart `npm run dev`; Vite runs the same `api/` functions locally.
-
-**Never commit real keys.** `.env`, `.env.local` and every other `.env.*` file are in `.gitignore`; only the empty `.env.example` template is in the repository. If a key is ever pushed by mistake, delete it in Bhashini and create a new one.
+## Voice
+Everything is read aloud with the device's own voice: no server, no keys. English works everywhere; Telugu is spoken only if the device has a Telugu voice (most Windows PCs do not).
 
 ## Run locally
 ```bash
@@ -119,8 +81,7 @@ src/
   style.css        styles for the game screens
   theme.js         light / dark toggle
   i18n.js          English / Telugu switch, t()
-  speech.js        device and Bhashini voices; narrate.js reads lines aloud
-  settings.js, settingsPanel.js   voice, keys and language settings
+  speech.js        device voice; narrate.js reads lines aloud
+  settings.js, settingsPanel.js   reading-aloud and language settings
   audio.js, fx.js, main.js
-api/               bhashini.js, status.js (Vercel serverless functions)
 ```

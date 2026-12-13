@@ -1,17 +1,9 @@
-// User settings for language, reading aloud and voice/translation services.
-// Stored only in this browser. API keys typed here are sent only to this app's own
-// server functions (/api/...), which forward them to Bhashini.
+// User settings for reading aloud. Stored only in this browser.
 const KEY = 'ssl.settings.v1';
 
 const DEFAULTS = {
-  readAloud: true,          // read questions, answers and explanations aloud
-  rate: 1,                  // speaking speed
-  engine: 'auto',           // auto | device | bhashini
-  translate: 'builtin',     // builtin | bhashini
-  bhashiniUser: '',
-  bhashiniKey: '',
-  bhashiniPipeline: '64392f96daac500b55c543cd',
-  bhashiniGender: 'female',
+  readAloud: true, // read questions, answers and explanations aloud
+  rate: 1,         // speaking speed
 };
 
 function load() {
@@ -24,25 +16,4 @@ export function saveSettings(patch) {
   Object.assign(settings, patch);
   try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* private mode */ }
   document.dispatchEvent(new CustomEvent('settingschange', { detail: patch }));
-}
-
-/** Which services have keys on the server (Vercel environment variables). */
-export const serverKeys = { bhashini: false, checked: false };
-export async function checkServerKeys() {
-  try {
-    const r = await fetch('/api/status', { signal: AbortSignal.timeout(3000) }); // Settings waits on this
-    if (r.ok) Object.assign(serverKeys, await r.json(), { checked: true });
-  } catch { /* offline: ask again next time Settings opens */ }
-  return serverKeys;
-}
-
-export const hasBhashini = () => !!((settings.bhashiniUser && settings.bhashiniKey) || serverKeys.bhashini);
-
-/** Headers that carry keys typed in Settings (empty when the server has its own). */
-export function keyHeaders() {
-  const h = {};
-  if (settings.bhashiniUser) h['x-bh-user'] = settings.bhashiniUser;
-  if (settings.bhashiniKey) h['x-bh-key'] = settings.bhashiniKey;
-  if (settings.bhashiniPipeline) h['x-bh-pipeline'] = settings.bhashiniPipeline;
-  return h;
 }

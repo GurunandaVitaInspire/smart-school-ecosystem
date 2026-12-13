@@ -11,7 +11,6 @@ One repo, one Vercel project, one deploy. A landing page with **Teacher** and **
 | `/maths/` | Math Trail | `apps/maths` | maths | none |
 | `/biology/` | Bio Explorer | `apps/biology` | biology | Vite (`BASE_PATH=/biology/`) |
 | `/maps/` | Open Map Lab | `apps/maps` | open-map-lab | Expo web (`EXPO_PUBLIC_BASE_PATH=/maps`) |
-| `/api/*` | Voice functions | `api/` (re-exports `apps/teacher/api`, `apps/chemistry/api`) | | Vercel functions |
 
 Each app was imported from its own GitHub repo and changed only so it works under its own path. Every app works offline after the first visit: teacher, physics and biology have their own service workers, and the build adds `scripts/sw.js` to maths, chemistry and maps. Each worker only touches its own cache.
 
@@ -19,8 +18,7 @@ Each app was imported from its own GitHub repo and changed only so it works unde
 
 1. Vercel → **Add New → Project** → import this repo.
 2. Root Directory `./`, Application Preset **Other** (not "Services"). Everything else comes from `vercel.json`.
-3. Optional, for voice: add `BHASHINI_USER_ID`, `BHASHINI_ULCA_API_KEY` (teacher) and `BHASHINI_USER_ID`, `BHASHINI_API_KEY` (chemistry) under **Settings → Environment Variables**.
-4. **Deploy**. Every push to `main` redeploys the whole site.
+3. **Deploy**. No environment variables are needed: the site is all static files, with no server code. Every push to `main` redeploys the whole site.
 
 ## Run locally
 
@@ -30,7 +28,7 @@ node scripts/build.mjs maps   # rebuild one app only
 python -m http.server 5170 -d dist
 ```
 
-The local server does not run `/api` functions or the `/maps` deep-link rewrite; Vercel does both.
+The local server does not do the `/maps` deep-link rewrite; Vercel does.
 
 ## Add an app
 

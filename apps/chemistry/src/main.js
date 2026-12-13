@@ -9,7 +9,6 @@ import { h, F, shuffle, initTilt, soundButtons, stars, toast } from './ui.js';
 import { icon } from './icons.js';
 import { initTheme } from './theme.js';
 import { t, getLang } from './i18n.js';
-import { checkServerKeys } from './settings.js';
 import { openSettings } from './settingsPanel.js';
 import { narrate, narrateAll, hush, sayOption } from './narrate.js';
 import { GAMES, LAB, GAME1, GAME3, GAME4, GAME5, LATIN_BOARDS } from './data/questions.js';
@@ -29,7 +28,6 @@ initEngine(document.getElementById('gl'));
 initTheme();
 initFx();
 initTilt();
-checkServerKeys();
 
 let screen = null, builder = null; // { el, destroy } and how to rebuild it
 function go(build) {
