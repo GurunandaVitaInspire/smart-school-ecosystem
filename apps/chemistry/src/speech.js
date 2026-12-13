@@ -1,7 +1,7 @@
 // Speech for every line in the app, in English or Telugu.
-// Engines: the device's own voice, ElevenLabs (eleven_v3/v4 speak Telugu) or Bhashini.
+// Engines: the device's own voice or Bhashini.
 // Cloud clips are cached in the browser (Cache Storage), so a line costs credits only once.
-import { settings, hasEleven, hasBhashini, keyHeaders } from './settings.js';
+import { settings, hasBhashini, keyHeaders } from './settings.js';
 import { getLang } from './i18n.js';
 
 let enabled = true;
@@ -23,12 +23,10 @@ const deviceVoices = () => (window.speechSynthesis ? speechSynthesis.getVoices()
 export const hasDeviceVoice = lang => deviceVoices().some(v => v.lang?.toLowerCase().startsWith(lang));
 export function engineFor(lang) {
   const e = settings.engine;
-  if (e === 'eleven') return hasEleven() ? 'eleven' : 'device';
   if (e === 'bhashini') return hasBhashini() ? 'bhashini' : 'device';
   if (e === 'device') return 'device';
-  // auto: Telugu → Bhashini, then ElevenLabs, then a Telugu device voice; English → ElevenLabs if set up
-  if (lang === 'te') return hasBhashini() ? 'bhashini' : hasEleven() ? 'eleven' : 'device';
-  return hasEleven() ? 'eleven' : 'device';
+  // auto (and an old saved 'eleven' choice): Telugu → Bhashini, then a Telugu device voice; English → device voice
+  return lang === 'te' && hasBhashini() ? 'bhashini' : 'device';
 }
 
 /* ---------- making text speakable ---------- */
@@ -102,17 +100,6 @@ async function cached(key, make) {
 }
 
 async function cloudClip(engine, text, lang) {
-  if (engine === 'eleven') {
-    const key = `el/${settings.elevenModel}/${settings.elevenVoice}/${lang}/${hash(text)}`;
-    return cached(key, async () => {
-      const r = await fetch('/api/eleven', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', ...keyHeaders() },
-        body: JSON.stringify({ text, voiceId: settings.elevenVoice, modelId: settings.elevenModel, lang }),
-      });
-      if (!r.ok) throw new Error('API ' + ((await r.json().catch(() => ({}))).error || `ElevenLabs error ${r.status}`));
-      return r.blob();
-    });
-  }
   const key = `bh/${settings.bhashiniGender}/${lang}/${hash(text)}`;
   return cached(key, async () => {
     const r = await fetch('/api/bhashini', {
@@ -153,7 +140,7 @@ function deviceSay(text, lang, my) {
     const ss = window.speechSynthesis;
     const voice = pickVoice(lang);
     if (!ss || (lang !== 'en' && !voice)) {
-      if (lang === 'te') warn('This device has no Telugu voice. Add an ElevenLabs or Bhashini key in Settings to hear Telugu.');
+      if (lang === 'te') warn('This device has no Telugu voice. Add a Bhashini key in Settings to hear Telugu.');
       return resolve(false);
     }
     // long text is cut into sentences (some browsers stop after ~15 s)

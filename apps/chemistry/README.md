@@ -37,50 +37,45 @@
 - Built-in Telugu text is in `src/i18n/te.json` (691 lines, keyed by the English text). It uses the AP SCERT Class IX terms (మూలకం, పరమాణు సంఖ్య, సంయోజకత, అయాను…). Chemical symbols and formulas stay as they are. **It was machine-written, so a Telugu-medium teacher should read through it.** Corrections go straight into that file.
 - Optionally, Settings → Bhashini → *Bhashini machine translation* swaps the built-in text for Bhashini translations (cached in the browser).
 
-## Voices: device, ElevenLabs, Bhashini
+## Voices: device, Bhashini
 | Engine | English | Telugu | Needs |
 |---|---|---|---|
 | Device voice | ✓ | only if the device has a Telugu voice (most Windows PCs do not) | nothing |
-| ElevenLabs | ✓ | ✓ with `eleven_v3` / `eleven_v4` / `eleven_v4_turbo` models | API key |
 | Bhashini (MeitY) | – | ✓ | ULCA user ID + API key from bhashini.gov.in |
 
-**Auto** (the default) uses Bhashini, then ElevenLabs, then the device voice for Telugu, and ElevenLabs (if set up) or the device voice for English. Clips are cached in the browser so each line is downloaded once.
+**Auto** (the default) uses Bhashini, then the device voice for Telugu, and the device voice for English. Clips are cached in the browser so each line is downloaded once.
 
 Keys can be entered in **Settings** (kept only in that browser), or set once on the server so students never see them:
 
 ```
-ELEVENLABS_API_KEY=...
 BHASHINI_USER_ID=...
 BHASHINI_API_KEY=...
 BHASHINI_PIPELINE_ID=64392f96daac500b55c543cd   # optional
 ```
 
-Put them in Vercel (steps below), or in `.env.local` when running on your own computer. The serverless functions in `api/` (`eleven.js`, `bhashini.js`, `status.js`) call ElevenLabs and Bhashini, so the keys never reach the page.
+Put them in Vercel (steps below), or in `.env.local` when running on your own computer. The serverless functions in `api/` (`bhashini.js`, `status.js`) call Bhashini, so the keys never reach the page.
 
 ### Adding the keys in Vercel (step by step)
 1. Get the keys:
-   - **ElevenLabs:** sign in at elevenlabs.io → your profile → **API Keys** → *Create API key*. Copy it.
    - **Bhashini:** sign in at bhashini.gov.in → **My Profile** → note the **User ID**, then generate a **ULCA API key**. Copy both.
 2. Open vercel.com → your **smart-science-lab** project → **Settings** → **Environment Variables**.
-3. Add each variable: type the **Key** (for example `ELEVENLABS_API_KEY`), paste the **Value**, tick **Production**, **Preview** and **Development**, and click **Save**. Repeat for:
+3. Add each variable: type the **Key** (for example `BHASHINI_API_KEY`), paste the **Value**, tick **Production**, **Preview** and **Development**, and click **Save**. Repeat for:
 
    | Key | Value |
    |---|---|
-   | `ELEVENLABS_API_KEY` | your ElevenLabs API key |
    | `BHASHINI_USER_ID` | your Bhashini user ID |
    | `BHASHINI_API_KEY` | your Bhashini ULCA API key |
    | `BHASHINI_PIPELINE_ID` | optional, leave out to use `64392f96daac500b55c543cd` |
 
-   You can add only ElevenLabs, only Bhashini, or both.
 4. Go to **Deployments**, open the menu (⋯) on the latest deployment and click **Redeploy**. New variables only reach a new deployment.
-5. Check it: open the site → gear button (**Settings**). ElevenLabs and Bhashini should show **Ready (server key)** instead of *Not set up*. Switch to తెలుగు and press **Test the voice**.
+5. Check it: open the site → gear button (**Settings**). Bhashini should show **Ready (server key)** instead of *Not set up*. Switch to తెలుగు and press **Test the voice**.
 
-With the CLI instead: `npx vercel env add ELEVENLABS_API_KEY` (it asks for the value and the environments), then `npx vercel --prod`.
+With the CLI instead: `npx vercel env add BHASHINI_API_KEY` (it asks for the value and the environments), then `npx vercel --prod`.
 
 ### Keys on your own computer (npm run dev)
 Copy `.env.example` to `.env.local`, fill in the values and restart `npm run dev`; Vite runs the same `api/` functions locally.
 
-**Never commit real keys.** `.env`, `.env.local` and every other `.env.*` file are in `.gitignore`; only the empty `.env.example` template is in the repository. If a key is ever pushed by mistake, delete it in ElevenLabs / Bhashini and create a new one.
+**Never commit real keys.** `.env`, `.env.local` and every other `.env.*` file are in `.gitignore`; only the empty `.env.example` template is in the repository. If a key is ever pushed by mistake, delete it in Bhashini and create a new one.
 
 ## Run locally
 ```bash
@@ -124,8 +119,8 @@ src/
   style.css        styles for the game screens
   theme.js         light / dark toggle
   i18n.js          English / Telugu switch, t()
-  speech.js        device, ElevenLabs and Bhashini voices; narrate.js reads lines aloud
+  speech.js        device and Bhashini voices; narrate.js reads lines aloud
   settings.js, settingsPanel.js   voice, keys and language settings
   audio.js, fx.js, main.js
-api/               eleven.js, bhashini.js, status.js (Vercel serverless functions)
+api/               bhashini.js, status.js (Vercel serverless functions)
 ```

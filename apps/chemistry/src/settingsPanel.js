@@ -1,19 +1,13 @@
-// Settings: language, reading aloud, voice engine (device / ElevenLabs / Bhashini) and translations.
+// Settings: language, reading aloud, voice engine (device / Bhashini) and translations.
 import { h } from './ui.js';
 import { icon } from './icons.js';
 import { audio } from './audio.js';
 import { t, getLang, setLang, LANGS, warmBhashini, clearMt } from './i18n.js';
-import { settings, saveSettings, serverKeys, checkServerKeys, hasEleven, hasBhashini, keyHeaders } from './settings.js';
+import { settings, saveSettings, serverKeys, checkServerKeys, hasBhashini } from './settings.js';
 import * as speech from './speech.js';
 
 const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const MODELS = [
-  ['eleven_v3', 'eleven_v3 · English + Telugu'],
-  ['eleven_v4_turbo', 'eleven_v4_turbo · English + Telugu, faster'],
-  ['eleven_v4', 'eleven_v4 · English + Telugu'],
-  ['eleven_multilingual_v2', 'eleven_multilingual_v2 · English only (no Telugu)'],
-];
 
 export async function openSettings() {
   document.querySelector('.settings-back')?.remove();
@@ -34,17 +28,10 @@ export async function openSettings() {
     <section class="set-sec">
       <h3>${icon('listen')} ${t('Voice')}</h3>
       <div class="seg" data-k="engine">
-        ${[['auto', t('Auto')], ['device', t('Device voice')], ['eleven', 'ElevenLabs'], ['bhashini', 'Bhashini']].map(([k, v]) => `<button data-v="${k}" class="${settings.engine === k ? 'on' : ''}">${v}</button>`).join('')}
+        ${[['auto', t('Auto')], ['device', t('Device voice')], ['bhashini', 'Bhashini']].map(([k, v]) => `<button data-v="${k}" class="${settings.engine === k ? 'on' : ''}">${v}</button>`).join('')}
       </div>
-      <p class="hint">${t('Auto uses Bhashini or ElevenLabs for Telugu when they are set up, otherwise the device voice.')} ${tel ? t('This device has a Telugu voice.') : t('This device has no Telugu voice, so Telugu audio needs ElevenLabs or Bhashini.')}</p>
+      <p class="hint">${t('Auto uses Bhashini for Telugu when it is set up, otherwise the device voice.')} ${tel ? t('This device has a Telugu voice.') : t('This device has no Telugu voice, so Telugu audio needs Bhashini.')}</p>
       <button class="mbtn small" data-a="test">${icon('play')} ${t('Test the voice')}</button>
-    </section>
-
-    <section class="set-sec">
-      <h3>ElevenLabs ${status(hasEleven(), serverKeys.eleven && !settings.elevenKey)}</h3>
-      <label class="field">${t('API key')}<input type="password" autocomplete="off" data-k="elevenKey" value="${esc(settings.elevenKey)}" placeholder="${serverKeys.eleven ? t('Using the key set on the server') : 'xi-api-key'}"></label>
-      <label class="field">${t('Voice ID')}<span class="inline"><input data-k="elevenVoice" value="${esc(settings.elevenVoice)}"><button class="mbtn small" data-a="voices">${t('Load my voices')}</button></span><select data-k="elevenVoiceSel" hidden></select></label>
-      <label class="field">${t('Model')}<select data-k="elevenModel">${MODELS.map(([k, v]) => `<option value="${k}" ${settings.elevenModel === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     </section>
 
     <section class="set-sec">
@@ -59,7 +46,7 @@ export async function openSettings() {
       <p class="progress-line" hidden></p>
     </section>
 
-    <p class="hint">${t('Keys are saved only in this browser and sent only to this app\'s own server, which passes them to ElevenLabs or Bhashini. For a school, set them once as Vercel environment variables (ELEVENLABS_API_KEY, BHASHINI_USER_ID, BHASHINI_API_KEY) so students never see them.')}</p>
+    <p class="hint">${t('Keys are saved only in this browser and sent only to this app\'s own server, which passes them to Bhashini. For a school, set them once as Vercel environment variables (BHASHINI_USER_ID, BHASHINI_API_KEY) so students never see them.')}</p>
   </div></div>`);
   document.body.appendChild(m);
   const $ = s => m.querySelector(s);
@@ -78,14 +65,6 @@ export async function openSettings() {
     }
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'test') { audio.tap(); speech.say(t('Hello! I am Ravi, your lab buddy. Let us learn chemistry together.')); }
-    if (a === 'voices') {
-      const r = await fetch('/api/eleven?voices=1', { headers: keyHeaders() });
-      const j = await r.json().catch(() => ({}));
-      const sel = $('[data-k=elevenVoiceSel]');
-      if (!r.ok) { sel.hidden = true; alertLine(j.error || 'ElevenLabs error'); return; }
-      sel.innerHTML = j.voices.map(v => `<option value="${v.id}" ${v.id === settings.elevenVoice ? 'selected' : ''}>${v.name}</option>`).join('');
-      sel.hidden = false;
-    }
     if (a === 'translate') {
       const line = $('.progress-line'); line.hidden = false; line.textContent = t('Translating…');
       try {
@@ -100,7 +79,6 @@ export async function openSettings() {
   m.addEventListener('change', e => {
     const el = e.target, k = el.dataset.k;
     if (!k) return;
-    if (k === 'elevenVoiceSel') { $('[data-k=elevenVoice]').value = el.value; saveSettings({ elevenVoice: el.value }); return; }
     saveSettings({ [k]: el.type === 'checkbox' ? el.checked : el.type === 'range' ? +el.value : el.value.trim() });
   });
   addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); removeEventListener('keydown', esc); } });

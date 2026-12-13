@@ -22,7 +22,7 @@ self.addEventListener('install', (e) => {
     // One file at a time is gentler on a weak connection than 60 parallel requests. Hashed files are taken
     // from the browser's HTTP cache when the page already downloaded them.
     if (!lean) for (const url of PRECACHE) { try { if (!(await c.match(url))) await c.add(url); } catch { /* cached on use */ } }
-    // No skipWaiting: a page shown from the old cache (slow network) keeps its lab files until it closes.
+    await self.skipWaiting();
   })());
 });
 

@@ -1,16 +1,13 @@
 // User settings for language, reading aloud and voice/translation services.
 // Stored only in this browser. API keys typed here are sent only to this app's own
-// server functions (/api/...), which forward them to ElevenLabs / Bhashini.
+// server functions (/api/...), which forward them to Bhashini.
 const KEY = 'ssl.settings.v1';
 
 const DEFAULTS = {
   readAloud: true,          // read questions, answers and explanations aloud
   rate: 1,                  // speaking speed
-  engine: 'auto',           // auto | device | eleven | bhashini
+  engine: 'auto',           // auto | device | bhashini
   translate: 'builtin',     // builtin | bhashini
-  elevenKey: '',
-  elevenVoice: 'JBFqnCBsd6RMkjVDRZzb',
-  elevenModel: 'eleven_v3', // eleven_v3 / eleven_v4 / eleven_v4_turbo speak Telugu; eleven_multilingual_v2 does not
   bhashiniUser: '',
   bhashiniKey: '',
   bhashiniPipeline: '64392f96daac500b55c543cd',
@@ -30,7 +27,7 @@ export function saveSettings(patch) {
 }
 
 /** Which services have keys on the server (Vercel environment variables). */
-export const serverKeys = { eleven: false, bhashini: false, checked: false };
+export const serverKeys = { bhashini: false, checked: false };
 export async function checkServerKeys() {
   try {
     const r = await fetch('/api/status', { signal: AbortSignal.timeout(3000) }); // Settings waits on this
@@ -39,13 +36,11 @@ export async function checkServerKeys() {
   return serverKeys;
 }
 
-export const hasEleven = () => !!(settings.elevenKey || serverKeys.eleven);
 export const hasBhashini = () => !!((settings.bhashiniUser && settings.bhashiniKey) || serverKeys.bhashini);
 
 /** Headers that carry keys typed in Settings (empty when the server has its own). */
 export function keyHeaders() {
   const h = {};
-  if (settings.elevenKey) h['x-el-key'] = settings.elevenKey;
   if (settings.bhashiniUser) h['x-bh-user'] = settings.bhashiniUser;
   if (settings.bhashiniKey) h['x-bh-key'] = settings.bhashiniKey;
   if (settings.bhashiniPipeline) h['x-bh-pipeline'] = settings.bhashiniPipeline;

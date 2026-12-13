@@ -25,12 +25,13 @@ const apps = {
 };
 
 // Apps without their own service worker get scripts/sw.js, a precache.json listing every file,
-// and a line in each page that registers the worker and asks it to save the app once loaded.
+// and a line in each page that registers the worker, checks for a newer one (a plain visit may not), and asks it
+// to save the app once loaded.
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 function addOffline(dest, to) {
   // videos stream with range requests, which the worker never caches
   const files = walk(dest).filter((f) => !/\.(map|md|mp4|webm)$|[\\/](sw\.js|precache\.json)$/.test(f));
-  const register = `<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/${to}/sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage("warm")).catch(()=>{}))</script>`;
+  const register = `<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/${to}/sw.js").then(r=>(r.update().catch(()=>{}),navigator.serviceWorker.ready)).then(r=>r.active.postMessage("warm")).catch(()=>{}))</script>`;
   for (const f of files.filter((f) => f.endsWith('.html'))) {
     const html = readFileSync(f, 'utf8');
     if (!html.includes('serviceWorker')) writeFileSync(f, html.replace('</body>', `${register}</body>`));
@@ -39,10 +40,7 @@ function addOffline(dest, to) {
   for (const f of files) hash.update(f).update(readFileSync(f));
   const urls = files.map((f) => `/${to}/` + relative(dest, f).split('\\').join('/').replace(/(^|\/)index\.html$/, '$1'));
   writeFileSync(join(dest, 'precache.json'), JSON.stringify(urls));
-  const sw = readFileSync(join(root, 'scripts/sw.js'), 'utf8');
-  // with skipWaiting a page opened from the old cache would lose its files (404s) right after a deploy
-  if (/skipWaiting\(/.test(sw)) throw new Error('scripts/sw.js must not call skipWaiting()');
-  writeFileSync(join(dest, 'sw.js'), sw.replace('__VERSION__', hash.digest('hex').slice(0, 10)));
+  writeFileSync(join(dest, 'sw.js'), readFileSync(join(root, 'scripts/sw.js'), 'utf8').replace('__VERSION__', hash.digest('hex').slice(0, 10)));
 }
 
 const only = process.argv[2];

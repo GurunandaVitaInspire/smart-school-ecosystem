@@ -19,7 +19,7 @@ Each app was imported from its own GitHub repo and changed only so it works unde
 
 1. Vercel → **Add New → Project** → import this repo.
 2. Root Directory `./`, Application Preset **Other** (not "Services"). Everything else comes from `vercel.json`.
-3. Optional, for voice: add `BHASHINI_USER_ID`, `BHASHINI_ULCA_API_KEY` (teacher) and `BHASHINI_API_KEY`, `ELEVENLABS_API_KEY` (chemistry) under **Settings → Environment Variables**.
+3. Optional, for voice: add `BHASHINI_USER_ID`, `BHASHINI_ULCA_API_KEY` (teacher) and `BHASHINI_USER_ID`, `BHASHINI_API_KEY` (chemistry) under **Settings → Environment Variables**.
 4. **Deploy**. Every push to `main` redeploys the whole site.
 
 ## Run locally

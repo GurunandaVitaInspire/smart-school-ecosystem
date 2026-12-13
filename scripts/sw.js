@@ -4,8 +4,10 @@ const BASE = new URL(self.registration.scope).pathname; // this app's folder, e.
 const PREFIX = `offline-${BASE}`;
 const CACHE = PREFIX + '__VERSION__';
 
-// No skipWaiting: a page opened from the old cache keeps the old worker (and old files) until it closes.
+// Take over at once: an older worker (which showed saved pages first) must not keep control. Pages load
+// network first below, so a freshly loaded page never asks for files the new deploy removed.
 self.addEventListener('install', (e) => {
+  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.add(BASE)));
 });
 
