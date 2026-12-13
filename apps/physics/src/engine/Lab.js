@@ -23,6 +23,7 @@ export class LabAborted extends Error { constructor() { super('lab aborted'); th
 
 const _v = new THREE.Vector3();
 const _v2 = new THREE.Vector3();
+const _v3 = new THREE.Vector3();
 /** World bounds of an object's visible solid meshes (skips effects such as bubbles, fumes or sprites). */
 function solidBox(o) {
   const b = new THREE.Box3(); o.updateWorldMatrix(true, true);
@@ -128,6 +129,7 @@ export class Lab {
     this._held = !TEST && !!this.renderer.compileAsync; // no frames until warm() has compiled the shaders
     this._loop = this._loop.bind(this);
     r.setAnimationLoop(this._loop);
+    if (import.meta.env.DEV) window.__lab = this; // dev only: poke the lab from the console
     if (TEST) {
       window.__labTest = {
         lab: this,
@@ -390,27 +392,80 @@ export class Lab {
    * bigger object in front can swallow the tap. Returns the waiting target whose on-screen size, plus a
    * finger-sized margin, contains the tap point.
    */
-  _nearTarget(clientX, clientY) {
-    const el = this.renderer.domElement, r = el.getBoundingClientRect();
+  _nearTarget(clientX, clientY, list = this._clickTargets) {
     let best = null, bestD = Infinity;
-    for (const t of this._clickTargets) {
-      if (!t.visible) continue;
-      const b = new THREE.Box3().setFromObject(t);
-      if (b.isEmpty()) continue;
-      const sph = b.getBoundingSphere(new THREE.Sphere());
-      const c = sph.center.clone().project(this.camera);
-      if (c.z > 1) continue;
-      const edge = sph.center.clone().addScaledVector(_v.set(1, 0, 0).applyQuaternion(this.camera.quaternion), sph.radius).project(this.camera);
-      const sx = (c.x + 1) / 2 * r.width + r.left, sy = (1 - c.y) / 2 * r.height + r.top;
-      const rad = Math.abs(edge.x - c.x) / 2 * r.width;
-      const d = Math.hypot(clientX - sx, clientY - sy);
-      if (d < Math.max(rad, 12) + 30 && d < bestD) { best = t; bestD = d; }
+    for (const t of list) {
+      const s = this._onScreen(t);
+      if (!s) continue;
+      const d = Math.hypot(clientX - s.x, clientY - s.y);
+      if (d < Math.max(s.rad, 12) + 30 && d < bestD) { best = t; bestD = d; }
     }
     return best;
   }
 
+  /** Where an object is on the screen: centre and radius in page pixels (null if hidden or behind the camera). */
+  _onScreen(obj) {
+    if (!obj.visible) return null;
+    const b = new THREE.Box3().setFromObject(obj);
+    if (b.isEmpty()) return null;
+    const sph = b.getBoundingSphere(new THREE.Sphere());
+    const c = sph.center.clone().project(this.camera);
+    if (c.z > 1) return null;
+    const edge = sph.center.clone().addScaledVector(_v3.set(1, 0, 0).applyQuaternion(this.camera.quaternion), sph.radius).project(this.camera);
+    const r = this.renderer.domElement.getBoundingClientRect();
+    return { x: (c.x + 1) / 2 * r.width + r.left, y: (1 - c.y) / 2 * r.height + r.top, rad: Math.abs(edge.x - c.x) / 2 * r.width };
+  }
+
+  /** Is a carried item over its target? By the bench position, or (easier on a phone) by the finger being on the target on screen. */
+  _overTarget(job, worldP, clientX, clientY) {
+    const tgt = job.target.getWorldPosition(_v3);
+    if (Math.hypot(worldP.x - tgt.x, worldP.z - tgt.z) < job.radius * 1.4) return true;
+    const s = this._onScreen(job.target);
+    return !!s && Math.hypot(clientX - s.x, clientY - s.y) < Math.max(s.rad, 24) + 34;
+  }
+
+  /** Where the item sits when "placed": over the target, high enough to clear its rim (local coords). */
+  _placeSpot(item, target) {
+    const tp = target.getWorldPosition(new THREE.Vector3());
+    const ip = item.getWorldPosition(new THREE.Vector3());
+    const top = target.mouthWorld ? target.mouthWorld().y : solidBox(target).max.y;
+    const under = Math.max(0, ip.y - solidBox(item).min.y);
+    const y = Number.isFinite(top) && top < ip.y + 0.4 ? Math.max(ip.y + 0.06, top + under + 0.015) : ip.y + 0.06;
+    return item.parent.worldToLocal(new THREE.Vector3(tp.x, y, tp.z));
+  }
+
+  /** Narrow phone screens can leave the item or its target off the edge: slide the camera so both show. */
+  _keepInView(item, target) {
+    const r = this.renderer.domElement.getBoundingClientRect();
+    const off = (o) => { const s = this._onScreen(o); return !s || s.x < r.left + 24 || s.x > r.right - 24 || s.y < r.top + 24 || s.y > r.bottom - 24; };
+    if (this.drag || (!off(item) && !off(target))) return;
+    const mid = item.getWorldPosition(new THREE.Vector3()).add(target.getWorldPosition(new THREE.Vector3())).multiplyScalar(0.5);
+    const shift = mid.sub(this.controls.target).setY(0);
+    const pos = this.camera.position.clone().add(shift), tgt = this.controls.target.clone().add(shift);
+    // still too far apart for the screen: step back a little
+    const a = item.getWorldPosition(new THREE.Vector3()), b = target.getWorldPosition(new THREE.Vector3());
+    const span = Math.hypot(a.x - b.x, a.z - b.z), dist = pos.distanceTo(tgt);
+    const fit = span * 0.75 / Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2) * this.camera.aspect);
+    if (fit > dist) pos.sub(tgt).multiplyScalar(Math.min(1.6, fit / dist)).add(tgt);
+    this.focus({ pos: pos.toArray(), target: tgt.toArray() }, 0.8).catch(() => {});
+  }
+
+  /** Tap help: carry the item to its target by itself, as if the student had dragged it there. */
+  _autoDrop(job) {
+    if (job.busy || !this._dropJobs.has(job)) return;
+    job.busy = true;
+    this._armed = null;
+    const to = this._placeSpot(job.item, job.target), from = job.item.position.clone();
+    const peak = Math.max(from.y, to.y) + 0.05;
+    const tl = this.timeline();
+    tl.to(job.item.position, { x: to.x, z: to.z, duration: 0.55, ease: 'power2.inOut' }, 0)
+      .to(job.item.position, { y: peak, duration: 0.28, ease: 'power2.out' }, 0)
+      .to(job.item.position, { y: to.y, duration: 0.27, ease: 'power2.in' }, 0.28)
+      .eventCallback('onComplete', () => { this.sfx?.('drop'); job.done('tap'); });
+  }
+
   /**
-   * Student must DRAG `item` onto `target` (a tap only shows which way to drag). Resolves when dropped
+   * Student must DRAG `item` onto `target` (or tap the target, or double-tap the item, and it goes there by itself). Resolves when dropped
    * close enough; the experiment then animates the final placement itself.
    */
   waitDrop(item, target, { radius = 0.12, hint = true } = {}) {
@@ -421,18 +476,13 @@ export class Lab {
     if (hint) this.setHint([item]);
     return this._promise((res) => {
       const zone = this._dropZone(item, target, radius);
+      if (!AUTO) this.wait(1).then(() => this._keepInView(item, target)).catch(() => {});
       const rec = { item, target, radius, zone, done: (how) => { this.setHint([]); zone.dispose(); res(how); } };
       this._dropJobs.add(rec);
       // QA: behave like a real student — carry the item over the target and let go there.
       if (AUTO) this.wait(0.4).then(() => {
         if (!this._dropJobs.has(rec)) return;
-        const tp = target.getWorldPosition(new THREE.Vector3());
-        const ip = item.getWorldPosition(new THREE.Vector3());
-        const top = target.mouthWorld ? target.mouthWorld().y : solidBox(target).max.y;
-        const under = Math.max(0, ip.y - solidBox(item).min.y);
-        const y = Number.isFinite(top) && top < ip.y + 0.4 ? Math.max(ip.y + 0.06, top + under + 0.015) : ip.y + 0.06;
-        const local = item.parent.worldToLocal(new THREE.Vector3(tp.x, y, tp.z));
-        item.position.copy(local);
+        item.position.copy(this._placeSpot(item, target));
         rec.done('drag');
       }).catch(() => {});
       return () => { this._dropJobs.delete(rec); zone.dispose(); };
@@ -471,7 +521,7 @@ export class Lab {
       pulse.scale.setScalar(1 + k * 0.9); pulse.material.opacity = 0.6 * (1 - k);
       item.getWorldPosition(a); b.copy(g.position);
       const d = Math.hypot(a.x - b.x, a.z - b.z);
-      near = !!(this.drag && this.drag.obj === item) && d < radius * 1.4;
+      near = !!(this.drag && this.drag.obj === item && this.drag.near);
       fill.material.opacity = near ? 0.45 : 0.16 + Math.sin(t * 4) * 0.05;
       if (near !== lastNear) {
         lastNear = near;
@@ -517,7 +567,7 @@ export class Lab {
     const nice = (t) => { t = t.replace(/^the /i, ''); return /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; };
     const what = nice(item.userData.pickLabel || item.name || 'it');
     const where = nice(target.userData.pickLabel || target.name || 'glowing apparatus');
-    this.ui?.toast?.(`Hold and drag the ${what} along the green dots`, 'info', 2600);
+    this.ui?.toast?.(`Drag the ${what} to the green circle, or tap the ${where} to put it there`, 'info', 3200);
     this.sfx?.('tick');
   }
 
@@ -527,12 +577,12 @@ export class Lab {
    */
   hold({ label = 'Hold', seconds = 3, onTick } = {}) {
     const btn = this.ui?.holdButton?.(label);
-    if (btn && !AUTO) this.ui?.toast?.('Press and hold the button to keep going — let go to pause', 'info', 3200);
+    if (btn && !AUTO) this.ui?.toast?.('Tap the button, or press and hold it — tap again to pause', 'info', 3200);
     let t = 0;
     return this._promise((res) => {
       const job = {
         update: (dt) => {
-          const holding = AUTO || !!btn?.held;
+          const holding = AUTO || !!btn?.held || !!btn?.auto;
           if (holding) t += dt;
           const p = Math.min(1, t / seconds);
           btn?.set(p, holding);
@@ -586,22 +636,30 @@ export class Lab {
       toNdc(e);
       const hit = this._pick();
       downAt = { x: e.clientX, y: e.clientY, hit, t: performance.now() };
-      if (!hit) return;
-      // Start a drag if the hit object has a drop job or axis job
-      const drop = [...this._dropJobs].find((j) => j.item === hit);
-      const axis = [...this._axisJobs].find((j) => j.obj === hit);
+      // Start a drag if the hit object has a drop job or axis job. A finger that lands just beside a
+      // small item (a spatula, a dropper) still picks it up.
+      let drop = hit && [...this._dropJobs].find((j) => j.item === hit);
+      const axis = hit && [...this._axisJobs].find((j) => j.obj === hit);
+      if (!drop && !axis) {
+        const near = this._nearTarget(e.clientX, e.clientY, [...this._dropJobs].map((j) => j.item));
+        drop = near && [...this._dropJobs].find((j) => j.item === near && j.target !== hit);
+      }
+      if (drop?.busy) return;
+      if (drop) downAt.hit = drop.item;
+      if (!hit && !drop) return;
       if (drop || axis) {
         this.controls.enabled = false;
-        const planeY = hit.getWorldPosition(_v).y;
+        const obj = drop ? drop.item : hit;
+        const planeY = obj.getWorldPosition(_v).y;
         // Carry height: high enough that the item's bottom clears the top of its target (a test tube in a
         // rack, a flask on a tripod) instead of sliding through it.
         let liftY = planeY + 0.06;
         if (drop) {
-          const under = Math.max(0, planeY - solidBox(hit).min.y);
+          const under = Math.max(0, planeY - solidBox(obj).min.y);
           const top = drop.target.mouthWorld ? drop.target.mouthWorld().y : solidBox(drop.target).max.y;
           if (Number.isFinite(top) && top < planeY + 0.4) liftY = Math.max(liftY, top + under + 0.015);
         }
-        this.drag = { obj: hit, drop, axis, planeY, liftY, start: hit.position.clone(), moved: false, startWorld: _v.clone() };
+        this.drag = { obj, drop, axis, planeY, liftY, start: obj.position.clone(), moved: false, startWorld: _v.clone() };
         el.setPointerCapture?.(e.pointerId);
       }
     };
@@ -613,13 +671,15 @@ export class Lab {
         if (dist > 4) d.moved = true;
         if (!d.moved) return;
         if (d.drop) {
-          const p = this._planePoint(d.liftY);
+          // a tall item's carry height can be above a phone's low camera: then carry it at its own height
+          const p = this._planePoint(d.liftY) || this._planePoint(d.planeY);
           if (p) {
-            const parentInv = d.obj.parent.matrixWorld.clone().invert();
-            const local = p.clone().applyMatrix4(parentInv);
-            d.obj.position.copy(local);
-            const tgt = d.drop.target.getWorldPosition(_v2);
-            const near = Math.hypot(p.x - tgt.x, p.z - tgt.z) < d.drop.radius * 1.4;
+            const near = this._overTarget(d.drop, p, e.clientX, e.clientY);
+            if (near && !d.near) { this.sfx?.('tick'); navigator.vibrate?.(15); }
+            d.near = near;
+            // close enough: the item jumps over the target, so the student sees where it will land
+            if (near) d.obj.position.copy(this._placeSpot(d.obj, d.drop.target));
+            else d.obj.position.copy(p.clone().applyMatrix4(d.obj.parent.matrixWorld.clone().invert()));
             this.outline.selectedObjects = near ? [d.obj, d.drop.target] : [d.obj]; this.outline.enabled = true;
           }
         } else if (d.axis) {
@@ -656,15 +716,25 @@ export class Lab {
       const wasClick = downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 6 && performance.now() - downAt.t < 600;
       if (d) {
         if (d.drop) {
-          if (!d.moved) { this._nudge(d.obj, d.drop.target); return; }
-          const p = d.obj.getWorldPosition(_v);
-          const tgt = d.drop.target.getWorldPosition(_v2);
-          if (Math.hypot(p.x - tgt.x, p.z - tgt.z) < d.drop.radius * 1.4) { this.sfx?.('drop'); d.drop.done('drag'); }
+          if (!d.moved) {
+            // double-tap the item: it goes to its place by itself
+            const now = performance.now();
+            if (this._armed?.job === d.drop && now - this._armed.at < 450) { this._autoDrop(d.drop); return; }
+            this._armed = { job: d.drop, at: now };
+            this._nudge(d.obj, d.drop.target); return;
+          }
+          if (d.near) { this.sfx?.('drop'); d.drop.done('drag'); }
           else { this.tween(d.obj.position, { x: d.start.x, y: d.start.y, z: d.start.z, duration: 0.4, ease: 'power2.out' }).catch(() => {}); this.sfx?.('tick'); this.ui?.toast?.('Almost! Follow the green dots and let go inside the green circle', 'info', 2600); }
           this._refreshOutline();
           return;
         }
         if (d.axis) { d.axis.onEnd?.(d.obj.position[d.axis.axis]); if (d.moved) return; }
+      }
+      if (wasClick && this._dropJobs.size) {
+        // tapping the glowing target (or its green circle) puts the waiting item there
+        const job = [...this._dropJobs].find((j) => j.target === downAt.hit) ||
+          [...this._dropJobs].find((j) => this._nearTarget(e.clientX, e.clientY, [j.target]) === j.target);
+        if (job && !this._clickHandlers.size) { this._autoDrop(job); downAt = null; return; }
       }
       if (wasClick) {
         let handled = false;

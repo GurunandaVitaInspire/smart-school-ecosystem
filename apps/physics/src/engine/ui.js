@@ -181,16 +181,18 @@ export class LabUI {
    */
   holdButton(label = 'Hold') {
     this._hold?.remove();
-    const el = h('button', 'hold-btn', `<span class="hb-ring"></span><span class="hb-label">${label}</span><span class="hb-sub">or hold Space</span>`);
+    const el = h('button', 'hold-btn', `<span class="hb-ring"></span><span class="hb-label">${label}</span><span class="hb-sub">tap or hold</span>`);
     this.viewport.appendChild(el);
     gsap.from(el, { y: 30, opacity: 0, duration: 0.35, ease: 'back.out(1.6)' });
     const api = {
-      held: false, el,
+      held: false, auto: false, el,
       set: (p, holding) => { el.style.setProperty('--p', p); el.classList.toggle('on', holding); },
       remove: () => { off(); el.remove(); if (this._hold === api) this._hold = null; },
     };
-    const down = (e) => { e.preventDefault(); api.held = true; el.setPointerCapture?.(e.pointerId); };
-    const up = () => { api.held = false; };
+    // hold: runs while pressed. A quick tap: runs by itself to the end (tap again to pause).
+    let at = 0;
+    const down = (e) => { e.preventDefault(); at = performance.now(); if (api.auto) { api.auto = false; at = 0; } api.held = true; el.setPointerCapture?.(e.pointerId); };
+    const up = () => { if (api.held && at && performance.now() - at < 300) api.auto = true; api.held = false; at = 0; };
     const kd = (e) => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); api.held = true; } };
     const ku = (e) => { if (e.code === 'Space') api.held = false; };
     el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
