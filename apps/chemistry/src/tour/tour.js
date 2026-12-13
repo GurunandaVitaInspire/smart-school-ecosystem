@@ -242,6 +242,7 @@ export function startTour(steps, { onClose } = {}) {
   async function close(finished) {
     if (closed) return;
     closed = true;
+    active = null; // Guide works again at once
     root.style.pointerEvents = 'none'; // the page is usable at once; Ravi's goodbye plays on top
     markDone();
     talkCall?.kill();
@@ -256,7 +257,6 @@ export function startTour(steps, { onClose } = {}) {
     await mascot.leave();
     mascot.destroy();
     root.remove();
-    active = null;
     onClose?.(finished);
   }
 

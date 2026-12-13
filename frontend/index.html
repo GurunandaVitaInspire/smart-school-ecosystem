@@ -176,7 +176,7 @@
   const grid = document.getElementById('grid');
   function render() {
     const side = location.hash.slice(1);
-    const list = NAMES[side] ? apps.filter((a) => a.side === side) : null;
+    const list = Object.hasOwn(NAMES, side) ? apps.filter((a) => a.side === side) : null;
     document.body.dataset.view = list ? side : 'home';
     document.getElementById('home').hidden = !!list;
     document.getElementById('list').hidden = !list;
@@ -185,7 +185,7 @@
     document.getElementById('list-count').textContent = `${list.length} available`;
     // thumbs/<app>.webp: a screenshot of that app's own front page
     grid.innerHTML = list.map((a) => `<a class="app" style="--c:${a.color}" href="${a.href}">
-        <img class="shot" src="thumbs/${a.href.split('/')[1]}.webp" alt="${a.title} front page" width="640" height="400" loading="lazy">
+        <img class="shot" src="thumbs/${a.href.split('/')[1]}.webp" alt="" width="640" height="400" loading="lazy">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.icon]}</svg></div>
         <span class="tag">${a.tag}</span>
         <h3>${a.title}</h3>

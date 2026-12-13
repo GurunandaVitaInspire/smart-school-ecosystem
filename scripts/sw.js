@@ -4,8 +4,8 @@ const BASE = new URL(self.registration.scope).pathname; // this app's folder, e.
 const PREFIX = `offline-${BASE}`;
 const CACHE = PREFIX + '__VERSION__';
 
+// No skipWaiting: a page opened from the old cache keeps the old worker (and old files) until it closes.
 self.addEventListener('install', (e) => {
-  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.add(BASE)));
 });
 

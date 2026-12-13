@@ -34,9 +34,8 @@ export const serverKeys = { eleven: false, bhashini: false, checked: false };
 export async function checkServerKeys() {
   try {
     const r = await fetch('/api/status');
-    if (r.ok) Object.assign(serverKeys, await r.json());
-  } catch { /* offline: no server voices */ }
-  serverKeys.checked = true;
+    if (r.ok) Object.assign(serverKeys, await r.json(), { checked: true });
+  } catch { /* offline: ask again next time Settings opens */ }
   return serverKeys;
 }
 
