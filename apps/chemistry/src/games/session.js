@@ -3,7 +3,6 @@
 import { audio, cheer, streakCheer, wrongLine, learnLine } from '../audio.js';
 import { t } from '../i18n.js';
 import { burst, floatText, banner, flash, rain, centerOf, shake } from '../fx.js';
-import { pulse, setWarp } from '../three/engine.js';
 
 export class Session {
   constructor(game, total, hud) {
@@ -41,14 +40,12 @@ export class Session {
     const [x, y] = fromEl ? centerOf(fromEl) : [innerWidth / 2, innerHeight / 2];
     burst(x, y, { count: opts.small ? 26 : 50 });
     floatText(x, y - 20, `+${pts}`, '#34d399');
-    pulse('#4ade80');
     flash('good');
     const milestone = this.streak === 3 || this.streak === 5 || (this.streak >= 10 && this.streak % 5 === 0);
     if (milestone) {
       audio.streak();
       banner(t('{n} in a row', { n: this.streak }), this.streak >= 5 ? t('Unstoppable · +10 bonus each') : t('On fire · +5 bonus each'));
       rain(120);
-      setWarp(1.5);
       if (!opts.quiet) audio.say(streakCheer());
     } else {
       audio.correct();

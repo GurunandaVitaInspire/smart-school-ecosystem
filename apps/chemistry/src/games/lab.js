@@ -2,7 +2,7 @@
 import { audio } from '../audio.js';
 import { h } from '../ui.js';
 import { burst, centerOf } from '../fx.js';
-import { Stage, pulse } from '../three/engine.js';
+import { Stage } from '../three/engine.js';
 import { atomModel, sampleModel } from '../three/models.js';
 import { ELEMENTS, CATS } from '../data/elements.js';
 import { t } from '../i18n.js';
@@ -70,7 +70,7 @@ export function mountLab(body) {
         ${e.shells.map((n, k) => `<span class="shell"><b>${SHELL_NAMES[k]}</b>${n}</span>`).join('')}
       </div>`;
     d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop');
-    if (fromEl) { const [x, y] = centerOf(fromEl); burst(x, y, { count: 18, speed: 5, colors: [c.color, '#ffffff'] }); pulse(c.color); }
+    if (fromEl) { const [x, y] = centerOf(fromEl); burst(x, y, { count: 18, speed: 5, colors: [c.color, '#ffffff'] }); }
     // read the element aloud: name, symbol, numbers, shells and the fun fact
     if (fromEl || view === 'atom') narrate([
       `${t(e.name)}.`,

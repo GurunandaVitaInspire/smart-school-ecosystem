@@ -2,8 +2,6 @@ import './index.css';
 import './style.css';
 import { audio } from './audio.js';
 import { initFx, rain, fireworks, banner } from './fx.js';
-import { initEngine, Stage, setMood } from './three/engine.js';
-import { trophyModel } from './three/models.js';
 import { plateImages } from './three/plates.js';
 import { h, F, shuffle, initTilt, soundButtons, stars, toast } from './ui.js';
 import { icon } from './icons.js';
@@ -15,25 +13,21 @@ import { GAMES, LAB, GAME1, GAME3, GAME4, GAME5, LATIN_BOARDS } from './data/que
 import { LESSONS, HOW, MODES } from './data/lessons.js';
 import { explainAll, questionText, optionNote } from './data/notes.js';
 import { progress, saveResult, totalXp, totalStars, starsFor } from './state.js';
-import { Session } from './games/session.js';
-import { mountQuiz } from './games/quiz.js';
-import { mountLatin } from './games/latin.js';
-import { mountCross } from './games/cross.js';
-import { mountLab } from './games/lab.js';
 import { startTour, tourDone, tourRunning } from './tour/tour.js';
 import { HOME_TOUR } from './tour/steps.js';
 
 const app = document.getElementById('app');
-// start the 3D background after the first paint, so the page shows at once on a slow phone
-requestAnimationFrame(() => setTimeout(() => {
-  if (!initEngine(document.getElementById('gl'))) {
-    // no WebGL (graphics acceleration off or blocked): say why the 3D areas are empty
-    const msg = () => t('3D models need graphics acceleration. In Chrome: Settings → System → turn on “Use graphics acceleration when available”, then relaunch.');
-    const show = () => document.documentElement.style.setProperty('--nogl', JSON.stringify(msg()));
-    show(); document.addEventListener('langchange', show);
-    setTimeout(() => toast(msg(), 15000), 1500);
-  }
-}));
+// games and the 3D library load only when needed (prefetched once the home page is idle)
+let P = null;
+const loadPlay = () => import('./play.js').then(m => (P = m));
+const go3d = build => (P ? go(build) : loadPlay().then(() => go(build)));
+// no WebGL (graphics acceleration off or blocked): say why the 3D areas are empty
+document.addEventListener('nowebgl', () => {
+  const msg = () => t('3D models need graphics acceleration. In Chrome: Settings → System → turn on “Use graphics acceleration when available”, then relaunch.');
+  const show = () => document.documentElement.style.setProperty('--nogl', JSON.stringify(msg()));
+  show(); document.addEventListener('langchange', show);
+  toast(msg(), 15000);
+});
 initTheme();
 initFx();
 initTilt();
@@ -67,7 +61,6 @@ const chartVar = tier => `var(--chart-${tier})`;
 
 /* ---------------- home: the conveyor belt ---------------- */
 function homeScreen() {
-  setMood('#22d3ee');
   const el = h(`<section class="screen home">
     <header class="topbar">
       ${brand()}
@@ -112,6 +105,7 @@ function homeScreen() {
     if (!alive) return;
     const host = el.querySelector('.home-belt');
     host.innerHTML = '';
+    setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(loadPlay, { timeout: 3000 }) : loadPlay()), 1500); // so Play opens instantly
     unmount = mod.mountHome(host, { games, images, strings, onPlay: id => { audio.start(); openGame(id); }, onPeek: g => narrate(`${g.name}. ${g.description}`) });
     if (!tourDone() && !location.hash) setTimeout(() => { if (alive) startTour(HOME_TOUR); }, 900);
   });
@@ -119,13 +113,14 @@ function homeScreen() {
 }
 
 function openGame(id) {
-  if (id === 'lab') { audio.whoosh(); go(labScreen); return; }
+  if (id === 'lab') { audio.whoosh(); go3d(labScreen); return; }
   const g = GAMES.find(x => x.id === id);
   if (g) intro(g);
 }
 
 /* ---------------- intro: how to play, the lesson, mode and round length ---------------- */
 function intro(g, startMode = 'learn') {
+  loadPlay();
   document.querySelectorAll('.modal-back').forEach(x => x.remove());
   const isQuiz = !!QUIZ[g.id];
   let mode = isQuiz ? startMode : 'learn';
@@ -176,7 +171,7 @@ function intro(g, startMode = 'learn') {
     const b = e.target.closest('.mbtn[data-n]'); if (!b) return;
     audio.start(); audio.whoosh();
     close();
-    go(() => gameScreen(g, b.dataset.n === 'quick', mode));
+    go3d(() => gameScreen(g, b.dataset.n === 'quick', mode));
   });
 }
 
@@ -221,7 +216,6 @@ function lesson(g, back) {
 
 /* ---------------- game shell ---------------- */
 function gameScreen(g, quick, mode = 'learn') {
-  setMood(g.color);
   const test = mode === 'test' && !!QUIZ[g.id];
   const el = h(`<section class="screen game ${test ? 'test-mode' : ''}" style="--c:${chartVar(g.tier)}">
     <header class="game-top">
@@ -254,16 +248,16 @@ function gameScreen(g, quick, mode = 'learn') {
   const take = (arr, n) => (quick ? shuffle(arr).slice(0, n) : shuffle(arr));
   if (QUIZ[g.id]) {
     const items = take(QUIZ[g.id], 10);
-    session = new Session(g.id, items.length, hud);
-    game = mountQuiz(body, { items, session, onDone: done, game: g, mode: test ? 'test' : 'learn' });
+    session = new P.Session(g.id, items.length, hud);
+    game = P.mountQuiz(body, { items, session, onDone: done, game: g, mode: test ? 'test' : 'learn' });
   } else if (g.id === 'latin') {
     const boards = quick ? [LATIN_BOARDS[(Math.random() * 2) | 0]] : LATIN_BOARDS;
-    session = new Session(g.id, boards.reduce((n, b) => n + b.pairs.length, 0), hud);
-    game = mountLatin(body, { boards, session, onDone: done });
+    session = new P.Session(g.id, boards.reduce((n, b) => n + b.pairs.length, 0), hud);
+    game = P.mountLatin(body, { boards, session, onDone: done });
   } else if (g.id === 'cross') {
     const items = quick ? [...GAME4.slice(0, 2), ...shuffle(GAME4.slice(2)).slice(0, 8)] : [...GAME4.slice(0, 2), ...shuffle(GAME4.slice(2))];
-    session = new Session(g.id, items.length, hud);
-    game = mountCross(body, { items, session, onDone: done });
+    session = new P.Session(g.id, items.length, hud);
+    game = P.mountCross(body, { items, session, onDone: done });
   }
   el.querySelector('.back').onclick = () => { audio.tap(); audio.setIntensity(0); go(homeScreen); };
   return { el, destroy() { game?.destroy(); audio.setIntensity(0); } };
@@ -297,8 +291,8 @@ function resultsScreen(g, s, st, quick) {
       </div>
     </div>
   </section>`);
-  const stage = new Stage(el.querySelector('.stage'), { autoRotate: 0.8 });
-  stage.set(trophyModel(st >= 3 ? '#ffcc33' : st === 2 ? '#d9dde3' : '#cd7f32'));
+  const stage = new P.Stage(el.querySelector('.stage'), { autoRotate: 0.8 });
+  stage.set(P.trophyModel(st >= 3 ? '#ffcc33' : st === 2 ? '#d9dde3' : '#cd7f32'));
   setTimeout(() => {
     audio.win();
     fireworks(st + 3);
@@ -399,7 +393,6 @@ function reviewScreen(g, answers, st, quick) {
 
 /* ---------------- lab ---------------- */
 function labScreen() {
-  setMood('#4ade80');
   const el = h(`<section class="screen game lab-screen" style="--c:${chartVar(1)}">
     <header class="game-top">
       <button class="icon-btn back" title="${t('Back to all games')}" aria-label="${t('Back')}">${icon('back')}</button>
@@ -409,7 +402,7 @@ function labScreen() {
     <div class="game-body"></div>
   </section>`);
   el.querySelector('.game-top').appendChild(soundButtons());
-  const lab = mountLab(el.querySelector('.game-body'));
+  const lab = P.mountLab(el.querySelector('.game-body'));
   el.querySelector('.back').onclick = () => { audio.tap(); go(homeScreen); };
   return { el, destroy() { lab.destroy(); } };
 }
@@ -428,6 +421,6 @@ document.addEventListener('visibilitychange', () => (document.hidden ? audio.pau
 const hash = location.hash.slice(1);
 const direct = GAMES.find(g => g.id === hash);
 if (direct) { go(homeScreen); setTimeout(() => intro(direct), 250); }
-else if (hash === 'lab') go(labScreen);
+else if (hash === 'lab') go3d(labScreen);
 else go(homeScreen);
 void getLang;
