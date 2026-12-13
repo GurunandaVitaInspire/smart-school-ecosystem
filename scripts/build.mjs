@@ -16,12 +16,15 @@ const out = join(root, 'dist');
 
 const apps = {
   home: { dir: 'frontend', to: '', copy: '.' },
-  teacher: { copy: '.' },
-  physics: { cmd: 'npm run build', back: true },
-  chemistry: { cmd: 'npm run build', offline: true, back: true },
-  biology: { cmd: 'npm run build', env: { BASE_PATH: '/biology/' }, back: true },
-  maths: { copy: '.', offline: true, back: true },
-  maps: { cmd: 'npx expo export -p web', env: { EXPO_PUBLIC_BASE_PATH: '/maps' }, offline: true, back: true },
+  teacher: { copy: '.', back: 'teacher' },
+  physics: { cmd: 'npm run build', back: 'student' },
+  chemistry: { cmd: 'npm run build', offline: true, back: 'student' },
+  biology: { cmd: 'npm run build', env: { BASE_PATH: '/biology/' }, back: 'student' },
+  maths: { copy: '.', offline: true, back: 'student' },
+  // boot: shown in the empty root until the app's 700 KB of code has run, so a first visit is never a white page
+  maps: { cmd: 'npx expo export -p web', env: { EXPO_PUBLIC_BASE_PATH: '/maps' }, offline: true, back: 'student',
+    bootCss: 'html{background:linear-gradient(#7cc4f2,#dcefff) fixed}.boot{margin:auto;font:700 18px/1.4 system-ui,sans-serif;color:#1e3a8a;text-align:center}',
+    boot: '<div class="boot">Open Map Lab<br><small style="font-weight:500">Loading…</small></div>' },
 };
 
 // Apps without their own service worker get scripts/sw.js, a precache.json listing every file,
@@ -72,9 +75,10 @@ for (const [name, app] of Object.entries(apps)) {
       html = html.replace(/<html\b/, '<html translate="no"').replace(/<head>/i, '<head><meta name="google" content="notranslate">');
     // Google Fonts must not hold up the first paint on a slow phone: show system text, swap when loaded
     html = html.replace(/<link(?![^>]*\bmedia=)([^>]*fonts\.googleapis\.com\/css[^>]*rel="stylesheet")/g, `<link media="print" onload="this.media='all'"$1`);
-    // student apps: a Back button that steps out screen by screen to the Student apps list
+    // a Back button that steps out screen by screen to the app's list on the landing page
+    if (app.boot) html = html.replace('<div id="root"></div>', `<div id="root">${app.boot}</div>`).replace(/<\/head>/i, `<style>${app.bootCss}</style></head>`);
     if (app.back && !html.includes('ss-back'))
-      html = html.replace(/<\/head>/i, `<script>${readFileSync(join(root, 'scripts/back.js'), 'utf8').replaceAll('__HOME__', `/${to}/`)}</script></head>`);
+      html = html.replace(/<\/head>/i, `<script>${readFileSync(join(root, 'scripts/back.js'), 'utf8').replaceAll('__HOME__', `/${to}/`).replaceAll('__LIST__', app.back)}</script></head>`);
     writeFileSync(f, html);
   }
   if (app.offline) addOffline(dest, to);

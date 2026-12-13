@@ -1464,12 +1464,12 @@ footer nav a small{font-size:.7rem;font-weight:800;color:#FFD98A;margin-left:6px
   },true);
   if(sch)sch.addEventListener("input",function(){var box=document.getElementById("schoolNudge");if(box&&sch.value.trim())box.hidden=true});
 
-  /* 2) Warm up the tool pages and PDF libraries in the background on fast connections,
+  /* 2) Warm up the tool pages (and, on computers, the 1.9 MB of PDF/Excel libraries) in the background on fast connections,
         so opening a tool is instant (the service worker keeps them for offline use too). */
   var c=navigator.connection||{};
   if(c.saveData||/2g/.test(c.effectiveType||""))return;
   var go=function(){
-    ["report-card.html","progress-card.html","rank-sheets.html","subject-analysis.html","substitute-timetable.html","class-dashboard.html","school-dashboard.html","attendance-tracker.html","dash-lib.js","bridge.js","ssat-sheet.js","ssat-en.js","assets/ui.css","vendor/xlsx.full.min.js","vendor/jszip.min.js","vendor/html2pdf.bundle.min.js"].forEach(function(u){
+    ["report-card.html","progress-card.html","rank-sheets.html","subject-analysis.html","substitute-timetable.html","class-dashboard.html","school-dashboard.html","attendance-tracker.html","dash-lib.js","bridge.js","ssat-sheet.js","ssat-en.js","assets/ui.css"].concat(matchMedia("(pointer: coarse)").matches?[]:["vendor/xlsx.full.min.js","vendor/jszip.min.js","vendor/html2pdf.bundle.min.js"]).forEach(function(u){
       var l=document.createElement("link");l.rel="prefetch";l.href=u;document.head.appendChild(l);
     });
   };
