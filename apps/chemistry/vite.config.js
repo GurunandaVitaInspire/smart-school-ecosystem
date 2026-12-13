@@ -35,6 +35,16 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'es2020',
       chunkSizeWarningLimit: 1600,
+      rollupOptions: {
+        output: {
+          // Stable vendor chunks (same as physics): they rarely change, so phones keep them across deploys.
+          manualChunks(id) {
+            if (id.includes('node_modules/three')) return 'three';
+            if (id.includes('node_modules/gsap')) return 'gsap';
+            if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react';
+          },
+        },
+      },
     },
   };
 });

@@ -33,7 +33,7 @@ export function saveSettings(patch) {
 export const serverKeys = { eleven: false, bhashini: false, checked: false };
 export async function checkServerKeys() {
   try {
-    const r = await fetch('/api/status');
+    const r = await fetch('/api/status', { signal: AbortSignal.timeout(3000) }); // Settings waits on this
     if (r.ok) Object.assign(serverKeys, await r.json(), { checked: true });
   } catch { /* offline: ask again next time Settings opens */ }
   return serverKeys;

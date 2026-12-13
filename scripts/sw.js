@@ -22,6 +22,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('message', (e) => { if (e.data === 'warm') e.waitUntil(warm()); });
 
 async function warm() {
+  if (self.registration.waiting || self.registration.installing) return; // a newer version fills its own cache
   const c = await caches.open(CACHE);
   const urls = await (await fetch(BASE + 'precache.json', { cache: 'no-store' })).json();
   const todo = [];
