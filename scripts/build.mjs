@@ -34,10 +34,10 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.is
 function addOffline(dest, to) {
   // videos stream with range requests, which the worker never caches
   const files = walk(dest).filter((f) => !/\.(map|md|mp4|webm)$|[\\/](sw\.js|precache\.json)$/.test(f));
-  const register = `<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/${to}/sw.js").then(r=>(r.update().catch(()=>{}),navigator.serviceWorker.ready)).then(r=>r.active.postMessage("warm")).catch(()=>{}))</script>`;
+  const register = `<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/${to}/sw.js").then(r=>(r.update().catch(()=>{}),navigator.serviceWorker.ready)).then(r=>{var c=navigator.connection;if(!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||""))))setTimeout(()=>r.active.postMessage("warm"),4000)}).catch(()=>{}))</script>`;
   for (const f of files.filter((f) => f.endsWith('.html'))) {
     const html = readFileSync(f, 'utf8');
-    if (!html.includes('serviceWorker')) writeFileSync(f, html.replace('</body>', `${register}</body>`));
+    if (!html.includes('serviceWorker.register')) writeFileSync(f, html.replace('</body>', `${register}</body>`));
   }
   const hash = createHash('sha1'); // changes whenever any file changes, so phones fetch the new version
   for (const f of files) hash.update(f).update(readFileSync(f));

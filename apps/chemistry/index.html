@@ -15,7 +15,51 @@
 <body>
   <div class="space" aria-hidden="true"><i></i><i></i><i></i><div class="grid-floor"></div></div>
   <canvas id="gl" aria-hidden="true"></canvas>
-  <main id="app"></main>
+  <main id="app"><div id="boot"><b class="boot-mark"></b><b>Smart Science Lab</b><small>Atoms &amp; Molecules · Class IX</small><span class="boot-msg">Loading…</span></div></main>
+  <style>
+    /* shown before any app code or CSS arrives, so a slow phone never sees a blank page */
+    #boot { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #fafafa; color: #18181b; font: 500 15px/1.4 system-ui, -apple-system, sans-serif; text-align: center; padding: 24px; }
+    #boot b { font-size: 20px; } #boot small { color: #71717a; }
+    #boot .boot-mark { width: 44px; height: 44px; border-radius: 50%; border: 4px solid #e4e4e7; border-top-color: #18181b; animation: bootspin 0.9s linear infinite; margin-bottom: 10px; }
+    #boot .boot-msg { margin-top: 14px; color: #52525b; }
+    #boot button { margin-top: 10px; padding: 10px 22px; border-radius: 999px; border: 0; background: #18181b; color: #fff; font: 600 15px system-ui, sans-serif; }
+    #ss-fail { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 2147483001; display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: #18181b; color: #fff; font: 500 14px/1.4 system-ui, sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+    #ss-fail button { flex: none; padding: 8px 16px; border-radius: 999px; border: 0; background: #fff; color: #18181b; font-weight: 700; }
+    @keyframes bootspin { to { transform: rotate(360deg); } }
+  </style>
+  <script>
+    // If the app's code cannot load (weak network, or a saved copy from an older version), say so and offer
+    // a reload that also clears this app's saved offline copy, instead of leaving a blank or stuck page.
+    (function () {
+      function reload() {
+        var done = function () { location.reload(); };
+        try {
+          Promise.all([
+            navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.filter(function (r) { return r.scope.indexOf('/chemistry/') > -1; }).map(function (r) { return r.unregister(); })); }) : 0,
+            window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('/chemistry/') > -1; }).map(function (k) { return caches.delete(k); })); }) : 0
+          ]).then(done, done);
+        } catch (e) { done(); }
+      }
+      function fail(msg) {
+        var boot = document.getElementById('boot');
+        if (boot) {
+          boot.querySelector('.boot-mark').style.animation = 'none';
+          boot.querySelector('.boot-msg').textContent = msg;
+          if (!boot.querySelector('button')) { var b = document.createElement('button'); b.textContent = 'Reload'; b.onclick = reload; boot.appendChild(b); }
+          return;
+        }
+        if (document.getElementById('ss-fail')) return;
+        var bar = document.createElement('div'); bar.id = 'ss-fail';
+        bar.innerHTML = '<span></span><button type="button">Reload</button>';
+        bar.firstChild.textContent = msg; bar.lastChild.onclick = reload;
+        document.body.appendChild(bar);
+      }
+      var chunk = /dynamically imported module|Importing a module script failed|Failed to fetch|error loading dynamically|ChunkLoadError/i;
+      addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') fail('Could not load the app. Check the internet, then tap Reload.'); }, true);
+      addEventListener('unhandledrejection', function (e) { if (chunk.test(String(e.reason && (e.reason.message || e.reason)))) fail('Part of the app did not load. Check the internet, then tap Reload.'); });
+      setTimeout(function () { if (document.getElementById('boot')) fail('Still loading on a slow connection…'); }, 15000);
+    })();
+  </script>
   <script>
     // If Chrome Translate still runs, it moves text into <font> tags behind React's back and React's
     // next update throws, which blanks the page. Skip those two DOM calls when the node was moved.

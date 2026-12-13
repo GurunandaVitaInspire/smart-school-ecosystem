@@ -20,7 +20,7 @@ const app = document.getElementById('app');
 // games and the 3D library load only when needed (prefetched once the home page is idle)
 let P = null;
 const loadPlay = () => import('./play.js').then(m => (P = m));
-const go3d = build => (P ? go(build) : loadPlay().then(() => go(build)));
+const go3d = build => (P ? go(build) : loadPlay().then(() => go(build))); // a failed load shows the Reload bar (index.html)
 // no WebGL (graphics acceleration off or blocked): say why the 3D areas are empty
 document.addEventListener('nowebgl', () => {
   const msg = () => t('3D models need graphics acceleration. In Chrome: Settings → System → turn on “Use graphics acceleration when available”, then relaunch.');
@@ -34,6 +34,7 @@ initTilt();
 
 let screen = null, builder = null; // { el, destroy } and how to rebuild it
 function go(build) {
+  document.getElementById('boot')?.remove(); // the loading screen from index.html
   const old = screen;
   hush();
   builder = build;
@@ -105,7 +106,9 @@ function homeScreen() {
     if (!alive) return;
     const host = el.querySelector('.home-belt');
     host.innerHTML = '';
-    setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(loadPlay, { timeout: 3000 }) : loadPlay()), 1500); // so Play opens instantly
+    // so Play opens instantly; skipped on slow or data-saving connections, where it would delay this page
+    const c = navigator.connection;
+    if (!(c && (c.saveData || /2g|3g/.test(c.effectiveType || '')))) setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(() => loadPlay().catch(() => {}), { timeout: 3000 }) : loadPlay().catch(() => {})), 1500);
     unmount = mod.mountHome(host, { games, images, strings, onPlay: id => { audio.start(); openGame(id); }, onPeek: g => narrate(`${g.name}. ${g.description}`) });
     if (!tourDone() && !location.hash) setTimeout(() => { if (alive) startTour(HOME_TOUR); }, 900);
   });
