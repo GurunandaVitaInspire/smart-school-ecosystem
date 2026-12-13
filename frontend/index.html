@@ -80,6 +80,7 @@
   .marquee { display: flex; width: max-content; animation: roll 50s linear infinite; }
   .marquee span { padding-right: 4em; white-space: nowrap; }
   .marquee b { color: var(--ink); font-weight: 600; }
+  .marquee .hl { color: #1c1917; padding: 1px 6px; border-radius: 4px; background: linear-gradient(104deg, transparent 0 2%, #fde047 3% 97%, transparent 98%); }
   @keyframes roll { to { transform: translateX(-50%); } }
   footer:hover .marquee { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .marquee { animation: none; } }
@@ -132,7 +133,7 @@
   </section>
 </main>
 
-<footer class="wrap"><div class="marquee"><span>Developed by <b>V.V. Ramana Murthy, M.Sc, B.Ed.</b> · ZPHS Gurajanapalli · Tech support: <b>VitaInspire team · Gurunanda</b></span></div></footer>
+<footer class="wrap"><div class="marquee"><span>Developed by <b class="hl">V.V. Ramana Murthy, M.Sc, B.Ed.</b> · ZPHS Gurajanapalli · Tech support: <b>VitaInspire team · Gurunanda</b></span></div></footer>
 
 <script type="module">
   // credits marquee: repeat the line so the scroll loops with no gap on wide screens

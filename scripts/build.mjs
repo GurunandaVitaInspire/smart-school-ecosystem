@@ -17,11 +17,11 @@ const out = join(root, 'dist');
 const apps = {
   home: { dir: 'frontend', to: '', copy: '.' },
   teacher: { copy: '.' },
-  physics: { cmd: 'npm run build' },
-  chemistry: { cmd: 'npm run build', offline: true },
-  biology: { cmd: 'npm run build', env: { BASE_PATH: '/biology/' } },
-  maths: { copy: '.', offline: true },
-  maps: { cmd: 'npx expo export -p web', env: { EXPO_PUBLIC_BASE_PATH: '/maps' }, offline: true },
+  physics: { cmd: 'npm run build', back: true },
+  chemistry: { cmd: 'npm run build', offline: true, back: true },
+  biology: { cmd: 'npm run build', env: { BASE_PATH: '/biology/' }, back: true },
+  maths: { copy: '.', offline: true, back: true },
+  maps: { cmd: 'npx expo export -p web', env: { EXPO_PUBLIC_BASE_PATH: '/maps' }, offline: true, back: true },
 };
 
 // Apps without their own service worker get scripts/sw.js, a precache.json listing every file,
@@ -72,6 +72,9 @@ for (const [name, app] of Object.entries(apps)) {
       html = html.replace(/<html\b/, '<html translate="no"').replace(/<head>/i, '<head><meta name="google" content="notranslate">');
     // Google Fonts must not hold up the first paint on a slow phone: show system text, swap when loaded
     html = html.replace(/<link(?![^>]*\bmedia=)([^>]*fonts\.googleapis\.com\/css[^>]*rel="stylesheet")/g, `<link media="print" onload="this.media='all'"$1`);
+    // student apps: a Back button that steps out screen by screen to the Student apps list
+    if (app.back && !html.includes('ss-back'))
+      html = html.replace(/<\/head>/i, `<script>${readFileSync(join(root, 'scripts/back.js'), 'utf8').replaceAll('__HOME__', `/${to}/`)}</script></head>`);
     writeFileSync(f, html);
   }
   if (app.offline) addOffline(dest, to);
