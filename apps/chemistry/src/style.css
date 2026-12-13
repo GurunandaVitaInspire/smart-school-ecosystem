@@ -571,8 +571,18 @@
   .pk.neutron { background: #94a3b8; }
   .pk.electron { background: #0284c7; }
   .atom-view .stage-hint { left: 14px; transform: none; }
-  .no-webgl .stage-hint { display: block; top: 50%; transform: translate(-50%, -50%); width: min(80%, 420px); white-space: normal; padding: 12px 16px; font-size: 0; text-align: center; }
-  .no-webgl .stage-hint::after { content: var(--nogl); font-size: 15px; line-height: 1.5; }
+  /* no WebGL: the stage shows a ready-made picture of the model, gently floating */
+  .no-webgl .stage-hint { display: none; }
+  .stage-pic { position: absolute; inset: 6%; display: flex; align-items: center; justify-content: center; gap: 4%; pointer-events: none; }
+  .stage-pic > img { max-width: 100%; max-height: 100%; object-fit: contain; animation: picfloat 4s ease-in-out infinite; }
+  .stage-pic.pop > img, .stage-pic.pop .pic-col { animation: picpop 0.5s cubic-bezier(.3, 1.6, .5, 1), picfloat 4s ease-in-out 0.5s infinite; }
+  .stage-pic.compound { gap: 18%; transition: gap 0.8s ease; }
+  .stage-pic.compound.joined { gap: 0; }
+  .pic-col { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; max-width: 42%; }
+  .pic-col img { min-height: 0; max-height: calc(90% / var(--n, 1)); max-width: 100%; object-fit: contain; }
+  @keyframes picfloat { 50% { transform: translateY(-3%); } }
+  @keyframes picpop { from { transform: scale(0.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .stage-pic > img, .stage-pic .pic-col { animation: none !important; } }
 
   @media (max-aspect-ratio: 4/5), (max-width: 760px) {
     .lab { grid-template-columns: 1fr; }

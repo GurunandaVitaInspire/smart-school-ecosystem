@@ -701,3 +701,17 @@ export function modelFor(stage, revealed, ELEMENTS_BY_Z, IONS) {
     default: return mysteryOrb();
   }
 }
+
+/* Every model carries a name for its ready-made picture (public/models/<name>.webp, drawn by snap.html from
+   these same models). Where the browser has no WebGL, the stage shows that picture instead of the 3D view. */
+const named = (f, name) => (...a) => { const m = f(...a); m.userData.snap = name(...a); return m; };
+atomModel = named(atomModel, el => `atom-${el.sym}`);
+sampleModel = named(sampleModel, sym => `sample-${sym}`);
+ionModel = named(ionModel, (key, charge, show = true) => `ion-${key}-${show ? 1 : 0}`);
+moleculeModel = named(moleculeModel, (key, labels = false) => `mol-${key}-${labels ? 1 : 0}`);
+flaskModel = named(flaskModel, () => 'flask');
+balanceModel = named(balanceModel, () => 'balance');
+atomsCloud = named(atomsCloud, () => 'atoms');
+mysteryOrb = named(mysteryOrb, () => 'mystery');
+trophyModel = named(trophyModel, (color = '#ffcc33') => `trophy-${color.slice(1)}`);
+compoundModel = named(compoundModel, (cat, an, nc, na) => `compound-${cat}-${an}-${nc}-${na}`);

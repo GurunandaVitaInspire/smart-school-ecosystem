@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<!-- Dev only (not built): draws every 3D model once and saves public/models/<name>.webp, the pictures the
+     stages show where a browser has no WebGL. Run `npx vite`, open /snap.html in a 3D-capable browser, wait for "done". -->
+<html><head><meta charset="UTF-8"><style>html,body{margin:0;background:transparent}#box{position:absolute;inset:0}</style></head>
+<body><canvas id="gl" style="position:fixed;inset:0;width:100vw;height:100vh"></canvas><div id="box"></div>
+<script>window.__keepFrames = true;</script><script type="module" src="/src/snap.js"></script></body></html>

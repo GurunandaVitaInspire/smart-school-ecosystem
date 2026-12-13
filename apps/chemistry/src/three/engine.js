@@ -13,12 +13,16 @@ let lightMode = themeState.light;
 
 function start() {
   if (renderer || failed) return !!renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch {
+  // Some PCs refuse the first settings (old graphics, or Chrome turned 3D off for this site): try plainer ones.
+  const canvas = document.getElementById('gl');
+  for (const o of [{ antialias: true, powerPreference: 'high-performance' }, { antialias: false }, { antialias: false, powerPreference: 'low-power' }]) {
+    // preserveDrawingBuffer only for snap.html, which copies frames into pictures
+    try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, preserveDrawingBuffer: !!window.__keepFrames, ...o }); break; } catch { /* next */ }
+  }
+  if (!renderer) {
+    // no 3D at all: every stage shows its model's ready-made picture instead (see Stage.set)
     failed = true;
     document.documentElement.classList.add('no-webgl');
-    document.dispatchEvent(new CustomEvent('nowebgl'));
     return false;
   }
   renderer.setClearColor(0x000000, 0);
@@ -71,6 +75,7 @@ export class Stage {
     this.rot = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, drag: false };
     this.dist = 8; this.distTarget = 8; this.zoom = 1;
     this.bindPointer();
+    if (!renderer) this.buildPicture();
     stages.add(this);
     if (stages.size === 1) { clock.getDelta(); loop(true); }
     if (lightMode) retint(this.scene);
@@ -132,14 +137,45 @@ export class Stage {
 
   poke() {
     if (!this.model) return;
+    if (this.pic) { this.pic.classList.remove('pop'); void this.pic.offsetWidth; this.pic.classList.add('pop'); this.opts.onPoke?.(); return; }
     this.model.userData.poke?.();
     this.rot.vy += 0.35;
     this.bounce = 1;
     this.opts.onPoke?.();
   }
 
+  /** No WebGL: a picture of the model, drawn beforehand from the same 3D model (public/models). */
+  buildPicture() {
+    this.pic = document.createElement('div');
+    this.pic.className = 'stage-pic';
+    this.el.appendChild(this.pic);
+  }
+  showPicture(model) {
+    const box = this.pic, name = model?.userData.snap;
+    box.textContent = '';
+    box.classList.remove('joined', 'pop');
+    if (!name) return;
+    const img = (n) => { const i = new Image(); i.alt = ''; i.decoding = 'async'; i.src = `${import.meta.env.BASE_URL}models/${n}.webp`; return i; };
+    const parts = name.match(/^compound-(\w+)-(\w+)-(\d)-(\d)$/);
+    if (parts) {
+      // criss-cross: any number of each ion, so build it from the ion pictures
+      const [, cat, an, nc, na] = parts;
+      const col = (k, n) => { const c = document.createElement('div'); c.className = 'pic-col'; for (let i = 0; i < n; i++) c.appendChild(img(`ion-${k}-1`)); return c; };
+      box.classList.add('compound');
+      box.style.setProperty('--n', Math.max(+nc, +na));
+      box.append(col(cat, +nc), col(an, +na));
+      const join = model.userData.join;
+      model.userData.join = () => { join?.(); box.classList.add('joined'); };
+    } else {
+      box.classList.remove('compound');
+      box.appendChild(img(name));
+    }
+    void box.offsetWidth; box.classList.add('pop');
+  }
+
   /** Show a new model with a pop-in animation. */
   set(model) {
+    if (this.pic) { this.model = model; this.showPicture(model); return; }
     if (this.model) { this.old.push({ m: this.model, t: 0 }); }
     this.model = model;
     if (!model) return;
@@ -156,6 +192,7 @@ export class Stage {
   }
 
   dispose() {
+    this.pic?.remove();
     stages.delete(this);
     if (!stages.size) loop(false);
     const el = this.el;

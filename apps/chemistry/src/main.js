@@ -21,13 +21,6 @@ const app = document.getElementById('app');
 let P = null;
 const loadPlay = () => import('./play.js').then(m => (P = m));
 const go3d = build => (P ? go(build) : loadPlay().then(() => go(build))); // a failed load shows the Reload bar (index.html)
-// no WebGL (graphics acceleration off or blocked): say why the 3D areas are empty
-document.addEventListener('nowebgl', () => {
-  const msg = () => t('3D models need graphics acceleration. In Chrome: Settings → System → turn on “Use graphics acceleration when available”, then relaunch.');
-  const show = () => document.documentElement.style.setProperty('--nogl', JSON.stringify(msg()));
-  show(); document.addEventListener('langchange', show);
-  toast(msg(), 15000);
-});
 initTheme();
 initFx();
 initTilt();
