@@ -348,47 +348,6 @@
     uid: function () { return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   };
 
-  /* ------------------------------------------------------- Smart Science Lab */
-  function normTitle(s) {
-    return String(s || '').toLowerCase().replace(/[–—]/g, '-').replace(/&/g, ' and ').replace(/\bthe\b/g, ' ')
-      .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-  }
-  /* AP-textbook chapter titles that cover the same topic as an NCERT lab chapter under a different name.
-     Hand-checked; anything not listed here only links on an exact title match. */
-  var LAB_ALIAS = {
-    'reflection of light by different surfaces': 9,
-    'refraction of light at plane surfaces': 9,
-    'refraction of light at curved surfaces': 9,
-    'electric current': 11,
-    'electromagnetism': 12
-  };
-  SS.labs = {
-    catalog: null,
-    /* Live catalogue through this site's own /labs proxy (vercel.json), else the bundled snapshot. */
-    load: function () {
-      if (SS.labs.catalog) return Promise.resolve(SS.labs.catalog);
-      var snap = window.SS_DATA && window.SS_DATA.labs;
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
-      return fetch('/labs/shared/catalog.physical-science-10.json', ctrl ? { signal: ctrl.signal } : {})
-        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (j) {
-          SS.labs.catalog = { base: j.base_url, chapters: j.chapters.map(function (c) { return { no: c.chapter, title: c.title, group: c.topic_group, overview: c.overview_path, lab: c.lab.path, games: c.games.path, experiments: c.lab.experiments || [], gameList: c.games.list || [] }; }) };
-          return SS.labs.catalog;
-        })
-        .catch(function () { SS.labs.catalog = snap; return snap; })
-        .then(function (c) { clearTimeout(timer); return c; });
-    },
-    find: function (title) {
-      var c = SS.labs.catalog; if (!c) return null;
-      var n = normTitle(title), hit = null;
-      c.chapters.forEach(function (ch) { if (normTitle(ch.title) === n) hit = ch; });
-      if (!hit && LAB_ALIAS[n]) c.chapters.forEach(function (ch) { if (ch.no === LAB_ALIAS[n]) hit = ch; });
-      if (!hit) return null;
-      return { title: hit.title, overview: c.base + '/' + hit.overview, lab: c.base + '/' + hit.lab, games: c.base + '/' + hit.games, experiments: hit.experiments.length, gamesCount: hit.gameList.length };
-    }
-  };
-
   /* --------------------------------------------------------------- tiny charts (SVG) */
   SS.barList = function (items, opts) {
     /* items: [{label, value, max, color, note}] → horizontal bars, accessible text included */

@@ -33,11 +33,6 @@ td .cmp.up{color:var(--ok)}td .cmp.down{color:var(--err)}
 .days div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.88rem}
 .days div b{font-variant-numeric:tabular-nums}
 .days div.rv{border-color:color-mix(in srgb,var(--sun) 55%,transparent);background:var(--warn-soft)}
-.labs{display:grid;gap:8px;margin-top:8px}
-.labs .lab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:.88rem}
-.labs .lab span{flex:1 1 180px}
-.labs .lab a{padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--a);text-decoration:none;font-size:.8rem}
-.labs .lab a:hover{background:var(--a);color:var(--a-ink)}
 .rd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:760px){.rd-grid{grid-template-columns:1fr}}
 .search{flex:1 1 200px}
@@ -258,7 +253,7 @@ td .cmp.up{color:var(--ok)}td .cmp.down{color:var(--err)}
         .sort(function (a, b) { return a.m / a.mx - b.m / b.mx; }).slice(0, 2).map(function (x) { why[x.n] = '<span class="tag">Lowest marks</span>'; return x.n; });
     }
     var focuses = focusSubs.map(function (code) { return SS.examFocus(code, A.exams); }).filter(Boolean);
-    SS.labs.load().then(function () {
+    (function () {
       var out = '', plan = SS.studyPlan(focuses), exam = focuses[0] && focuses[0].exam;
       if (!exam) { body.innerHTML = '<p class="muted">All exams of the year are done.</p>'; return; }
       /* combined day-by-day plan */
@@ -282,17 +277,11 @@ td .cmp.up{color:var(--ok)}td .cmp.down{color:var(--err)}
         h += '<div class="lbl">Likely in ' + esc(F.exam) + (F.date ? ' · ' + SS.fmtDate(F.date.start) : '') + '</div>';
         h += F.chapters.length ? '<ol>' + F.chapters.map(function (c) { return '<li>' + esc(c.name) + (c.revise ? ' <span class="muted">(revise)</span>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="muted">Chapter list not available.</p>';
         if (F.top.length) h += '<div class="lbl">Highest-marks topics (SSC blueprint)</div><ul>' + F.top.map(function (t) { return '<li>' + esc(t.name) + ' — <b>' + t.marks + (t.choice ? '+' + t.choice : '') + '</b> marks</li>'; }).join('') + '</ul>';
-        if (F.code === 'PS') {
-          var struggling = A.failing.indexOf('PS') >= 0 || A.weak.indexOf('PS') >= 0;
-          var src = struggling && SS.labs.catalog ? SS.labs.catalog.chapters.map(function (c) { return c.title; }) : F.chapters.map(function (c) { return c.name; });
-          var seen = {}, hits = src.map(function (t) { return SS.labs.find(t); }).filter(function (x) { if (!x || seen[x.title]) return false; seen[x.title] = 1; return true; });
-          if (hits.length) h += '<div class="lbl">Smart Science Lab' + (struggling ? ' — every lab, for extra practice' : '') + '</div><div class="labs">' + hits.map(function (x) { return '<div class="lab"><span>🧪 ' + esc(x.title) + '</span><a href="' + esc(x.lab) + '" target="_blank" rel="noopener">Try the lab · ' + x.experiments + '</a><a href="' + esc(x.games) + '" target="_blank" rel="noopener">Play games · ' + x.gamesCount + '</a></div>'; }).join('') + '</div>';
-        }
         if (F.info && F.info.tips && F.info.tips.length) h += '<details class="tips"><summary>Easy marks — exam tips</summary><ul>' + F.info.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>';
         return h + '</div>';
       }).join('') + '</div>';
       body.innerHTML = out;
-    });
+    })();
   }
 
   /* ---------------------------------------------------------------- exam readiness (class) */

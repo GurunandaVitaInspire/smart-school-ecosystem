@@ -8,7 +8,6 @@
     { "source": "/:app(teacher|physics|chemistry|maths|biology|maps)", "destination": "/:app/", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/labs/:path*", "destination": "https://interactive-labs.onrender.com/:path*" },
     { "source": "/maps/:path((?!.*\\.).*)", "destination": "/maps/index.html" }
   ],
   "headers": [
@@ -26,10 +25,6 @@
     {
       "source": "/(.*).webmanifest",
       "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }]
-    },
-    {
-      "source": "/labs/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {
       "source": "/:app(physics|chemistry|biology)/assets/(.*)",

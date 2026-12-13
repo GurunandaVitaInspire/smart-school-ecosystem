@@ -1,7 +1,7 @@
 /* Smart School AI Tools — offline support.
    Pages and files are shown from the saved copy straight away and refreshed in the background,
    so every tap is quick, even on a weak network. Google Sheet links and WhatsApp always use the internet. */
-const VERSION = 'ssat-202612131300';
+const VERSION = 'ssat-202612131400';
 const SHELL = ['./', 'index.html', 'guide.html', 'report-card.html', 'progress-card.html', 'subject-analysis.html', 'substitute-timetable.html', 'rank-sheets.html', 'class-dashboard.html', 'school-dashboard.html', 'attendance-tracker.html', 'dash-lib.js',
   'bridge.js', 'ssat-sheet.js', 'ssat-en.js', 'manifest.webmanifest', 'fonts/fonts.css', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'extra-work/', 'extra-work/index.html', 'extra-work/manifest.webmanifest', 'extra-work/icons/ew-192.png', 'extra-work/icons/ew-512.png', 'extra-work/icons/ew-apple-touch.png',
@@ -33,7 +33,6 @@ self.addEventListener('message', e => {
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url); if (u.origin !== self.location.origin) return;     // Google Sheets, WhatsApp, etc.
-  if (u.pathname.startsWith('/labs')) return;   // Science Labs: always live
   e.respondWith((async () => {
     const c = await caches.open(VERSION);
     const hit = await c.match(r, { ignoreSearch: true });
