@@ -265,7 +265,11 @@ function showWorlds(animate) {
   window.scrollTo(0, 0);
   if (animate) {
     sunOpen('var(--sun)', 0.3);
-    if (!reduceMotion) gsap.from('.world', { y: 40, rotate: (i) => (i ? 2 : -2), opacity: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out', delay: 0.15 });
+    // fromTo with explicit end values: a from() started mid-way (back, then begin again) would keep the tilt for good
+    if (!reduceMotion) {
+      gsap.killTweensOf('.world');
+      gsap.fromTo('.world', { y: 40, rotate: (i) => (i ? 2 : -2), opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out', delay: 0.15, clearProps: 'transform,opacity' });
+    }
   }
 }
 function showHero() {
