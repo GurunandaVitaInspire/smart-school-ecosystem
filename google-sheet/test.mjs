@@ -14,6 +14,7 @@ function load() {
     const data = []; let max = 1000;
     return {
       data,
+      getDataRange() { return this.getRange(1, 1, Math.max(1, data.length), Math.max(1, ...data.map((r) => r.length))); },
       getLastRow: () => data.length, getLastColumn: () => Math.max(...data.map((r) => r.length)), getMaxRows: () => max,
       insertRowsAfter: (_, n) => { max += n; }, setFrozenRows() {}, clear() { data.length = 0; },
       getRange(row, col, rows = 1, cols = 1) {

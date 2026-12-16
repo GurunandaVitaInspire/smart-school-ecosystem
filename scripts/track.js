@@ -138,5 +138,5 @@
       return run;
     }
   };
-  flush();
+  addEventListener('load', flush); // the game's own files come first
 })();

@@ -8,7 +8,7 @@
   --road:#34324A; --shadow:0 4px 0 rgba(30,27,58,.12), 0 18px 40px -12px rgba(30,27,58,.25);
   --radius:20px;
   --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1); --ease-io:cubic-bezier(.65,0,.35,1);
-  --f-head:'Fredoka','Noto Sans Telugu', system-ui, sans-serif; --f-body:'Nunito','Noto Sans Telugu', system-ui, sans-serif; --f-hand:'Caveat','Noto Sans Telugu', cursive;
+  --f-head:'Fredoka', system-ui, sans-serif; --f-body:'Nunito', system-ui, sans-serif; --f-hand:'Caveat', cursive;
 }
 *{box-sizing:border-box}
 html,body{margin:0}

@@ -67,7 +67,7 @@ function reply(obj) { return ContentService.createTextOutput(JSON.stringify(obj)
 const norm = (v) => String(v == null ? '' : v).trim().toUpperCase();
 function rowsOf(name) {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
-  return sh && sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, HEADERS[name].length).getValues() : [];
+  return sh ? sh.getDataRange().getValues().slice(1) : []; // one call: each call to the sheet makes the student wait
 }
 
 /** "Z.P.H.S. gurajanapalli" and "ZPHS Gurajanapalli" are one school: only letters and numbers count. */
