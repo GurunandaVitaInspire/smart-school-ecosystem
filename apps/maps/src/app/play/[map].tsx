@@ -14,7 +14,7 @@ import { RegionShape, fitScale } from '../../components/RegionShape';
 import { Button, Card, Label, Pill } from '../../components/ui';
 import { getView, useMap, type MapDefinition, type Region } from '../../data/maps';
 import { buildQuestions, cheer, measurePlacement, placementTip, pointsFor, type DiagramMode, type Placement } from '../../lib/game';
-import { saveBest } from '../../lib/progress';
+import { saveBest, useRun } from '../../lib/progress';
 import { GPU_LAYER, LIFT_SHADOW, SPRING, haptic, makeLean, tiltDeg } from '../../lib/feel';
 import { playSfx } from '../../lib/sound';
 import { colors, fonts, rate, useLayoutMode } from '../../theme';
@@ -80,6 +80,8 @@ function PlayGame({ map }: { map: MapDefinition }) {
   const [party, setParty] = useState<{ kind: CelebrationKind; origin: { x: number; y: number }; caption: string; n: number } | null>(null);
   const [newBest, setNewBest] = useState(false);
 
+  const run = useRun(`Place it: ${map.id === 'world' ? 'World' : 'India'}`, 'Learn', questions.length, round);
+
   const current: Region | undefined = questions[index];
   const finished = index >= questions.length;
   const answer = answers.length > index ? answers[index] : undefined;
@@ -120,6 +122,7 @@ function PlayGame({ map }: { map: MapDefinition }) {
   // Save the best score once a round finishes, and celebrate a strong round.
   useEffect(() => {
     if (!finished || !answers.length || average === null) return;
+    run.current?.finish();
     saveBest(map.id, mode, group, average).then(setNewBest);
     playSfx('complete');
     if (average >= 70) {
@@ -239,6 +242,7 @@ function PlayGame({ map }: { map: MapDefinition }) {
     const nextStreak = acc >= 80 ? streak + 1 : 0;
     const pts = placement ? pointsFor(acc, nextStreak) : { total: 0, bonus: 0 };
     const message = placement ? cheer(tier) : 'Skipped — study the green outline and remember it!';
+    run.current?.answer(acc / 100, region.name, acc >= 80);
     setStreak(nextStreak);
     setAttempt({ id: region.id, dx, dy });
     setAnswers((a) => [

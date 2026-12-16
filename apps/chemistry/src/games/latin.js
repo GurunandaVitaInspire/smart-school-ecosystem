@@ -95,7 +95,7 @@ export function mountLatin(body, { boards, session, onDone }) {
       box.classList.add('bad'); setTimeout(() => box.classList.remove('bad'), 450);
       const right = root.querySelector(`.drop[data-i="${i}"]`);
       right.classList.add('reveal');
-      if (!missed.has(i)) { missed.add(i); session.wrong(box, { quiet: true }); }
+      if (!missed.has(i)) { missed.add(i); session.wrong(box, { quiet: true, label: `${p.el} = ${p.latin}` }); }
       else audio.wrong();
       holdUntil = performance.now() + 2500;
       say('bad', `${icon('x')} ${t('Not that one. {latin} belongs to {el}. See the glowing box? Drag it there.', { latin: `<b>${p.latin} (${p.sym})</b>`, el: `<b>${t(p.el)}</b>` })}`);

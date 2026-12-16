@@ -228,6 +228,7 @@ function showSheet({ ok, title, html, btn = 'Next ➜', onNext, speech }) {
 const ROUNDS = 5;
 function playLevel(g, root) {
   const sess = { round: 0, score: 0, results: [], mistakes: [] };
+  window.run = window.ssGame?.start(g.title, 'Learn', ROUNDS); // scripts/track.js; app.js quits it when the page changes
   const dots = $('.dots', root);
   dots.innerHTML = Array.from({ length: ROUNDS }, () => '<i></i>').join('');
   const body = $('.level-body', root);
@@ -237,7 +238,7 @@ function playLevel(g, root) {
     body.innerHTML = `<div class="play">
       <div class="coach">${bulbo('happy', 64)}<div class="bubble">…</div></div>
       <div class="prompt"></div><div class="stage"></div><div class="controls"></div></div>`;
-    let flawed = false, finished = false;
+    let flawed = false, finished = false, slip = '';
     window.inGame = true;
     const api = {
       round: sess.round,
@@ -247,7 +248,7 @@ function playLevel(g, root) {
       hint(t, ms = 4200) { const old = $('.inline-hint', api.stage); old && old.remove(); const n = h(`<div class="inline-hint">💡 ${t}</div>`); api.stage.appendChild(n); setTimeout(() => n.remove(), ms); },
       /* a slip inside the round: logged to notebook, round no longer "perfect" */
       mistake(question, wrongNote, fix) {
-        flawed = true; Sound.bad(); api.stage.classList.remove('shake'); void api.stage.offsetWidth; api.stage.classList.add('shake');
+        flawed = true; slip = question; Sound.bad(); api.stage.classList.remove('shake'); void api.stage.offsetWidth; api.stage.classList.add('shake');
         logMistake(g, question, wrongNote, fix, sess);
         api.hint(fix, 5200);
         Voice.say(fix);
@@ -257,6 +258,7 @@ function playLevel(g, root) {
         if (finished) return; finished = true;
         const pts = ok ? (flawed ? 5 : 10) : 0;
         sess.score += pts;
+        window.run?.answer(pts / 10, question || slip);
         const dot = $$('i', dots)[sess.round];
         dot.classList.remove('cur'); dot.classList.add(ok ? (flawed ? 'half' : 'ok') : 'bad');
         if (!ok) logMistake(g, question, wrong, explain, sess);
@@ -282,6 +284,7 @@ function playLevel(g, root) {
 
   function results() {
     const max = ROUNDS * 10, sc = sess.score;
+    window.run?.finish();
     const stars = sc >= 45 ? 3 : sc >= 30 ? 2 : sc >= 15 ? 1 : 0;
     const prev = State.best[g.id] || 0; if (stars > prev) State.best[g.id] = stars;
     State.plays++; save();

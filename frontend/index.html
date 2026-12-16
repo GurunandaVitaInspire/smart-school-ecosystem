@@ -74,6 +74,21 @@
     .roles { gap: 20px; }
     .role { height: 19rem; }
   }
+  .login { max-width: 420px; margin: 8px auto 64px; padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .login p { margin: 0 0 16px; color: var(--muted); }
+  .login label { display: block; margin-bottom: 14px; font-weight: 600; }
+  .login input, .login select { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--muted); background: var(--bg); color: var(--ink); font: inherit; font-size: 18px; }
+  .login .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 18px; padding: 4px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+  .login .tabs button { padding: 10px; background: none; color: var(--ink); font-weight: 600; }
+  .login .tabs [aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
+  .login .check { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+  .login .check input { width: 20px; height: 20px; margin: 0; }
+  .login button { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #b3300a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .login button:disabled { opacity: .6; cursor: default; }
+  .login .err { margin: 14px 0 0; color: light-dark(#b42318, #ff9b8f); font-weight: 600; }
+  .login .err:empty { display: none; }
+  .who { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: -8px 0 20px; }
+  .who button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
   [hidden] { display: none !important; }
   :focus-visible { outline: 3px solid var(--teacher); outline-offset: 3px; }
   footer { color: var(--muted); font-size: 13px; padding: 0 0 32px; overflow: hidden; }
@@ -129,6 +144,21 @@
 
   <section id="list" hidden>
     <div class="section-title"><h1 id="list-title"></h1><span id="list-count"></span></div>
+    <form class="login" id="login" hidden>
+      <div class="tabs"><button type="button" data-action="login">Log in</button><button type="button" data-action="signup">Create account</button></div>
+      <p id="login-note"></p>
+      <label>School <select name="school"><option>ZPHS Gurajanapalli</option><option value="">Others (write your school name)</option></select></label>
+      <label hidden>School name <input name="other" required disabled minlength="3" maxlength="80" autocomplete="off" placeholder="Full name of your school"></label>
+      <label hidden>Student name <input name="student" required disabled maxlength="60" autocomplete="off"></label>
+      <label>Class <input name="cls" required maxlength="10" autocomplete="off" placeholder="10"></label>
+      <label>Section <input name="section" required maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="A"></label>
+      <label>Roll number <input name="roll" required maxlength="4" inputmode="numeric" pattern="[0-9]+" title="Numbers only" autocomplete="off" placeholder="23"></label>
+      <label>Password <input name="password" type="password" required maxlength="100"></label>
+      <label class="check"><input name="show" type="checkbox"> Show password</label>
+      <button class="go"></button>
+      <p class="err" role="alert"></p>
+    </form>
+    <div class="who" id="who" hidden><span></span><button type="button">Not you? Log out</button></div>
     <div class="grid" id="grid"></div>
   </section>
 </main>
@@ -182,6 +212,45 @@
     }
   }
 
+  // Student login: window.ssStudent comes from scripts/track.js, and is missing when no Google Sheet is connected.
+  const student = window.ssStudent, loginForm = document.getElementById('login'), who = document.getElementById('who');
+  if (student?.me) who.querySelector('span').textContent = `${student.me.school} · Class ${student.me.cls}-${student.me.section} · Roll number ${student.me.roll}`;
+  who.querySelector('button').onclick = () => { student.logout(); location.reload(); };
+  const f = loginForm.elements, goBtn = loginForm.querySelector('.go'), err = loginForm.querySelector('.err'), tabs = loginForm.querySelectorAll('.tabs button');
+  const ENTER = {
+    login: { button: 'Log in', password: 'current-password', note: 'Log in to open your apps. First time here? Choose Create account.' },
+    signup: { button: 'Create account', password: 'new-password', note: 'Do this once. Choose a password of 6 or more letters or numbers and remember it. Your practice time and results are shared with your school.' },
+  };
+  let action;
+  const setAction = (a) => {
+    action = a;
+    for (const b of tabs) b.setAttribute('aria-pressed', b.dataset.action === a);
+    goBtn.textContent = ENTER[a].button; document.getElementById('login-note').textContent = ENTER[a].note; err.textContent = '';
+    f.password.autocomplete = ENTER[a].password; f.password.minLength = a === 'signup' ? 6 : 0;
+    showBox(f.student, a === 'signup');
+  };
+  // a hidden box is also switched off, so the browser does not insist on filling it
+  const showBox = (input, on) => { input.parentElement.hidden = input.disabled = !on; };
+  f.school.onchange = () => { showBox(f.other, !f.school.value); if (!f.school.value) f.other.focus(); };
+  // the list in the page works at once and offline; the schools in the Google Sheet are added when they arrive
+  if (student && !student.me) student.schools().then((names) => {
+    const have = [...f.school.options].map((o) => o.value);
+    for (const n of names) if (!have.includes(n)) f.school.add(new Option(n), f.school.options.length - 1); // before Others
+  }).catch(() => {});
+  for (const b of tabs) b.onclick = () => setAction(b.dataset.action);
+  setAction('login');
+  f.show.onchange = () => { f.password.type = f.show.checked ? 'text' : 'password'; };
+  loginForm.onsubmit = async (e) => {
+    e.preventDefault();
+    for (const b of [goBtn, ...tabs]) b.disabled = true;
+    goBtn.textContent = 'Please wait…'; err.textContent = '';
+    const res = await student.enter(action, { school: f.school.value || f.other.value, name: f.student.value, cls: f.cls.value, section: f.section.value, roll: f.roll.value, password: f.password.value })
+      .catch(() => ({ error: 'Could not connect. You need internet to log in. Please try again.' }));
+    if (res.ok) return location.reload();
+    for (const b of [goBtn, ...tabs]) b.disabled = false;
+    goBtn.textContent = ENTER[action].button; err.textContent = res.error;
+  };
+
   const grid = document.getElementById('grid');
   function render() {
     const side = location.hash.slice(1);
@@ -190,8 +259,12 @@
     document.getElementById('home').hidden = !!list;
     document.getElementById('list').hidden = !list;
     if (!list) return;
-    document.getElementById('list-title').textContent = NAMES[side];
-    document.getElementById('list-count').textContent = `${list.length} available`;
+    const locked = side === 'student' && student && !student.me;
+    loginForm.hidden = !locked;
+    who.hidden = side !== 'student' || !student?.me;
+    grid.hidden = locked;
+    document.getElementById('list-title').textContent = locked ? 'Student login' : NAMES[side];
+    document.getElementById('list-count').textContent = locked ? '' : `${list.length} available`;
     // thumbs/<app>.webp: a screenshot of that app's own front page
     grid.innerHTML = list.map((a) => `<a class="app" style="--c:${a.color}" href="${a.href}">
         <img class="shot" src="thumbs/${a.href.split('/')[1]}.webp" alt="" width="640" height="400" loading="lazy">

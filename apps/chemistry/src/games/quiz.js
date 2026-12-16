@@ -47,6 +47,9 @@ export function mountQuiz(body, { items, session, onDone, mode = 'learn' }) {
   };
   const readQuestion = () => narrate(`${t('Question {n}', { n: i + 1 })}. ${questionLine()}`);
 
+  // the question in English, whatever language is on screen, for the Google Sheet
+  const label = () => (cur.tpl ? cur.tpl.replace(/\{(\w+)\}/g, (_, k) => cur.vars[k]) : cur.q);
+
   function next() {
     nextCtl?.cancel(); nextCtl = null;
     hush();
@@ -96,7 +99,7 @@ export function mountQuiz(body, { items, session, onDone, mode = 'learn' }) {
       } else {
         state = 'retry';
         b.classList.add('wrong');
-        session.wrong(b, { quiet: true });
+        session.wrong(b, { quiet: true, label: label() });
         const c = correctBtn();
         root.querySelectorAll('.opt').forEach(x => { if (x !== c) { x.disabled = true; if (x !== b) x.classList.add('dim'); } });
         c.classList.add('reveal');
@@ -124,6 +127,7 @@ export function mountQuiz(body, { items, session, onDone, mode = 'learn' }) {
     hush();
     b.classList.add('picked');
     root.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x !== b) x.classList.add('dim'); });
+    session.run?.answer(b.dataset.v === cur.a ? 1 : 0, label());
     answers.push({ item: cur, choice: b.dataset.v, correct: b.dataset.v === cur.a, order });
     feedback('saved', `${icon('check')} ${t('Answer saved. Answers are explained at the end of the test.')}`, '', 1600);
   }
@@ -225,6 +229,7 @@ export function mountQuiz(body, { items, session, onDone, mode = 'learn' }) {
       const chk = opts.querySelector('.kp-check');
       if (test) {
         state = 'done'; lockKeys(); disp.classList.add('picked'); audio.tap();
+        session.run?.answer(ok ? 1 : 0, label());
         answers.push({ item: cur, choice: `${v} ${cur.unit}`, correct: ok, order: [] });
         feedback('saved', `${icon('check')} ${t('Answer saved. Answers are explained at the end of the test.')}`, '', 1600);
         return;
@@ -238,7 +243,7 @@ export function mountQuiz(body, { items, session, onDone, mode = 'learn' }) {
           explain('good', `${icon('check')} ${t('Correct')} · <b>${ansText}</b> <span class="pts">+${pts}</span>`, t(cheer()));
         } else {
           state = 'retry';
-          session.wrong(disp, { quiet: true });
+          session.wrong(disp, { quiet: true, label: label() });
           disp.classList.add('bad');
           setTimeout(() => { v = ''; upd(); disp.classList.remove('bad'); disp.classList.add('reveal'); }, 700);
           reveal();

@@ -227,6 +227,7 @@ function gameScreen(g, quick, mode = 'learn') {
   const body = el.querySelector('.game-body');
   let game = null, session = null;
   const done = answers => {
+    session.run?.finish();
     if (test) {
       const right = answers.filter(a => a.correct).length;
       const st = starsFor(right, answers.length);
@@ -241,19 +242,19 @@ function gameScreen(g, quick, mode = 'learn') {
   const take = (arr, n) => (quick ? shuffle(arr).slice(0, n) : shuffle(arr));
   if (QUIZ[g.id]) {
     const items = take(QUIZ[g.id], 10);
-    session = new P.Session(g.id, items.length, hud);
+    session = new P.Session(g.id, items.length, hud, g.title, test ? 'Test' : 'Learn');
     game = P.mountQuiz(body, { items, session, onDone: done, game: g, mode: test ? 'test' : 'learn' });
   } else if (g.id === 'latin') {
     const boards = quick ? [LATIN_BOARDS[(Math.random() * 2) | 0]] : LATIN_BOARDS;
-    session = new P.Session(g.id, boards.reduce((n, b) => n + b.pairs.length, 0), hud);
+    session = new P.Session(g.id, boards.reduce((n, b) => n + b.pairs.length, 0), hud, g.title, test ? 'Test' : 'Learn');
     game = P.mountLatin(body, { boards, session, onDone: done });
   } else if (g.id === 'cross') {
     const items = quick ? [...GAME4.slice(0, 2), ...shuffle(GAME4.slice(2)).slice(0, 8)] : [...GAME4.slice(0, 2), ...shuffle(GAME4.slice(2))];
-    session = new P.Session(g.id, items.length, hud);
+    session = new P.Session(g.id, items.length, hud, g.title, test ? 'Test' : 'Learn');
     game = P.mountCross(body, { items, session, onDone: done });
   }
   el.querySelector('.back').onclick = () => { audio.tap(); audio.setIntensity(0); go(homeScreen); };
-  return { el, destroy() { game?.destroy(); audio.setIntensity(0); } };
+  return { el, destroy() { session.run?.quit(); game?.destroy(); audio.setIntensity(0); } };
 }
 
 /* ---------------- results (learn mode) ---------------- */

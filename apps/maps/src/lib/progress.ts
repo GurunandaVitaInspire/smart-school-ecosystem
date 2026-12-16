@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /** Best average accuracy per map/mode/region, stored on this device only (no accounts). */
@@ -34,4 +35,22 @@ export async function getBestAny(mapId: string): Promise<number | null> {
   } catch {
     return null;
   }
+}
+
+/** One round, recorded by scripts/track.js (added to the web page by the site build, missing everywhere else). */
+type Run = { answer(credit: number, label?: string, right?: boolean): void; finish(): void; quit(): void };
+type Tracker = { start(game: string, mode: string, questions: number): Run };
+
+/** Marks for a question answered after `misses` wrong tries: the same scale in every app on the site. */
+export const creditFor = (misses: number) => (misses === 0 ? 1 : misses === 1 ? 0.5 : 0);
+
+/** Records a round: starts with the screen and again on each new `round`, quits when the student leaves early. */
+export function useRun(game: string, mode: string, questions: number, round: number) {
+  const run = useRef<Run | undefined>(undefined);
+  useEffect(() => {
+    const r = (globalThis as { ssGame?: Tracker }).ssGame?.start(game, mode, questions);
+    run.current = r;
+    return () => r?.quit();
+  }, [game, mode, questions, round]);
+  return run;
 }

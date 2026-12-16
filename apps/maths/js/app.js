@@ -164,6 +164,7 @@ function render() {
   const [, page, arg] = (location.hash || '#/home').split('/');
   $('#sheetWrap').classList.remove('show'); $('#sheetWrap').innerHTML = '';
   window.inGame = false;
+  window.run?.quit();
   $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === page || (page === 'play' && a.dataset.nav === 'map')));
   ({ map: viewMap, play: () => viewLevel(arg), formulas: viewFormulas, notebook: () => viewNotebook(false), syllabus: viewSyllabus }[page] || viewHome)();
   scrollTo(0, 0);

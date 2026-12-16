@@ -14,6 +14,9 @@ import { createHash } from 'node:crypto';
 const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'dist');
 
+// Link to the Google Sheet web app (google-sheet/README.md). Empty: no student login and nothing is recorded.
+const SHEET_URL = process.env.SHEET_URL ?? '';
+
 const apps = {
   home: { dir: 'frontend', to: '', copy: '.' },
   teacher: { copy: '.', back: 'teacher' },
@@ -67,7 +70,8 @@ for (const [name, app] of Object.entries(apps)) {
   // a build that wrote nowhere would otherwise deploy as a silent 404
   if (!existsSync(join(dest, 'index.html'))) throw new Error(`${name}: no index.html in dist/${to}`);
   // Chrome's Translate bubble fights the apps' own English/Telugu switch, so every page opts out of it.
-  for (const f of walk(dest).filter((f) => f.endsWith('.html'))) {
+  // (the landing page's folder is dist/ itself, which also holds every other app: touch only its own page)
+  for (const f of (to ? walk(dest) : [join(dest, 'index.html')]).filter((f) => f.endsWith('.html'))) {
     let html = readFileSync(f, 'utf8');
     if (!/<html[^>]*translate=/.test(html))
       html = html.replace(/<html\b/, '<html translate="no"').replace(/<head>/i, '<head><meta name="google" content="notranslate">');
@@ -75,6 +79,11 @@ for (const [name, app] of Object.entries(apps)) {
     html = html.replace(/<link(?![^>]*\bmedia=)([^>]*fonts\.googleapis\.com\/css[^>]*rel="stylesheet")/g, `<link media="print" onload="this.media='all'"$1`);
     // a Back button that steps out screen by screen to the app's list on the landing page
     if (app.boot) html = html.replace('<div id="root"></div>', `<div id="root">${app.boot}</div>`).replace(/<\/head>/i, `<style>${app.bootCss}</style></head>`);
+    // student login and play tracking: first in <head>, so it is ready before any game code runs
+    if (app.back !== 'teacher' && !html.includes('ss.student')) {
+      const track = readFileSync(join(root, 'scripts/track.js'), 'utf8').replace("'__SHEET_URL__'", () => JSON.stringify(SHEET_URL)).replace("'__APP__'", () => JSON.stringify(to && to[0].toUpperCase() + to.slice(1)));
+      html = html.replace(/<head>/i, (m) => `${m}<script>${track}</script>`);
+    }
     if (app.back && !html.includes('ss-back'))
       html = html.replace(/<\/head>/i, `<script>${readFileSync(join(root, 'scripts/back.js'), 'utf8').replaceAll('__HOME__', `/${to}/`).replaceAll('__LIST__', app.back)}</script></head>`);
     writeFileSync(f, html);

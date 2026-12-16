@@ -14,7 +14,7 @@ import { useMapFrame } from '../../components/useMapFrame';
 import { Button, Card, Label } from '../../components/ui';
 import { INDIA, getView } from '../../data/maps';
 import { cheer, shuffle } from '../../lib/game';
-import { saveBest } from '../../lib/progress';
+import { saveBest, useRun } from '../../lib/progress';
 import { RIVERS, riverTier, scoreRiver, type River, type Stroke } from '../../lib/rivers';
 import { playSfx } from '../../lib/sound';
 import { colors, fonts, useLayoutMode } from '../../theme';
@@ -48,6 +48,8 @@ export default function RiversGame() {
   const [party, setParty] = useState<{ kind: CelebrationKind; origin: { x: number; y: number }; caption: string; n: number } | null>(null);
   const [newBest, setNewBest] = useState(false);
 
+  const run = useRun('Draw the rivers', 'Learn', questions.length, round);
+
   const river = questions[index];
   const finished = index >= questions.length;
   const result = results.length > index ? results[index] : undefined;
@@ -67,6 +69,7 @@ export default function RiversGame() {
   useEffect(() => {
     if (!finished || !results.length || average === null) return;
     playSfx('complete');
+    run.current?.finish();
     saveBest('rivers-india', 'inline', undefined, average).then(setNewBest);
     if (average >= 70)
       setParty({ kind: average >= 85 ? 'perfect' : 'great', origin: { x: frame.rootSize.w / 2, y: frame.rootSize.h / 2 }, caption: 'River expert!', n: Date.now() });
@@ -117,6 +120,7 @@ export default function RiversGame() {
     if (!river || checked || !canCheck) return;
     const { score } = scoreRiver(river, strokes, frame.scale);
     const tier = riverTier(score);
+    run.current?.answer(score / 100, river.name, score >= 75);
     const nextStreak = score >= 75 ? streak + 1 : 0;
     const bonus = score >= 75 && nextStreak >= 2 ? Math.min(nextStreak, 5) * 10 : 0;
     setStreak(nextStreak);

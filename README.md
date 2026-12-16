@@ -18,7 +18,11 @@ Each app was imported from its own GitHub repo and changed only so it works unde
 
 1. Vercel → **Add New → Project** → import this repo.
 2. Root Directory `./`, Application Preset **Other** (not "Services"). Everything else comes from `vercel.json`.
-3. **Deploy**. No environment variables are needed: the site is all static files, with no server code. Every push to `main` redeploys the whole site.
+3. **Deploy**. No environment variables are needed (one optional, see below): the site is all static files, with no server code. Every push to `main` redeploys the whole site.
+
+## Student login and results
+
+Set the `SHEET_URL` environment variable to a Google Sheet web app and students create an account and log in (school, class, section, roll number, password); their accounts, time and results go to that sheet. Without it there is no login and nothing is recorded. Setup: `google-sheet/README.md`. Code: `scripts/track.js`, added to every student page by the build.
 
 ## Run locally
 
@@ -34,5 +38,6 @@ The local server does not do the `/maps` deep-link rewrite; Vercel does.
 
 1. Put it in `apps/<name>/` and make its paths work under `/<name>/` (relative URLs, or a base-path setting).
 2. Add one line to `apps` in `scripts/build.mjs` (`offline: true` if it has no service worker of its own).
+   Student games: report results with `window.ssGame` (see the top of `scripts/track.js`).
 3. Add a card to the `apps` list in `frontend/index.html`.
 4. Add `frontend/thumbs/<name>.webp`, a 640×400 screenshot of the app's front page (the card shows it). Retake a thumbnail when an app's front page changes.

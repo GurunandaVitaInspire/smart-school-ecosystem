@@ -1,8 +1,9 @@
 // Saved progress (best score and stars per game) in this browser.
-const KEY = 'ssl.progress.v1';
+// OLD was shared with Physics by mistake (one site, one storage): read it once, never write it.
+const KEY = 'ssl.chemistry.v1', OLD = 'ssl.progress.v1';
 
 function load() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || { games: {} }; } catch { return { games: {} }; }
+  try { return { games: JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD))?.games || {} }; } catch { return { games: {} }; }
 }
 export const progress = load();
 

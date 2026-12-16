@@ -359,6 +359,7 @@ export class LabUI {
   runQuiz(quiz) {
     return new Promise((res) => {
       let i = 0, score = 0;
+      const run = this.run = window.ssGame?.start(`Experiment: ${this.meta.title}`, 'Test', quiz.length); // scripts/track.js
       const ov = h('div', 'quiz'); this.viewport.appendChild(ov);
       const show = () => {
         const q = quiz[i];
@@ -370,6 +371,7 @@ export class LabUI {
         ov.querySelector('.qz-opts').onclick = (e) => {
           const b = e.target.closest('button'); if (!b || ov.dataset.lock) return; ov.dataset.lock = '1';
           const k = +b.dataset.k, ok = k === q.answer; if (ok) score++;
+          run?.answer(ok ? 1 : 0, q.q);
           ov.querySelectorAll('.qz-opts button').forEach((x) => { x.disabled = true; if (+x.dataset.k === q.answer) x.classList.add('right'); });
           if (!ok) b.classList.add('wrong');
           sfx(ok ? 'success' : 'wrong');
@@ -379,6 +381,7 @@ export class LabUI {
         };
       };
       const done = () => {
+        run?.finish();
         const stars = score === quiz.length ? 3 : score >= Math.ceil(quiz.length / 2) ? 2 : 1;
         saveProgress(this.meta.id, stars);
         ov.innerHTML = `<div class="qz-card qz-done"><div class="stars">${[1, 2, 3].map((s) => `<span class="${s <= stars ? 'on' : ''}">★</span>`).join('')}</div>
@@ -395,5 +398,5 @@ export class LabUI {
     });
   }
 
-  dispose() { this._hold?.remove(); stopSpeech(); this._abortables.forEach((r) => r(new Error('aborted'))); }
+  dispose() { this.run?.quit(); this._hold?.remove(); stopSpeech(); this._abortables.forEach((r) => r(new Error('aborted'))); }
 }

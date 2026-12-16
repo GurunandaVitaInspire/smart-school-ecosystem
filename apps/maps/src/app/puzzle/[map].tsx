@@ -12,7 +12,7 @@ import { Button } from '../../components/ui';
 import { INDIA } from '../../data/maps';
 import { puzzleScore, shuffle } from '../../lib/game';
 import { PUZZLE_SIZES, makeJigsaw, type Jigsaw, type Piece } from '../../lib/jigsaw';
-import { saveBest } from '../../lib/progress';
+import { creditFor, saveBest, useRun } from '../../lib/progress';
 import { GPU_LAYER, LIFT_SHADOW, SPRING, haptic, makeLean } from '../../lib/feel';
 import { playSfx } from '../../lib/sound';
 import { colors, fonts, rate, useLayoutMode } from '../../theme';
@@ -71,6 +71,7 @@ export default function PuzzleGame() {
   const [newBest, setNewBest] = useState(false);
 
   const total = jig.pieces.length;
+  const run = useRun('India Jigsaw', 'Learn', total, round);
   const placedCount = Object.keys(placed).length;
   const finished = placedCount >= total;
   const onTable = slotPieces.filter(Boolean).length;
@@ -116,6 +117,7 @@ export default function PuzzleGame() {
     if (!finished || !total) return;
     playSfx('complete');
     setTimeout(() => playSfx('perfect'), 650);
+    run.current?.finish();
     saveBest('puzzle-india', ghost ? 'inline' : 'outline', String(count), average).then(setNewBest);
     setParty({ kind: 'perfect', origin: { x: table.w / 2, y: table.h / 2 }, caption: 'You built India!', n: Date.now() });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -173,6 +175,7 @@ export default function PuzzleGame() {
     const a = getAnim(id);
     const t = target(p);
     playSfx('snap');
+    run.current?.answer(creditFor(misses[id] ?? 0));
     if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
     a.pos.stopAnimation();
     a.rot.stopAnimation();

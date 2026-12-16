@@ -13,7 +13,7 @@ import { useMapFrame } from '../../components/useMapFrame';
 import { Button, Card, Label } from '../../components/ui';
 import { getView, useMap, type MapDefinition, type Region } from '../../data/maps';
 import { buildQuestions, quizOptions, quizScore, regionWhere, shuffle, type DiagramMode } from '../../lib/game';
-import { saveBest } from '../../lib/progress';
+import { creditFor, saveBest, useRun } from '../../lib/progress';
 import { playSfx } from '../../lib/sound';
 import { colors, fonts, rate, useLayoutMode } from '../../theme';
 
@@ -64,6 +64,8 @@ function QuizGame({ map }: { map: MapDefinition }) {
   const [party, setParty] = useState<{ kind: CelebrationKind; origin: { x: number; y: number }; caption: string; n: number } | null>(null);
   const [newBest, setNewBest] = useState(false);
 
+  const run = useRun(`Name the ${unit}`, 'Learn', questions.length, round);
+
   const q = questions[index];
   const finished = index >= questions.length;
   const result = results.length > index ? results[index] : undefined;
@@ -83,6 +85,7 @@ function QuizGame({ map }: { map: MapDefinition }) {
   useEffect(() => {
     if (!finished || !results.length || average === null) return;
     playSfx('complete');
+    run.current?.finish();
     saveBest(`quiz-${map.id}`, mode, group, average).then(setNewBest);
     if (average >= 70)
       setParty({ kind: average >= 90 ? 'perfect' : 'great', origin: { x: frame.rootSize.w / 2, y: frame.rootSize.h / 2 }, caption: 'Round complete!', n: Date.now() });
@@ -100,6 +103,7 @@ function QuizGame({ map }: { map: MapDefinition }) {
     }
     const tries = wrong.length + 1;
     const score = quizScore(tries);
+    run.current?.answer(creditFor(wrong.length), q.region.name);
     const nextStreak = tries === 1 ? streak + 1 : 0;
     const bonus = tries === 1 && nextStreak >= 2 ? Math.min(nextStreak, 5) * 10 : 0;
     setStreak(nextStreak);

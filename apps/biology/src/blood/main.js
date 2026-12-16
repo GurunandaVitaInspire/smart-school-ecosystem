@@ -132,11 +132,21 @@ try {
 const VIEWS = ['home', 'learn', 'donate', 'game', 'family', 'quiz', 'india'];
 let current = null;
 const enterHooks = {};
+// Play tracking (scripts/track.js). A quiz or blood bank round waits while another view is open;
+// the detective and family games have no end, so leaving their view is what closes them.
+const runs = {};
+function trackView(v) {
+  runs.game?.pause(v !== 'game');
+  runs.quiz?.pause(v !== 'quiz');
+  if (v !== 'learn') (runs.det?.finish(), (runs.det = null));
+  if (v !== 'family') (runs.fam?.finish(), (runs.fam = null));
+}
 function show(v, animate = true) {
   if (!VIEWS.includes(v)) v = 'home';
   if (v === current) return;
   const swap = () => {
     current = v;
+    trackView(v);
     VIEWS.forEach((x) => $('#v-' + x).classList.toggle('on', x === v));
     document.body.classList.toggle('on-home', v === 'home');
     document.querySelectorAll('#nav button').forEach((b) => {
@@ -314,6 +324,7 @@ function renderDetLabels() {
 $('#mixBtn').addEventListener('click', () => {
   if (det.mixed) return;
   det.mixed = true;
+  runs.det ??= window.ssGame?.start('Blood Detective', 'Learn', 0);
   $('#mixBtn').disabled = true;
   const wells = $('#wells').children;
   WELLS.forEach((w, i) => {
@@ -351,6 +362,7 @@ $('#detAnswers').addEventListener('click', (e) => {
   }
   det.answered = true;
   const ok = b.dataset.t === det.sample;
+  runs.det?.answer(ok ? 1 : 0, 'Find blood group ' + det.sample);
   b.classList.add(ok ? 'ok' : 'no');
   if (!ok) document.querySelector(`#detAnswers [data-t="${det.sample}"]`).classList.add('ok');
   if (ok) {
@@ -472,6 +484,7 @@ function bagSVG(tp) {
 }
 const roundTime = () => Math.max(6, 13 - game.round * 0.7);
 function startGame() {
+  runs.game = window.ssGame?.start('Blood Bank Hero', 'Test', ROUNDS);
   Object.assign(game, { stage: 'play', round: 1, score: 0, lives: 3, saved: 0, combo: 1 });
   newPatient();
 }
@@ -553,6 +566,7 @@ function renderGame() {
       if (game.round >= ROUNDS || game.lives <= 0) {
         game.roundsPlayed = game.round;
         game.stage = 'over';
+        runs.game?.finish();
         if (game.saved >= 9) unlock('bankHero');
         if (game.saved >= 8) confetti();
         renderGame();
@@ -676,6 +690,7 @@ function giveBag(tp, timedOut = false) {
   game.chosen = tp;
   game.timedOut = timedOut;
   game.ok = !timedOut && canGive(tp, game.patient);
+  runs.game?.answer(game.ok ? 1 : 0, 'Safe blood for ' + game.patient);
   if (game.ok) {
     const left = Math.max(0, game.deadline - performance.now()) / 1000;
     game.score += 10 * game.combo + Math.round(left);
@@ -777,6 +792,7 @@ function renderFamPlay() {
     const b = e.target.closest('button');
     if (!b || fam.checked) return;
     const g = b.dataset.g;
+    runs.fam ??= window.ssGame?.start('Family Genes', 'Learn', 0);
     fam.picked.has(g) ? fam.picked.delete(g) : fam.picked.add(g);
     b.setAttribute('aria-pressed', fam.picked.has(g));
     sfx('tap');
@@ -792,6 +808,7 @@ function renderFamPlay() {
       }
       fam.checked = true;
       const ok = poss.length === fam.picked.size && poss.every((g) => fam.picked.has(g));
+      runs.fam?.answer(ok ? 1 : 0, `Children of ${fam.m} and ${fam.f}`);
       if (ok) {
         fam.score += 10;
         confetti();
@@ -879,6 +896,7 @@ function explainQuiz() {
 const QN = 10, QSEC = 20;
 const quiz = { stage: 'intro' };
 function startQuiz() {
+  runs.quiz = window.ssGame?.start('Blood Quiz', 'Test', QN);
   Object.assign(quiz, { stage: 'q', list: shuffle(QUIZ).slice(0, QN).map((q) => ({ q, perm: shuffle([0, 1, 2, 3]) })), idx: 0, score: 0, streak: 0, xp: 0 });
   nextQ();
 }
@@ -899,6 +917,7 @@ function nextQ() {
       clearInterval(quiz.tick);
       quiz.chosen = -1;
       quiz.timedOut = true;
+      runs.quiz?.answer(0, quiz.list[quiz.idx].q.q.en);
       quiz.streak = 0;
       sfx('bad');
       renderQuiz();
@@ -944,6 +963,7 @@ function renderQuiz() {
     if (!b || quiz.chosen !== null) return;
     clearInterval(quiz.tick);
     quiz.chosen = +b.dataset.i;
+    runs.quiz?.answer(quiz.chosen === 0 ? 1 : 0, it.q.q.en);
     if (quiz.chosen === 0) {
       quiz.score++;
       quiz.streak++;
@@ -968,6 +988,7 @@ function renderQuiz() {
       quiz.idx++;
       if (quiz.idx >= QN) {
         quiz.stage = 'end';
+        runs.quiz?.finish();
         if (quiz.score >= 8) {
           confetti();
           unlock('bloodQuiz');

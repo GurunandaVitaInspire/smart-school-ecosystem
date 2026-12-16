@@ -15,7 +15,7 @@ export async function renderPlay(app, slug) {
   const l = findLesson(slug);
   const bank = l && challenges[l.no];
   if (!l || !bank) { location.hash = '#/'; return; }
-  let timer = null, alive = true;
+  let timer = null, alive = true, run = null;
   const stop = () => { if (timer) cancelAnimationFrame(timer); timer = null; };
 
   app.innerHTML = `
@@ -58,6 +58,7 @@ export async function renderPlay(app, slug) {
       const order = shuffle(q.options.map((_, i) => i));
       return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
     });
+    run = window.ssGame?.start(`Lab Rush: ${l.title}`, 'Test', ROUND); // scripts/track.js
     let i = 0, score = 0, lives = LIVES, streak = 0, best = 0, right = 0, shown = 0;
     stage.innerHTML = `
       <section class="pl-game">
@@ -112,6 +113,7 @@ export async function renderPlay(app, slug) {
         if (locked) return; locked = true; stop();
         const ok = k === q.answer;
         const used = (performance.now() - t0) / 1000;
+        run?.answer(ok ? 1 : 0, q.q);
         $('.pl-opts').querySelectorAll('button').forEach((b) => { b.disabled = true; if (+b.dataset.k === q.answer) b.classList.add('right'); });
         if (ok) {
           right++; streak++; best = Math.max(best, streak);
@@ -160,6 +162,7 @@ export async function renderPlay(app, slug) {
     const next = () => { stopSpeech(); i++; if (i < ROUND && lives > 0) ask(); else end(); };
     const end = () => {
       stop(); keyHandler = null;
+      run?.finish();
       const acc = right / Math.max(1, Math.min(i, ROUND));
       const stars = right >= 10 ? 3 : right >= 8 ? 2 : right >= 5 ? 1 : 0;
       const prev = getBest(l.no); const isBest = score > prev; if (isBest) setBest(l.no, score);
@@ -182,5 +185,5 @@ export async function renderPlay(app, slug) {
   const onKey = (e) => keyHandler?.(e);
   window.addEventListener('keydown', onKey);
   intro();
-  return () => { alive = false; stop(); stopSpeech(); window.removeEventListener('keydown', onKey); };
+  return () => { alive = false; run?.quit(); stop(); stopSpeech(); window.removeEventListener('keydown', onKey); };
 }

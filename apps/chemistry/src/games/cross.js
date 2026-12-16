@@ -62,7 +62,7 @@ export function mountCross(body, { items, session, onDone }) {
   // every message is shown and read aloud (formulas are spelt out)
   const say = (kind, html, spoken) => { UI.fb.hidden = false; UI.fb.className = 'feedback ' + kind; UI.fb.innerHTML = `<div class="fb-text"><div class="fb-head">${html}</div></div>`; narrate(spoken ?? plain(html)); };
   function wrong(html, hintEl, spoken) {
-    if (!S.wrong) session.wrong(null, { quiet: true });
+    if (!S.wrong) session.wrong(null, { quiet: true, label: formulaOf(cur.cat, cur.an).text });
     else audio.wrong();
     S.wrong = true;
     say('bad', icon('x') + ' ' + html, spoken);

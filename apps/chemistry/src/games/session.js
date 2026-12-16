@@ -5,7 +5,7 @@ import { t } from '../i18n.js';
 import { burst, floatText, banner, flash, rain, centerOf, shake } from '../fx.js';
 
 export class Session {
-  constructor(game, total, hud) {
+  constructor(game, total, hud, title, mode) {
     this.game = game;
     this.total = total;
     this.hud = hud; // { score, streak, bar, count }
@@ -14,6 +14,7 @@ export class Session {
     this.streak = 0;
     this.bestStreak = 0;
     this.firstTry = 0;
+    this.run = window.ssGame?.start(title, mode, total); // scripts/track.js
     this.render();
   }
 
@@ -34,6 +35,7 @@ export class Session {
     this.streak++;
     this.bestStreak = Math.max(this.bestStreak, this.streak);
     this.firstTry++;
+    this.run?.answer(1);
     const bonus = this.streak >= 5 ? 10 : this.streak >= 3 ? 5 : 0;
     const pts = 10 + bonus;
     this.score += pts;
@@ -57,8 +59,9 @@ export class Session {
     return pts;
   }
 
-  /** Wrong answer: no points, streak lost, show the right answer. */
+  /** Wrong answer: no points, streak lost, show the right answer. Called once per question. */
   wrong(el, opts = {}) {
+    this.run?.answer(0, opts.label);
     if (this.streak >= 3) banner(t('Streak lost'), t('Keep going, you can do it!'), 'soft');
     this.streak = 0;
     audio.setIntensity(0);

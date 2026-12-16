@@ -14,7 +14,9 @@ const QSEC = 20;
 export function openQuiz(box, t) {
   const st = { stage: 'intro' };
   let tick = 0;
+  let run = null; // scripts/track.js
   function start() {
+    run = window.ssGame?.start('Body Quiz', 'Test', QN);
     Object.assign(st, {
       stage: 'q',
       list: shuffle(QUIZ).slice(0, QN).map((q) => ({ q, perm: shuffle([0, 1, 2, 3]) })),
@@ -48,6 +50,7 @@ export function openQuiz(box, t) {
         st.chosen = -1;
         st.timedOut = true;
         st.streak = 0;
+        run?.answer(0, st.list[st.idx].q.en[0]);
         sfx('bad');
         render();
         explain();
@@ -116,6 +119,7 @@ export function openQuiz(box, t) {
       if (!b || st.chosen !== null) return;
       clearInterval(tick);
       st.chosen = +b.dataset.i;
+      run?.answer(st.chosen === 0 ? 1 : 0, it.q.en[0]);
       if (st.chosen === 0) {
         st.score++;
         st.streak++;
@@ -142,6 +146,7 @@ export function openQuiz(box, t) {
         st.idx++;
         if (st.idx >= QN) {
           st.stage = 'end';
+          run?.finish();
           if (st.score >= 8) {
             confetti();
             unlock('anatomyQuiz');
@@ -155,6 +160,7 @@ export function openQuiz(box, t) {
     destroy: () => {
       clearInterval(tick);
       stopSpeak();
+      run?.quit();
     },
     relang: render,
   };
@@ -181,7 +187,11 @@ export function openPuzzle(box, t) {
   let t0;
   let sel = null;
   let timer = 0;
+  let run = null;
+  let missed = {}; // wrong drops per organ
   function start() {
+    run = window.ssGame?.start('Organ Puzzle', 'Learn', Object.keys(SLOTS).length);
+    missed = {};
     placed = new Set();
     mistakes = 0;
     t0 = performance.now();
@@ -239,6 +249,7 @@ export function openPuzzle(box, t) {
     if (!slot) return;
     if (piece === slot) {
       placed.add(piece);
+      run?.answer([1, 0.5][missed[piece] || 0] ?? 0, ORGANS[piece].name.en);
       sfx('good');
       narrate(PLACE[piece], lang);
       burst(x, y, { emoji: ['✨', '⭐', ORGANS[piece].icon], n: 12 });
@@ -248,6 +259,7 @@ export function openPuzzle(box, t) {
       if (placed.size === 4) finish();
     } else {
       mistakes++;
+      missed[piece] = (missed[piece] || 0) + 1;
       sfx('bad');
       narrate(both((l) => (l === 'te' ? `అక్కడ కాదు. ${ORGANS[piece].name.te} ఇంకో చోట ఉంటుంది. మళ్ళీ ప్రయత్నించండి.` : `Not there. The ${ORGANS[piece].name.en.toLowerCase()} lives somewhere else. Try again.`)), lang);
       const el = box.querySelector(`[data-slot="${slot}"]`);
@@ -257,6 +269,7 @@ export function openPuzzle(box, t) {
   }
   function finish() {
     clearInterval(timer);
+    run?.finish();
     const secs = Math.round((performance.now() - t0) / 1000);
     const stars = mistakes === 0 && secs < 30 ? 3 : mistakes <= 2 ? 2 : 1;
     confetti();
@@ -321,6 +334,7 @@ export function openPuzzle(box, t) {
     destroy: () => {
       clearInterval(timer);
       stopSpeak();
+      run?.quit();
     },
     relang: render,
   };
