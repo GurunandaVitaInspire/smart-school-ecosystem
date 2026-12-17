@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc Google then asks for access to this one sheet, not to every sheet in the account. */
 // Smart School: saves student logins and game results in this Google Sheet.
 // Setup steps are in README.md next to this file.
 
