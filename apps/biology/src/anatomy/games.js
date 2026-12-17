@@ -67,14 +67,14 @@ export function openQuiz(box, t) {
         const ans = it.q[l][1][0];
         const head = ok ? (l === 'te' ? 'సరైనది! ' : 'Correct! ') : l === 'te' ? `సరైన జవాబు ${ans}. ` : `The correct answer is ${ans}. `;
         return head + it.q.why[l];
-      }),
+      }, [ok ? 'common.correct' : 'bq.ans.' + QUIZ.indexOf(it.q), 'bq.why.' + QUIZ.indexOf(it.q)]),
       lang
     );
   }
   function render() {
     if (st.stage === 'intro') {
       box.innerHTML = `<div class="g-center"><div class="g-big">${icon('quiz')}</div><h3>${t('qTitle')}</h3><p class="muted" style="margin:6px 0 16px">${t('qDesc')}</p><button class="btn" id="gStart">${t('qStart')}</button><div id="gHow"></div></div>`;
-      box.querySelector('#gHow').appendChild(sayBtn(HOWTO.quiz));
+      box.querySelector('#gHow').appendChild(sayBtn({ ...HOWTO.quiz, clips: ['howto.bodyquiz'] }));
       box.querySelector('#gStart').onclick = () => {
         sfx('tap');
         start();
@@ -220,7 +220,7 @@ export function openPuzzle(box, t) {
           .map((k) => `<button class="pz-piece ${placed.has(k) ? 'placed' : ''} ${sel === k ? 'sel' : ''}" data-k="${k}" aria-label="${ORGANS[k].name[lang]}">${ICONS[k]}</button>`)
           .join('')}</div>
       </div>`;
-    box.querySelector('#pzHow').appendChild(sayBtn(HOWTO.puzzle));
+    box.querySelector('#pzHow').appendChild(sayBtn({ ...HOWTO.puzzle, clips: ['howto.puzzle'] }));
     wire();
   }
   const placedIcon = (k) => {
@@ -251,7 +251,7 @@ export function openPuzzle(box, t) {
       placed.add(piece);
       run?.answer([1, 0.5][missed[piece] || 0] ?? 0, ORGANS[piece].name.en);
       sfx('good');
-      narrate(PLACE[piece], lang);
+      narrate({ ...PLACE[piece], clips: ['place.' + piece] }, lang);
       burst(x, y, { emoji: ['✨', '⭐', ORGANS[piece].icon], n: 12 });
       addXP(3);
       sel = null;
@@ -261,7 +261,7 @@ export function openPuzzle(box, t) {
       mistakes++;
       missed[piece] = (missed[piece] || 0) + 1;
       sfx('bad');
-      narrate(both((l) => (l === 'te' ? `అక్కడ కాదు. ${ORGANS[piece].name.te} ఇంకో చోట ఉంటుంది. మళ్ళీ ప్రయత్నించండి.` : `Not there. The ${ORGANS[piece].name.en.toLowerCase()} lives somewhere else. Try again.`)), lang);
+      narrate(both((l) => (l === 'te' ? `అక్కడ కాదు. ${ORGANS[piece].name.te} ఇంకో చోట ఉంటుంది. మళ్ళీ ప్రయత్నించండి.` : `Not there. The ${ORGANS[piece].name.en.toLowerCase()} lives somewhere else. Try again.`), ['miss.' + piece]), lang);
       const el = box.querySelector(`[data-slot="${slot}"]`);
       if (el && !reduceMotion) gsap.fromTo(el, { x: -6 }, { x: 0, duration: 0.45, ease: 'elastic.out(1,.3)' });
       box.querySelector('#pzMiss').textContent = mistakes;
@@ -273,7 +273,7 @@ export function openPuzzle(box, t) {
     const secs = Math.round((performance.now() - t0) / 1000);
     const stars = mistakes === 0 && secs < 30 ? 3 : mistakes <= 2 ? 2 : 1;
     confetti();
-    narrate(both((l) => t.in(l, 'pzDone', { s: secs })), lang);
+    narrate(both((l) => t.in(l, 'pzDone', { s: secs }), ['puzzle.done']), lang);
     addXP(10 + stars * 5);
     unlock('puzzle');
     const msg = document.createElement('div');

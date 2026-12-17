@@ -19,7 +19,7 @@
 - Questions and options are shuffled every time. Each game offers a **Quick round (10)** or a **Full game**.
 - Stars per game: at least 90% right first time gives ★★★, 70% gives ★★, 40% gives ★. Best scores are saved in the browser.
 - Every 3D model follows the cursor or finger. Drag to spin it, tap to "poke" it, and scroll to zoom in the Lab.
-- Music and sound effects are generated in the browser, so there are no audio files and they work offline. The device voice also works offline. Each has an on/off button, and there is a full-screen button for the board.
+- Music and sound effects are generated in the browser, so they need no audio files and work offline. The English device voice also works offline. Telugu plays recorded clips, which are kept in the browser after they are first heard. Each has an on/off button, and there is a full-screen button for the board.
 - Direct links for teachers: `/#elements`, `/#latin`, `/#ions`, `/#cross`, `/#laws`, `/#lab`
 
 ## Two ways to play (Element Quiz, Ions, Laws & Masses)
@@ -37,7 +37,11 @@
 - Built-in Telugu text is in `src/i18n/te.json` (691 lines, keyed by the English text). It uses the AP SCERT Class IX terms (మూలకం, పరమాణు సంఖ్య, సంయోజకత, అయాను…). Chemical symbols and formulas stay as they are. **It was machine-written, so a Telugu-medium teacher should read through it.** Corrections go straight into that file.
 
 ## Voice
-Everything is read aloud with the device's own voice: no server, no keys. English works everywhere; Telugu is spoken only if the device has a Telugu voice (most Windows PCs do not).
+No server, no keys. English is read by the device's own voice. Telugu (mixed with English) plays recorded clips, so it works on every device.
+
+- `public/voice/te/001.mp3` … `726.mp3`: one clip per line. The app joins clips while playing (question number + question + options…). The script and recording timestamps are in the `voice-script/` folder of the smart-science-lab repo.
+- `src/i18n/te-voice.json` says which clips each spoken line uses.
+- To replace a line, record it again and save it over the mp3 with the same number.
 
 ## Run locally
 ```bash
@@ -74,7 +78,7 @@ src/
   home/            Home.tsx (games on the belt)
   data/            elements.js (1–30), questions.js (all 100 questions),
                    notes.js (why each answer choice is right or wrong), lessons.js (topic lessons, how to play)
-  i18n/            te.json (Telugu text)
+  i18n/            te.json (Telugu text), te-voice.json (which recorded clips each line plays)
   three/           engine.js, models.js, plates.js, textures.js
   games/           quiz.js (Games 1, 3, 5), latin.js, cross.js, lab.js, session.js
   index.css        Tailwind + shadcn theme (light and dark)

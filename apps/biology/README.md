@@ -33,5 +33,5 @@ Push this folder to a GitHub repository and import it in Vercel. Vercel detects 
 
 - Three.js, GSAP and the Telugu font are bundled — no CDN calls.
 - The 3D models are Draco-compressed (about 1.5 MB for all four) and the decoder is served from `/draco/`.
-- A service worker caches everything after the first visit; the hub's **Save for offline** button downloads the whole app (about 2.9 MB) so it works with no internet.
+- A service worker caches everything after the first visit; the hub's **Save for offline** button downloads the whole app (about 15 MB, most of it the recorded Telugu voice) so it works with no internet.
 - Weaker phones automatically get fewer particles, lower resolution and simpler materials.

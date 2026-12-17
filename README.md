@@ -14,6 +14,10 @@ One repo, one Vercel project, one deploy. A landing page with **Teacher** and **
 
 Each app was imported from its own GitHub repo and changed only so it works under its own path. Every app works offline after the first visit: teacher, physics and biology have their own service workers, and the build adds `scripts/sw.js` to maths, chemistry and maps. Each worker only touches its own cache.
 
+## Telugu voice
+
+Maths, chemistry, biology and maps speak every line in Telugu (mixed with English) from recorded mp3 clips kept in each app's folder; English is read by the device's own voice. Each clip downloads the first time it is heard and then also plays offline. The scripts and timestamps used for recording stay in each app's source repo. To replace a line, save the new recording over the mp3 with the same name.
+
 ## Deploy on Vercel (once)
 
 1. Vercel → **Add New → Project** → import this repo.

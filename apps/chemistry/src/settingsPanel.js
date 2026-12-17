@@ -11,7 +11,6 @@ const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').
 
 export function openSettings() {
   document.querySelector('.settings-back')?.remove();
-  const tel = speech.hasDeviceVoice('te');
   const m = h(`<div class="modal-back settings-back"><div class="modal settings" role="dialog" aria-modal="true" aria-label="${t('Settings')}">
     <button class="m-close" aria-label="${t('Close')}">${icon('x')}</button>
     <h2>${t('Settings')}</h2>
@@ -25,7 +24,7 @@ export function openSettings() {
 
     <section class="set-sec">
       <h3>${icon('listen')} ${t('Voice')}</h3>
-      <p class="hint">${tel ? t('This device has a Telugu voice.') : t('This device has no Telugu voice.')}</p>
+      <p class="hint">${t('Telugu plays a recorded voice. English uses the voice of this device.')}</p>
       <button class="mbtn small" data-a="test">${icon('play')} ${t('Test the voice')}</button>
     </section>
 
@@ -45,7 +44,7 @@ export function openSettings() {
       return;
     }
     const a = e.target.closest('[data-a]')?.dataset.a;
-    if (a === 'test') { audio.tap(); speech.say(t('Hello! I am Ravi, your lab buddy. Let us learn chemistry together.')); }
+    if (a === 'test') { audio.tap(); speech.say(t('Hello! I am Ravi, your lab buddy. Let us learn chemistry together.'), { clips: ['test'] }); }
   });
   m.addEventListener('change', e => {
     const el = e.target, k = el.dataset.k;

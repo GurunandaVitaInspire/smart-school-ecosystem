@@ -1,7 +1,7 @@
 // Inside the heart: a living cut-away with four chambers, valves and blood flow.
 import { svg, el, loop, flow, label, seg } from './kit.js';
 import { L, lang } from '../../shared/i18n.js';
-import { sfx, soundOn, narrate } from '../../shared/sound.js';
+import { sfx, soundOn, narrate, isSpeaking } from '../../shared/sound.js';
 
 const STORY = [
   { p: 'vc', en: 'Used blood from the body comes back through the two vena cavas.', te: 'శరీరం నుండి వాడిన రక్తం రెండు మహాసిరల ద్వారా తిరిగి వస్తుంది.' },
@@ -145,12 +145,14 @@ export default function mountHeart(stage, kit, ctx) {
 
   let story = -1;
   let storyTimer = 0;
+  let storyAt = 0;
   const paintStory = () => (storyBtn.textContent = story >= 0 ? ctx.t('pause') : ctx.t('play'));
   function storyStep() {
     const s = STORY[story];
     kit.show(s.p, { silent: true });
     kit.paintCard(`<b>${ctx.t('steps', { n: story + 1, t: STORY.length })} · ${kit.name(s.p)}</b><p>${L(s)}</p>`);
-    narrate({ en: s.en, te: s.te }, lang);
+    storyAt = performance.now();
+    narrate({ en: s.en, te: s.te, clips: ['story.' + story] }, lang);
   }
   function stopStory() {
     clearInterval(storyTimer);
@@ -164,10 +166,13 @@ export default function mountHeart(stage, kit, ctx) {
     storyStep();
     paintStory();
     storyTimer = setInterval(() => {
+      // at least 4.2 s a step, and let the voice finish (20 s cap in case a device voice never reports its end)
+      const shown = performance.now() - storyAt;
+      if (shown < 4200 || (isSpeaking() && shown < 20000)) return;
       story++;
       if (story >= STORY.length) return stopStory();
       storyStep();
-    }, 4200);
+    }, 300);
   };
   paintStory();
 

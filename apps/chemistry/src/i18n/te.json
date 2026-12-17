@@ -570,7 +570,6 @@
   "The whole group has charge 2−, so the valency is 2. The 4 is only the number of O atoms.": "మొత్తం సమూహం ఆవేశం 2−, కాబట్టి సంయోజకత 2. 4 అనేది కేవలం O పరమాణువుల సంఖ్య మాత్రమే.",
   "The zinc ion is Zn^2+, with valency 2.": "జింక్ అయాను Zn^2+, దీని సంయోజకత 2.",
   "There is no ion called chloro ion. A single non-metal ion ends in -ide.": "క్లోరో అయాను అనే అయాను లేదు. ఒకే అలోహ పరమాణువుతో ఏర్పడే అయాను పేరు -ide (-ఐడ్) తో ముగుస్తుంది.",
-  "This device has a Telugu voice.": "ఈ పరికరంలో తెలుగు గొంతు ఉంది.",
   "This is a postulate of Dalton's atomic theory.": "ఇది డాల్టన్ పరమాణు సిద్ధాంతంలోని ఒక ప్రతిపాదన.",
   "This is how the real element looks. Answer to see its atom!": "నిజమైన మూలకం ఇలా ఉంటుంది. దాని పరమాణువును చూడటానికి జవాబు చెప్పు!",
   "This is not correct. The right answer is {a}.": "ఇది సరికాదు. సరైన జవాబు {a}.",
@@ -683,5 +682,6 @@
   "{sym} is not the symbol of any element. {name} is written {a}.": "{sym} ఏ మూలకానికీ సంకేతం కాదు. {name} ను {a} అని రాస్తారు.",
   "{sym} is the symbol of {name}, a different element.": "{sym} అనేది {name} సంకేతం, అది వేరే మూలకం.",
   "{v} goes under {ion}. Now the other one!": "{v} ను {ion} కింద రాయాలి. ఇప్పుడు మరొకటి!",
-  "This device has no Telugu voice.": "ఈ పరికరంలో తెలుగు గొంతు లేదు."
+  "Telugu plays a recorded voice. English uses the voice of this device.": "తెలుగులో రికార్డ్ చేసిన గొంతు వినిపిస్తుంది. ఇంగ్లీష్‌కు ఈ పరికరం వాయిస్‌ను వాడుతుంది.",
+  "The recorded Telugu voice could not load. Check the internet connection.": "రికార్డ్ చేసిన తెలుగు గొంతు లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చూడు."
 }

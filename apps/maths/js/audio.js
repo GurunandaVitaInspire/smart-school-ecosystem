@@ -66,14 +66,13 @@ const Music = {
   }
 };
 
-/* ---------- Voice: speaks feedback & explanations (English now, Telugu-ready) ---------- */
+/* ---------- Voice: speaks feedback & explanations (English: browser voice, Telugu: recorded clips) ---------- */
 const Voice = {
   voices: {}, ok: 'speechSynthesis' in window,
   pick() {
     if (!this.ok) return; const vs = speechSynthesis.getVoices();
     const pref = (lang, names) => vs.find(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang) && names.test(v.name)) || vs.find(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
     this.voices.en = pref('en-in', /heera|neerja|female|google/i) || pref('en-gb', /female|libby|sonia|google/i) || pref('en', /zira|samantha|aria|jenny|female|google/i);
-    this.voices.te = pref('te', /.*/); // used once Telugu explanations are added
   },
   clean(s) {
     return String(s || '')
@@ -89,19 +88,28 @@ const Voice = {
       .replace(/\s\+\s/g, ' plus ').replace(/=/g, ' equals ').replace(/°/g, ' degrees')
       .replace(/\s+/g, ' ').trim();
   },
-  say(text, { lang = 'en', rate = 0.97 } = {}) {
+  /* play recorded Tenglish clips one after another */
+  play(ids) {
+    this.stop(); if (!State.voice || !ids.length) return;
+    const a = this.clip = new Audio(); let i = 0;
+    const next = () => { if (this.clip !== a) return; if (i >= ids.length) return this.stop(); a.src = `audio/te/${ids[i++]}.mp3`; a.play().catch(() => { }); };
+    a.onended = a.onerror = next; // a missing clip is skipped
+    Music.duck(true); next();
+  },
+  say(text, { rate = 0.97 } = {}) {
+    if (State.lang === 'te') { const ids = teClips(text); if (ids.length) return this.play(ids); }
     if (!this.ok || !State.voice || !text) return;
     try {
       speechSynthesis.cancel();
       if (!this.voices.en) this.pick();
       const u = new SpeechSynthesisUtterance(this.clean(text));
-      const v = this.voices[lang] || this.voices.en; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-IN';
+      const v = this.voices.en; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-IN';
       u.rate = rate; u.pitch = 1.05;
       u.onstart = () => Music.duck(true); u.onend = u.onerror = () => Music.duck(false);
       setTimeout(() => speechSynthesis.speak(u), 60);
     } catch (e) { }
   },
-  stop() { if (this.ok) { try { speechSynthesis.cancel(); } catch (e) { } } Music.duck(false); }
+  stop() { if (this.clip) { this.clip.pause(); this.clip = null; } if (this.ok) { try { speechSynthesis.cancel(); } catch (e) { } } Music.duck(false); }
 };
 if (Voice.ok) { Voice.pick(); speechSynthesis.onvoiceschanged = () => Voice.pick(); }
 

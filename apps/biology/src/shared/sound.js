@@ -1,4 +1,4 @@
-// Tiny synthesised sound effects (no audio files to download).
+// Synthesised sound effects (no files to download) and spoken explanations.
 const KEY = 'bio-sound';
 let on = true;
 try {
@@ -128,14 +128,60 @@ export function speak(text, l) {
   }
 }
 export const stopSpeak = () => {
+  stopClips();
   try {
     window.speechSynthesis && window.speechSynthesis.cancel();
   } catch (_) {}
 };
 
 /* ---------------- Spoken explanations ---------------- */
-// Explanations are read aloud with the device's own voice (no downloads, works offline).
-// If the device has no Telugu voice, the English version is read instead and a one-time notice is sent.
+// Telugu explanations play recorded clips from /voice/te/. English, and any clip that fails to load,
+// is read with the device's own voice. If the device has no Telugu voice, the English version is read
+// instead and a one-time notice is sent.
+let clipRun = 0; // goes up whenever playback is stopped or replaced
+let clipSrcs = [];
+let clipBusy = false;
+function stopClips() {
+  clipRun++;
+  clipBusy = false;
+  clipSrcs.forEach((s) => s.stop());
+  clipSrcs = [];
+}
+export const clipUrl = (key) => `${import.meta.env.BASE_URL}voice/te/${key.replace('+', '-pos').replace('−', '-neg')}.mp3`;
+async function playClips(keys, onFail) {
+  const run = ++clipRun;
+  clipBusy = true;
+  try {
+    const a = ac();
+    const bufs = await Promise.all(
+      keys.map(async (k) => {
+        const r = await fetch(clipUrl(k));
+        if (!r.ok) throw new Error('missing clip ' + k);
+        return a.decodeAudioData(await r.arrayBuffer());
+      })
+    );
+    if (run !== clipRun) return;
+    let at = a.currentTime + 0.03;
+    clipSrcs = bufs.map((b) => {
+      const s = a.createBufferSource();
+      s.buffer = b;
+      s.connect(a.destination);
+      s.start(at);
+      at += b.duration + 0.25;
+      return s;
+    });
+    clipSrcs.at(-1).onended = () => {
+      if (run === clipRun) clipBusy = false;
+    };
+  } catch (_) {
+    if (run !== clipRun) return;
+    clipBusy = false;
+    onFail();
+  }
+}
+/** True while an explanation is loading or being spoken. */
+export const isSpeaking = () => clipBusy || !!window.speechSynthesis?.speaking;
+
 const VKEY = 'bio-voice';
 let voiceOn = true;
 try {
@@ -166,11 +212,20 @@ export function setVoice(v) {
 }
 let warnedTe = false;
 let last = null;
-/** Read an explanation aloud. text: string or { en, te }. force: play even if explanations are switched off. */
+/** Read an explanation aloud. text: string or { en, te, clips }. force: play even if explanations are switched off. */
 export function narrate(text, l, { force = false } = {}) {
   if (!text) return false;
   last = { text, l };
-  if (((!voiceOn || !on) && !force) || !window.speechSynthesis) return false;
+  if ((!voiceOn || !on) && !force) return false;
+  stopSpeak();
+  if (l === 'te' && text.clips) {
+    playClips(text.clips, () => readAloud(text, l));
+    return true;
+  }
+  return readAloud(text, l);
+}
+function readAloud(text, l) {
+  if (!window.speechSynthesis) return false;
   if (!voices.length) loadVoices();
   let say = typeof text === 'string' ? text : text[l] ?? text.en;
   let useL = l;

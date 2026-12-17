@@ -387,7 +387,7 @@ $('#sClose').onclick = () => {
 $('#readBtn').onclick = () => {
   if (!current) return;
   const o = ORGANS[current];
-  narrate(both((l) => o.name[l] + '. ' + o.desc[l] + ' ' + o.facts[factIdx][l]), lang, { force: true });
+  narrate(both((l) => o.name[l] + '. ' + o.desc[l] + ' ' + o.facts[factIdx][l], ['organ.' + current, `fact.${current}.${factIdx}`]), lang, { force: true });
 };
 
 /* ---------- Tools ---------- */
@@ -444,7 +444,7 @@ async function nextStop() {
   journey.busy = false;
   sfx('pop');
   paintJourney();
-  narrate(ORGANS[ORDER[journey.idx]].journey, lang);
+  narrate({ ...ORGANS[ORDER[journey.idx]].journey, clips: ['journey.' + ORDER[journey.idx]] }, lang);
 }
 function paintJourney(moving) {
   const steps = ORDER.map((id, i) => {

@@ -13,12 +13,12 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-/** Save files listed in precache.json. shellOnly skips the big 3D models. */
+/** Save files listed in precache.json. shellOnly skips the big 3D models and voice clips. */
 async function precacheAll(port, shellOnly = false) {
   try {
     const res = await fetch(BASE + 'precache.json', { cache: 'no-store' });
     let { urls } = await res.json();
-    if (shellOnly) urls = urls.filter((u) => !u.startsWith(BASE + 'models/'));
+    if (shellOnly) urls = urls.filter((u) => !/^(models|voice)\//.test(u.slice(BASE.length)));
     const cache = await caches.open(CACHE);
     let done = 0;
     for (const u of urls) {
@@ -72,7 +72,7 @@ self.addEventListener('fetch', (e) => {
 
   // Files (scripts, styles, fonts, 3D models): use the saved copy first.
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(
+    caches.match(req, { ignoreSearch: true, ignoreVary: true }).then(
       (hit) =>
         hit ||
         fetch(req).then((r) => {

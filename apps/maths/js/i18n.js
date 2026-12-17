@@ -1,7 +1,7 @@
 'use strict';
 /* ============ Math Trail i18n: English + Telugu ============
    UI text, game titles, chapters, concept cards and coach lines are translated.
-   Step-by-step maths explanations stay in English for now (Telugu planned). */
+   Step-by-step maths explanations stay in English on screen; their Telugu voice is in voice-te.js. */
 
 const STR = {
   en: {
@@ -31,7 +31,7 @@ const STR = {
     res_points: 'points', res_msgs: ['Every expert was once a beginner. Try once more!', 'Good start, the road is opening up!', 'Great run! One more for 3 stars?', 'Perfect trail! You’re a natural. 🏆'],
     res_learned: '📓 What you learned from your mistakes', res_zero: 'Zero mistakes this time! 🌟', res_again: '↻ Play again', res_next: 'Next stop', res_map: '🗺️ Back to map',
     music_on: 'Music on 🎵', music_off: 'Music off', sfx_on: 'Sound effects on 🔊', sfx_off: 'Sound effects off',
-    voice_on: 'Voice explanations on 🗣️', voice_off: 'Voice explanations off', voice_en_only: 'Voice speaks English for now. Telugu voice is coming soon!',
+    voice_on: 'Voice explanations on 🗣️', voice_off: 'Voice explanations off',
     lang_changed: 'Language: English', in_game: 'Language will switch on the next screen.', en_note: '',
     t_music: 'Background music', t_sfx: 'Sound effects', t_voice: 'Voice explanations',
     rail_eyebrow: 'Chapter rack · {n} games', rail_h: 'Flip through the chapters, right on the page.',
@@ -71,7 +71,7 @@ const STR = {
     res_points: 'పాయింట్లు', res_msgs: ['ప్రతి నిపుణుడూ ఒకప్పుడు ప్రారంభకుడే. మళ్ళీ ప్రయత్నించండి!', 'మంచి ప్రారంభం, దారి తెరుచుకుంటోంది!', 'గొప్ప ఆట! 3 నక్షత్రాల కోసం మరోసారి?', 'పర్ఫెక్ట్! మీరు అద్భుతం. 🏆'],
     res_learned: '📓 మీ తప్పుల నుండి నేర్చుకున్నది', res_zero: 'ఈసారి ఒక్క తప్పు కూడా లేదు! 🌟', res_again: '↻ మళ్ళీ ఆడండి', res_next: 'తదుపరి స్టాప్', res_map: '🗺️ మ్యాప్‌కు తిరిగి',
     music_on: 'సంగీతం ఆన్ 🎵', music_off: 'సంగీతం ఆఫ్', sfx_on: 'సౌండ్ ఎఫెక్ట్స్ ఆన్ 🔊', sfx_off: 'సౌండ్ ఎఫెక్ట్స్ ఆఫ్',
-    voice_on: 'వాయిస్ వివరణలు ఆన్ 🗣️', voice_off: 'వాయిస్ వివరణలు ఆఫ్', voice_en_only: 'ప్రస్తుతం వాయిస్ ఇంగ్లీష్‌లో మాట్లాడుతుంది. తెలుగు వాయిస్ త్వరలో వస్తుంది!',
+    voice_on: 'వాయిస్ వివరణలు ఆన్ 🗣️', voice_off: 'వాయిస్ వివరణలు ఆఫ్',
     lang_changed: 'భాష: తెలుగు', in_game: 'తదుపరి స్క్రీన్‌లో భాష మారుతుంది.', en_note: 'ℹ️ గణిత వివరణలు ప్రస్తుతం ఇంగ్లీష్‌లో ఉన్నాయి.',
     t_music: 'నేపథ్య సంగీతం', t_sfx: 'సౌండ్ ఎఫెక్ట్స్', t_voice: 'వాయిస్ వివరణలు',
     rail_eyebrow: 'అధ్యాయాల ర్యాక్ · {n} ఆటలు', rail_h: 'అధ్యాయాలను ఇక్కడే తిరగేసి చూడండి.',

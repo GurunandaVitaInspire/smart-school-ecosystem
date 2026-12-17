@@ -40,8 +40,8 @@ export function makeT(dict) {
   return t;
 }
 
-/** Build { en, te } by running a text builder once per language. */
-export const both = (fn) => ({ en: noEmoji(fn('en')), te: noEmoji(fn('te')) });
+/** Build { en, te } by running a text builder once per language. clips: recorded Telugu clips to play for it. */
+export const both = (fn, clips) => ({ en: noEmoji(fn('en')), te: noEmoji(fn('te')), clips });
 
 /** Pick the current language from a { en, te } object. */
 export const L = (o) => noEmoji(o == null ? '' : typeof o === 'string' ? o : o[lang] ?? o.en);

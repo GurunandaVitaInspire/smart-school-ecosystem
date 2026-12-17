@@ -117,7 +117,7 @@ function viewLevel(id) {
   mountCloth(th, `<h2>${g.icon} ${gt(g, 'topic') || gt(g, 'title')}</h2><p class="cm-game">🎮 ${gt(g, 'title')}</p><p>${t('curtain_p')}</p>`, () => {
     stagger($$('.concept > *', root), 90, 650);
     setTimeout(() => $('.mascot .bulbo', root)?.classList.add('bounce'), 1300);
-    Voice.say(State.lang === 'te' ? '' : `${g.learn.big}. ${g.learn.real}`);
+    State.lang === 'te' ? Voice.play([`${g.id}.big`, `${g.id}.real`]) : Voice.say(`${g.learn.big}. ${g.learn.real}`);
   });
   const play = () => { Sound.click(); Voice.stop(); playLevel(g, root); };
   $('.go', root).onclick = play; $('.skip', root).onclick = play;
@@ -193,7 +193,7 @@ $('#musicBtn').onclick = () => { State.music = !State.music; save(); State.music
 $('#soundBtn').onclick = () => { State.sound = !State.sound; save(); Sound.click(); toast(t(State.sound ? 'sfx_on' : 'sfx_off')); };
 $('#voiceBtn').onclick = () => {
   State.voice = !State.voice; save();
-  if (State.voice) { toast(State.lang === 'te' ? t('voice_en_only') : t('voice_on')); Voice.say('Voice explanations are on. I will explain every mistake.'); } else { Voice.stop(); toast(t('voice_off')); }
+  if (State.voice) { toast(t('voice_on')); Voice.say('Voice explanations are on. I will explain every mistake.'); } else { Voice.stop(); toast(t('voice_off')); }
 };
 
 applyStaticI18n(); refreshHud(); render(); app.classList.add('page-in');

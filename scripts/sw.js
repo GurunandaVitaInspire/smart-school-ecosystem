@@ -27,11 +27,35 @@ async function fetchAndStore(req) {
   return res;
 }
 
+// <audio> asks for byte ranges and needs a 206 reply, but the cache holds only whole files: save the whole clip, answer with the part.
+async function clipRange(req) {
+  const saved = await (await caches.open(CACHE)).match(req.url, { ignoreSearch: true });
+  const res = saved || (await fetchAndStore(new Request(req.url)));
+  const [, from, to] = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range')) || [];
+  if (!res.ok || !from) return res;
+  const all = await res.arrayBuffer();
+  const part = all.slice(+from, to ? +to + 1 : undefined);
+  if (!part.byteLength) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${all.byteLength}` } });
+  return new Response(part, {
+    status: 206,
+    headers: {
+      'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': `bytes ${from}-${+from + part.byteLength - 1}/${all.byteLength}`,
+      'Content-Length': part.byteLength,
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
-  // Skip: other sites and apps, live APIs, and media range requests (audio/video streaming needs real 206 replies).
-  if (req.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(BASE) || req.headers.has('range')) return;
+  // Skip: other sites and apps, live APIs, and range requests for anything but mp3 (video streaming needs real 206 replies).
+  if (req.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(BASE)) return;
+  if (req.headers.has('range')) {
+    if (url.pathname.endsWith('.mp3')) e.respondWith(clipRange(req));
+    return;
+  }
 
   if (req.mode === 'navigate') {
     // Network first: a saved page from an older deploy would ask for files that no longer exist (blank screen).

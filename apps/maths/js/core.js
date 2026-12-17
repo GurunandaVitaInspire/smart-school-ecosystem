@@ -238,12 +238,12 @@ function playLevel(g, root) {
     body.innerHTML = `<div class="play">
       <div class="coach">${bulbo('happy', 64)}<div class="bubble">…</div></div>
       <div class="prompt"></div><div class="stage"></div><div class="controls"></div></div>`;
-    let flawed = false, finished = false, slip = '';
+    let flawed = false, finished = false, slip = '', intro = []; // Telugu instructions given while the round is set up, spoken together below
     window.inGame = true;
     const api = {
       round: sess.round,
       stage: $('.stage', body), controls: $('.controls', body), promptEl: $('.prompt', body),
-      say(t) { typeInto($('.bubble', body), t); },
+      say(t) { typeInto($('.bubble', body), t); if (State.lang !== 'te') return; const ids = teClips(t); intro ? intro.push(...ids) : Voice.play(ids); },
       prompt(t) { $('.prompt', body).innerHTML = `<span class="q">${t}</span>`; },
       hint(t, ms = 4200) { const old = $('.inline-hint', api.stage); old && old.remove(); const n = h(`<div class="inline-hint">💡 ${t}</div>`); api.stage.appendChild(n); setTimeout(() => n.remove(), ms); },
       /* a slip inside the round: logged to notebook, round no longer "perfect" */
@@ -277,8 +277,14 @@ function playLevel(g, root) {
         }, ok ? 650 : 900);
       }
     };
-    api.say(State.lang === 'te' && g.te?.coach ? g.te.coach : (g.coach ? g.coach(sess.round) : 'Let’s go!'));
+    const coach = g.coach ? g.coach(sess.round) : 'Let’s go!';
+    api.say(State.lang === 'te' && g.te?.coach ? g.te.coach : coach);
     g.round(api, sess.round);
+    if (State.lang === 'te') {
+      const lines = [...new Set([...(coach === sess.coach ? [] : teClips(coach)), ...intro])];
+      sess.coach = coach; if (lines.length) Voice.play(lines);
+    }
+    intro = null;
     stagger([$('.coach', body), $('.prompt', body), api.stage, api.controls], 90);
   }
 

@@ -103,7 +103,7 @@ export function createKit(organ, { card, chips, onPart, t }) {
     current = id;
     if (!silent) sfx('pop');
     // read the part's name and job aloud when a student taps it
-    if (!silent && id) narrate({ en: PARTS[organ][id].en.join('. '), te: PARTS[organ][id].te.join('. ') }, lang);
+    if (!silent && id) narrate({ en: PARTS[organ][id].en.join('. '), te: PARTS[organ][id].te.join('. '), clips: [`part.${organ}.${id}`] }, lang);
     if (root) {
       root.classList.toggle('dimmed', !!id);
       root.querySelectorAll('[data-part]').forEach((n) => n.classList.toggle('hi', n.dataset.part === id));

@@ -1,4 +1,5 @@
 import { getView, inView, type MapDefinition, type Region } from '../data/maps';
+import stateDirections from '../data/state-directions.json';
 
 export type DiagramMode = 'outline' | 'inline';
 
@@ -104,24 +105,28 @@ export function cheer(tier: keyof typeof CHEERS) {
   return pick(CHEERS[tier]);
 }
 
-function compass(dx: number, dy: number, still = 0.12): string {
+// Keys of the recorded voice lines that match the texts in this file (see telugu-audio/lines.txt in the open-map-lab repo).
+export const cheerVoice = (tier: keyof typeof CHEERS, text: string) => `cheer.${tier}.${CHEERS[tier].indexOf(text) + 1}`;
+export const whereVoice = (map: MapDefinition, r: Region) => (map.id === 'india' ? `state.where.${r.id}` : `country.${r.id}`);
+export const hintVoice = (map: MapDefinition, r: Region) =>
+  `hint.${map.id === 'india' ? (stateDirections as Record<string, string>)[r.id] : r.group?.replace(' ', '-')}`;
+export function tipVoice(map: MapDefinition, r: Region, dx: number, dy: number): string[] {
+  const off = compass(dx, dy);
+  return off ? [whereVoice(map, r), `tooFar.${off}`] : [whereVoice(map, r)];
+}
+
+function compass(dx: number, dy: number): string {
   // dx east+, dy south+ (screen space). Returns e.g. "north-west"
   const len = Math.hypot(dx, dy) || 1;
-  const ns = dy / len < -still * 3 ? 'north' : dy / len > still * 3 ? 'south' : '';
-  const ew = dx / len > still * 3 ? 'east' : dx / len < -still * 3 ? 'west' : '';
+  const ns = dy / len < -0.36 ? 'north' : dy / len > 0.36 ? 'south' : '';
+  const ew = dx / len > 0.36 ? 'east' : dx / len < -0.36 ? 'west' : '';
   return ns && ew ? `${ns}-${ew}` : ns || ew;
 }
 
 /** A short, location-based tip, e.g. "Kerala is in the south-west of India. You were too far north." */
 export function placementTip(map: MapDefinition, r: Region, dx: number, dy: number): string {
-  const { width, height } = map.data;
-  let where: string;
-  if (map.id === 'india') {
-    const d = compass(r.cx - width / 2, r.cy - height / 2, 0.08);
-    where = d ? `${r.name} is in the ${d} of India.` : `${r.name} is in central India.`;
-  } else {
-    where = r.group ? `${r.name} is in ${r.group}.` : '';
-  }
+  const place = regionWhere(map, r);
+  const where = place && `${r.name} is ${place}.`;
   const off = compass(dx, dy);
   return off ? `${where} You were too far ${off}.` : where;
 }
@@ -137,8 +142,9 @@ export function pointsFor(accuracy: number, streak: number) {
 /** Where a region sits, e.g. "in the south-west of India" (India) or "in Asia" (world). */
 export function regionWhere(map: MapDefinition, r: Region): string {
   if (map.id !== 'india') return r.group ? `in ${r.group}` : '';
-  const d = compass(r.cx - map.data.width / 2, r.cy - map.data.height / 2, 0.08);
-  return d ? `in the ${d} of India` : 'in central India';
+  // from a table, not the map: the north-east and the Andamans pull the map's middle too far east
+  const d = (stateDirections as Record<string, string>)[r.id];
+  return d === 'central' ? 'in central India' : `in the ${d} of India`;
 }
 
 /**
