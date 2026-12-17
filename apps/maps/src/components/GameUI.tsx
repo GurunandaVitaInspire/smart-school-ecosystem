@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { useEffect, useRef, type ReactNode } from 'react';
-import { Animated, Easing, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, type ReactNode } from 'react';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { playSfx, say, stopVoice, toggleMusic, toggleSfx, toggleVoice, useSoundSettings } from '../lib/sound';
 import { colors, fonts, rate, RATING_LEGEND } from '../theme';

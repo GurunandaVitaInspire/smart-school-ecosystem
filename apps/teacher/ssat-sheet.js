@@ -92,7 +92,7 @@
       });
       if (att) {
         const ms = att.ms.map(x => ({ m: x.m, wd: x.wd, at: mk(r[x.j]) })).filter(x => isN(x.at));
-        if (ms.length) { const ta = ms.reduce((a, x) => a + x.at, 0), sw = ms.reduce((a, x) => a + x.wd, 0); s.att = { ms, ta, tw: sw || att.tw || 0 }; }
+        if (ms.length) { const sw = ms.reduce((a, x) => a + x.wd, 0), ta = ms.reduce((a, x) => a + (sw && !x.wd ? 0 : x.at), 0); /* a month whose working days are not typed yet is left out, or attendance goes over 100% */ s.att = { ms, ta, tw: sw || att.tw || 0 }; }
         else if (att.tc >= 0 && isN(mk(r[att.tc]))) s.att = { ms: [], ta: mk(r[att.tc]), tw: att.tw || 0 };
       }
       stu.push(s);
@@ -226,7 +226,7 @@
   /* ---- Read the Excel file ONCE, keep the result on this phone, and let every tool reuse it ----
      Same device only (IndexedDB, next to the file itself); nothing is sent anywhere.
      PV must be changed whenever the reading rules above change, so an old saved result is never reused. */
-  const PV = '2026-11-26a';
+  const PV = '2026-12-17a';
   function hashBuf(buf) {
     const u = new Uint8Array(buf); let h = 2166136261 >>> 0;
     for (let i = 0; i < u.length; i++) { h ^= u[i]; h = Math.imul(h, 16777619) >>> 0; }

@@ -7,4 +7,3 @@ export function loadProgress() {
 export function saveProgress(id, stars) {
   try { const p = loadProgress(); p[id] = Math.max(p[id] || 0, stars); localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* storage unavailable */ }
 }
-export function starsFor(id) { return loadProgress()[id] || 0; }

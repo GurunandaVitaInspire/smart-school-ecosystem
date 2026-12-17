@@ -248,14 +248,9 @@ a.ssat-home,.ssat-home{background:transparent!important;color:#14532D!important;
 const $=s=>document.querySelector(s),cl=v=>String(v==null?'':v).replace(/\s+/g,' ').trim();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S=[],E=[],sel=new Set();
-function mk(v){if(typeof v==='number')return v;const t=cl(v);if(/^(ab|absent)$/i.test(t))return'AB';return t!==''&&!isNaN(t)?+t:'-'}
-const gr=v=>cl(v).toUpperCase()||'-',isN=v=>typeof v==='number';
-const MON=/^(jan|feb|mar(?!k)|apr|may|jun|jul|aug|sep|oct|nov|dec|జన|ఫిబ్ర|మార్చి|ఏప్రి|మే|జూన్|జూలై|జులై|ఆగ|సెప్టె|అక్టో|నవం|డిసెం)/i;
-const NOSUB=/^(grade|grades|grd|gr|gpa|%|percent(age)?|గ్రేడ్|గ్రేడు)\.?$/i;
+const isN=v=>typeof v==='number';
 const SORD=[/tel|తెలుగు/i,/hin|హిందీ/i,/eng|ఇంగ్లీ|ఆంగ్ల/i,/mat|గణిత|లెక్క/i,/phy|^p\.?\s?s\b|భౌతిక/i,/bio|^b\.?\s?s\b|^n\.?\s?s\b|జీవ/i,/soc|^s\.?\s?s\b|సాంఘిక/i,/sci|సైన్స్/i];
 const sord=n=>{const i=SORD.findIndex(r=>r.test(String(n).trim()));return i<0?99:i};
-const wdOf=v=>{const m=cl(v).match(/(\d+)/);const n=m?+m[1]:0;return n>0&&n<=31?n:0};
-const monName=v=>cl(v).replace(/[\s\-:(\/]*\d+.*$/,'').replace(/[\s\-:(]+$/,'')||cl(v);
 function parse(rows){return SSAT.parse(rows)}
 function tryAll(list){let last=null;for(const rows of list){try{return parse(rows)}catch(e){last=last||e}}throw last||new Error('No usable sheet found.')}
 function csvLine(l){const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'){if(l[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','){o.push(c);c=''}else c+=ch}o.push(c);return o}

@@ -179,7 +179,7 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-
     s.assign = s.assign || {}; s.result = s.result || null; s.seq = s.seq || 1;
     return s;
   }
-  function save() { SS.ls(KEY, JSON.stringify(st)); }
+  function save() { return SS.ls(KEY, JSON.stringify(st)); }
   function id() { return 'x' + (st.seq++); }
   function byId(list, i) { return list.filter(function (x) { return x.id === i; })[0]; }
   function tLabel(t) { return t ? (t.code || t.name) : ''; }
@@ -234,7 +234,12 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-
     if (/\d/.test($('#tCode').value)) SS.toast('Codes use letters only — numbers were removed.');
     if (!n) { SS.toast('Type the teacher’s name.'); return; }
     if (c && st.teachers.some(function (t) { return t.code === c; })) { SS.toast('That short code is already used.'); return; }
-    st.teachers.push({ id: id(), name: n, code: c || n.toUpperCase().split(/\s+/).map(function (w) { return w.replace(/[^A-Z]/g, '')[0] || ''; }).join('').slice(0, 4) || 'T' });
+    if (!c) { /* two teachers must never share a code; codes are letters only */
+      var base = n.toUpperCase().split(/\s+/).map(function (w) { return w.replace(/[^A-Z]/g, '')[0] || ''; }).join('').slice(0, 4) || 'T';
+      c = base;
+      for (var i = 0; st.teachers.some(function (t) { return t.code === c; }); i++) c = base + (i > 25 ? String.fromCharCode(64 + Math.floor(i / 26)) : '') + String.fromCharCode(65 + i % 26);
+    }
+    st.teachers.push({ id: id(), name: n, code: c });
     $('#tName').value = ''; $('#tCode').value = ''; save(); renderSetup();
   });
   [['#cName', '#cAdd'], ['#sName', '#sAdd'], ['#tCode', '#tAdd'], ['#tName', '#tAdd']].forEach(function (p) { $(p[0]).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $(p[1]).click(); } }); });
@@ -395,7 +400,7 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-
     var e = editing, v = $('#cdPick').value;
     st.result.entries = st.result.entries.filter(function (x) { return !(x.c === e.cid && x.d === e.d && x.p === e.p); });
     if (v !== '') { var r = (st.assign[e.cid] || []).filter(function (r) { return r.s; })[+v]; if (r && r.t) st.result.entries.push({ c: e.cid, d: e.d, p: e.p, s: r.s, t: r.t }); }
-    save(); renderView(); SS.toast('Saved.');
+    var ok = save(); renderView(); SS.toast(ok ? 'Saved.' : SS.NOT_SAVED);
   });
 
   /* ----------------------------------------------------------- outputs */

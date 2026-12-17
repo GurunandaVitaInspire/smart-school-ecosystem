@@ -24,8 +24,3 @@ export function t(en, vars) {
   if (lang === 'en' || !s.trim()) return fill(s, vars);
   return fill(TE[s] || s, vars);
 }
-
-
-// keep {placeholders} and chemical formulas (NH4^+) untouched by machine translation
-const protect = s => s.replace(/\{(\w+)\}/g, '⟦$1⟧');
-const unprotect = s => s.replace(/⟦\s*(\w+)\s*⟧/g, '{$1}');

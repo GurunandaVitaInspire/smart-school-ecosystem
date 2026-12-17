@@ -152,7 +152,8 @@ async function loadTelugu() {
   tePatterns = rows.filter(([en]) => /\{\w+\}/.test(en))
     .map(([en, n]) => [new RegExp(`^${en.split(/\{\w+\}/).map((s) => esc(norm(s))).join('.{1,40}?')}$`, 'u'), n]);
   // keep every clip for offline use, one at a time in the background
-  if (!('caches' in window)) return;
+  const net = navigator.connection;
+  if (!('caches' in window) || net?.saveData || net?.type === 'cellular') return; // 13 MB: not on a student's mobile data
   for (const k of await caches.keys()) if (k.startsWith('ssl-te-') && k !== TE_CACHE) await caches.delete(k); // old recordings
   const c = await caches.open(TE_CACHE);
   for (const n of new Set(rows.map((r) => r[1]))) {

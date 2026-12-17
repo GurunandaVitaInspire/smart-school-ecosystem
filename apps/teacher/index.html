@@ -910,7 +910,8 @@ footer nav a small{font-size:.7rem;font-weight:800;color:#FFD98A;margin-left:6px
           <div class="chips" role="group" aria-label="Filter">
             <button type="button" data-jump="0" aria-pressed="true">Marks tools</button>
             <button type="button" data-jump="5" aria-pressed="false">Dashboards &amp; attendance</button>
-            <button type="button" data-jump="10" aria-pressed="false">Coming soon</button>
+            <button type="button" data-jump="9" aria-pressed="false">Time tables &amp; calendar</button>
+            <button type="button" data-jump="13" aria-pressed="false">Coming soon</button>
           </div>
           <div class="navb"><button type="button" id="dPrev" aria-label="Previous tool"><svg class="i"><use href="#i-left"/></svg></button><button type="button" id="dNext" aria-label="Next tool"><svg class="i"><use href="#i-arrow"/></svg></button></div>
         </div>
@@ -966,10 +967,20 @@ footer nav a small{font-size:.7rem;font-weight:800;color:#FFD98A;margin-left:6px
             <span class="art" style="--tilt:6deg"><span class="mini k-tt" style="display:flex"><b class="kt">టైమ్ టేబుల్</b><span class="gr"><span class="h">P1</span><span class="h">P2</span><span class="h">P3</span><span class="h">P4</span><span>9A</span><span class="x">10B</span><span>8A</span><span>7B</span><span class="n">10B</span><span>6A</span><span class="x">9B</span><span>8B</span></span></span></span>
             <span class="lbl"><span class="kt">ప్రత్యామ్నాయ టైమ్ టేబుల్</span><small>Substitute Time Table</small><span class="meta"><span>Every morning</span><i>Tool 10</i></span></span>
           </button>
-          <button class="dk g8 soon" role="tab" type="button" aria-label="School Time Table Generator, coming soon">
+          <button class="dk g4" role="tab" type="button" aria-label="School Time Table Generator">
             <span class="bg"></span>
             <span class="art" style="--tilt:-6deg"><span class="mini k-week" style="display:flex"><b class="kt">టైమ్ టేబుల్</b><span class="wk"><i style="--c:#6C47FF">TEL</i><i style="--c:#2F80ED">MAT</i><i style="--c:#12A37A">SCI</i><i style="--c:#EA6A1B">ENG</i><i style="--c:#2F80ED">MAT</i><i style="--c:#E5484D">SOC</i><i style="--c:#12A37A">SCI</i><i style="--c:#D99A00">HIN</i><i style="--c:#EA6A1B">ENG</i><i style="--c:#6C47FF">TEL</i><i style="--c:#E5484D">SOC</i><i style="--c:#2F80ED">MAT</i></span><small>Whole school</small></span></span>
-            <span class="lbl"><span class="kt">టైమ్ టేబుల్ తయారీ</span><small>School Time Table Generator</small><span class="meta"><span>Coming soon</span><i>Soon</i></span></span>
+            <span class="lbl"><span class="kt">టైమ్ టేబుల్ తయారీ</span><small>School Time Table Generator</small><span class="meta"><span>Every class</span><i>Tool 11</i></span></span>
+          </button>
+          <button class="dk g2" role="tab" type="button" aria-label="Academic Calendar">
+            <span class="bg"></span>
+            <span class="art" style="--tilt:5deg"><span class="mini k-cal" style="display:flex"><span class="hd2"><b class="kt">క్యాలెండర్</b><small>Jun – Apr</small></span><span class="gr"><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i></span></span></span>
+            <span class="lbl"><span class="kt">విద్యా క్యాలెండర్</span><small>Academic Calendar</small><span class="meta"><span>Holidays &amp; exams</span><i>Tool 12</i></span></span>
+          </button>
+          <button class="dk gd" role="tab" type="button" aria-label="Student Dashboard">
+            <span class="bg"></span>
+            <span class="art" style="--tilt:-6deg"><span class="mini k-dash" style="display:flex"><span class="kp"><b>7 / 30</b><small>ర్యాంకు · SA-1</small></span><span class="bb"><i style="--h:71;--c:#2F80ED"></i><i style="--h:84;--c:#12A37A"></i><i style="--h:58;--c:#D99A00"></i><i style="--h:77;--c:#12A37A"></i><i style="--h:66;--c:#2F80ED"></i></span><span class="nt">Student by student</span></span></span>
+            <span class="lbl"><span class="kt">విద్యార్థి డాష్‌బోర్డ్</span><small>Student Dashboard</small><span class="meta"><span>With names</span><i>Tool 13</i></span></span>
           </button>
           <button class="dk g8 soon" role="tab" type="button" aria-label="Student Promotion List Generator, coming soon">
             <span class="bg"></span>
@@ -1139,14 +1150,44 @@ footer nav a small{font-size:.7rem;font-weight:800;color:#FFD98A;margin-left:6px
               </div>
             </li>
 
-            <li class="tool soon">
+            <li class="tool tc4">
               <div class="info">
-                <span class="n">Coming soon</span>
+                <span class="n">Tool 11 · Headmaster</span>
                 <span class="te">టైమ్ టేబుల్ తయారీ</span>
                 <h3>School Time Table Generator</h3>
-                <p>Build the full school time table automatically.</p>
+                <p>Add classes, teachers and periods once, and build the full school time table.</p>
+                <ul class="facts"><li><svg class="i"><use href="#i-users"/></svg>No teacher in two classes at once</li><li><svg class="i"><use href="#i-grid"/></svg>Every class</li><li><svg class="i"><use href="#i-print"/></svg>PDF or Excel</li></ul>
               </div>
-              <div class="ctrl"><span class="badge">Coming Soon</span><p class="soon-note">Not ready yet. It is on the <a href="#roadmap">roadmap</a>.</p></div>
+              <div class="ctrl">
+                <div class="acts lines"><button type="button" class="src go" data-open="timetable-generator.html?from=hub"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></span><strong>Open School Time Table Generator</strong><span class="go-ar" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></button></div>
+              </div>
+            </li>
+
+            <li class="tool tc2">
+              <div class="info">
+                <span class="n">Tool 12 · Whole school</span>
+                <span class="te">విద్యా క్యాలెండర్</span>
+                <h3>Academic Calendar</h3>
+                <p>Holidays and exam dates of the whole school year in one place. Exam dates are used by the Student Dashboard.</p>
+                <ul class="facts"><li><svg class="i"><use href="#i-sun"/></svg>Holidays</li><li><svg class="i"><use href="#i-clip"/></svg>Exam dates</li><li><svg class="i"><use href="#i-cal"/></svg>Month by month</li></ul>
+              </div>
+              <div class="ctrl">
+                <div class="acts lines"><button type="button" class="src go" data-open="calendar.html?from=hub"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-cal"/></svg></span><strong>Open Academic Calendar</strong><span class="go-ar" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></button></div>
+              </div>
+            </li>
+
+            <li class="tool tcd">
+              <div class="info">
+                <span class="n">Tool 13 · Class teacher</span>
+                <span class="te">విద్యార్థి డాష్‌బోర్డ్</span>
+                <h3>Student Dashboard</h3>
+                <p>Each student by name: rank, marks against the class average, weak subjects, attendance and what to study before the next exam.</p>
+                <ul class="facts"><li><svg class="i"><use href="#i-trophy"/></svg>Rank in every exam</li><li><svg class="i"><use href="#i-trend"/></svg>Compared with the class</li><li><svg class="i"><use href="#i-users"/></svg>Weak subjects</li></ul>
+              </div>
+              <div class="ctrl">
+                <div class="pk" hidden><label>Class<select data-p="cls" class="pcls" data-noall="1"></select></label><label>Section<select data-p="sec" class="psec"></select></label></div>
+                <div class="acts lines"><button type="button" class="src go" data-open="dashboard.html?from=hub" data-needs="marks"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-users"/></svg></span><strong>Open Student Dashboard</strong><span class="go-ar" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></button></div>
+              </div>
             </li>
 
             <li class="tool soon">
@@ -1248,13 +1289,6 @@ footer nav a small{font-size:.7rem;font-weight:800;color:#FFD98A;margin-left:6px
       </div>
       <div class="road">
         <article class="rm reveal">
-          <span class="ico"><svg class="i"><use href="#i-grid"/></svg></span>
-          <span class="st2">Coming Soon</span>
-          <h3><span class="te">టైమ్ టేబుల్ తయారీ</span>School Time Table Generator</h3>
-          <p>Build the full school time table automatically.</p>
-          <span class="no"><svg class="i"><use href="#i-x"/></svg>Not available yet.</span>
-        </article>
-        <article class="rm reveal" style="--rd:1">
           <span class="ico"><svg class="i"><use href="#i-promo"/></svg></span>
           <span class="st2">Coming Soon</span>
           <h3><span class="te">ప్రమోషన్ జాబితా</span>Student Promotion List Generator</h3>
@@ -1285,6 +1319,9 @@ footer nav a small{font-size:.7rem;font-weight:800;color:#FFD98A;margin-left:6px
       <a href="#tools" data-tool="7">Smart Attendance Tracker</a>
       <a href="#tools" data-tool="8">బడి పిలుస్తోంది</a>
       <a href="#tools" data-tool="9">Substitute Time Table</a>
+      <a href="#tools" data-tool="10">School Time Table</a>
+      <a href="#tools" data-tool="11">Academic Calendar</a>
+      <a href="#tools" data-tool="12">Student Dashboard</a>
     </nav>
     <nav aria-label="More">
       <h4>More</h4>
@@ -1452,7 +1489,7 @@ footer nav a small{font-size:.7rem;font-weight:800;color:#FFD98A;margin-left:6px
   var sch=document.getElementById("school"), warned=false;
   document.addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("[data-open]");
-    if(!b||!sch||sch.value.trim()||warned)return;
+    if(!b||!b.dataset.needs||!sch||sch.value.trim()||warned)return;
     var li=b.closest("[data-lang-tool]");
     if(li&&li.classList.contains("needlang"))return;          /* the language prompt comes first */
     warned=true;e.preventDefault();e.stopImmediatePropagation();
@@ -1469,7 +1506,7 @@ footer nav a small{font-size:.7rem;font-weight:800;color:#FFD98A;margin-left:6px
   var c=navigator.connection||{};
   if(c.saveData||/2g/.test(c.effectiveType||""))return;
   var go=function(){
-    ["report-card.html","progress-card.html","rank-sheets.html","subject-analysis.html","substitute-timetable.html","class-dashboard.html","school-dashboard.html","attendance-tracker.html","dash-lib.js","bridge.js","ssat-sheet.js","ssat-en.js","assets/ui.css"].concat(matchMedia("(pointer: coarse)").matches?[]:["vendor/xlsx.full.min.js","vendor/jszip.min.js","vendor/html2pdf.bundle.min.js"]).forEach(function(u){
+    ["report-card.html","progress-card.html","rank-sheets.html","subject-analysis.html","substitute-timetable.html","class-dashboard.html","school-dashboard.html","attendance-tracker.html","dashboard.html","calendar.html","timetable-generator.html","dash-lib.js","bridge.js","ssat-sheet.js","ssat-en.js","assets/ui.css"].concat(matchMedia("(pointer: coarse)").matches?[]:["vendor/xlsx.full.min.js","vendor/jszip.min.js","vendor/html2pdf.bundle.min.js"]).forEach(function(u){
       var l=document.createElement("link");l.rel="prefetch";l.href=u;document.head.appendChild(l);
     });
   };
@@ -1540,7 +1577,7 @@ function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k)||''; loc
 
 /* ---- IndexedDB: keeps the uploaded files on this device so each tool can open them ---- */
 function db(){ return new Promise((res,rej)=>{ const r=indexedDB.open('ssat',1); r.onupgradeneeded=()=>r.result.createObjectStore('files'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-async function put(key,val){ const d=await db(); return new Promise((res,rej)=>{ const tx=d.transaction('files','readwrite'); tx.objectStore('files').put(val,key); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); }
+async function put(key,val){ const d=await db(); return new Promise((res,rej)=>{ const tx=d.transaction('files','readwrite'); tx.objectStore('files').put(val,key); tx.oncomplete=res; tx.onerror=tx.onabort=()=>rej(tx.error); }); }
 async function get(key){ try{ const d=await db(); return await new Promise(res=>{ const g=d.transaction('files','readonly').objectStore('files').get(key); g.onsuccess=()=>res(g.result||null); g.onerror=()=>res(null); }); }catch(e){ return null; } }
 
 let marks = null;
@@ -1551,7 +1588,9 @@ function showMarks(){
   if(marks){ s.classList.add('ok'); }
 }
 async function saveMarks(name, buf){
-  try{ marks={name,buf,time:Date.now()}; await put('marks',marks); showMarks(); toast('Sheet ready. Choose a tool below.'); }
+  try{ if(!window.SSAT) await needJs('ssat-sheet.js'); await SSAT.load(buf); }
+  catch(e){ if(e && e.message && !/did not load/.test(e.message)){ badSheet(e); return; } }   /* not a marks sheet: keep the one already saved */
+  try{ const m={name,buf,time:Date.now()}; await put('marks',m); marks=m; showMarks(); toast('Sheet ready. Choose a tool below.'); }
   catch(e){ const s=$('#marksStatus'); s.className='status err'; s.textContent='This browser could not keep the file. Try Chrome, or close private browsing.'; }
 }
 

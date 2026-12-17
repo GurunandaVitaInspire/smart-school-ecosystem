@@ -30,7 +30,6 @@ type Answer = {
 
 /** Screen pixels of jitter forgiven when scoring a drop. */
 const SLACK_PX = 6;
-const NATIVE = Platform.OS !== 'web';
 
 function buzz(kind: 'perfect' | 'great') {
   if (Platform.OS === 'web') return;

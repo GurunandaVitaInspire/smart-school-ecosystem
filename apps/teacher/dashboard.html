@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Class Dashboard – Smart School AI Tools</title>
+<title>Student Dashboard – Smart School AI Tools</title>
 <meta name="description" content="Class performance overview, student-by-student analysis and exam prep plans from your marks sheet.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#06281F">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -50,7 +50,7 @@ td .cmp.up{color:var(--ok)}td .cmp.down{color:var(--err)}
 <main class="wrap">
   <div class="phead">
     <span class="kt">తరగతి డాష్‌బోర్డ్</span>
-    <h1>Class Dashboard</h1>
+    <h1>Student Dashboard</h1>
     <p>How the class is doing, who needs help, and what each student should study next — all from the marks sheet you uploaded on the Home page.</p>
   </div>
 
@@ -148,7 +148,7 @@ td .cmp.up{color:var(--ok)}td .cmp.down{color:var(--err)}
     html += '<div class="grid g4">' +
       kpi(s.total, 'Students' + (current.sec ? ' in ' + current.cls + '-' + current.sec : ' in Class ' + current.cls), s.absent ? s.absent + ' absent for ' + s.key : '') +
       kpi(s.passPct != null ? s.passPct + '%' : '–', 'Passed ' + s.key, s.pass + ' of ' + s.graded, 'ok') +
-      kpi(s.fail, 'Failed (D2)', s.fail ? 'need extra help' : 'nobody failed', s.fail ? 'down' : 'up') +
+      kpi(s.fail, 'Failed (' + s.grades[s.grades.length - 1].grade + ')', s.fail ? 'need extra help' : 'nobody failed', s.fail ? 'down' : 'up') +
       kpi(s.avgAttendance != null ? s.avgAttendance + '%' : '–', 'Average attendance', s.lowAttendance.length ? s.lowAttendance.length + ' below 75%' : 'everyone above 75%', s.lowAttendance.length ? 'down' : 'up') +
       '</div>';
     html += '<div class="grid g2 section">' +
@@ -217,7 +217,7 @@ td .cmp.up{color:var(--ok)}td .cmp.down{color:var(--err)}
       }).join('') + '</tbody></table></div></div>';
     /* rank + attendance */
     html += '<div class="grid g2 section">' +
-      '<div class="card"><h3>Rank across exams<small>ర్యాంకు</small></h3><ul class="plist" style="margin-top:8px">' + A.rankTrend.map(function (r) { return '<li><span class="nm">' + esc(r.exam) + '<small>' + esc(r.total) + '/' + esc(r.max) + ' · ' + esc(r.res || '') + '</small></span>' + gradeBadge(r.grade) + '<span class="tag">' + (r.rank != null ? 'Rank ' + r.rank + ' of ' + view.students.length : 'No rank') + '</span></li>'; }).join('') + '</ul></div>' +
+      '<div class="card"><h3>Rank across exams<small>ర్యాంకు</small></h3><ul class="plist" style="margin-top:8px">' + A.rankTrend.map(function (r) { return '<li><span class="nm">' + esc(r.exam) + '<small>' + esc(r.total) + '/' + esc(r.max) + ' · ' + esc(r.res || '') + '</small></span>' + gradeBadge(r.grade) + '<span class="tag">' + (r.rank != null ? 'Rank ' + r.rank + ' of ' + (s.cn || view.students.length) : 'No rank') + '</span></li>'; }).join('') + '</ul></div>' +
       '<div class="card"><h3>Monthly attendance<small>నెలవారీ హాజరు</small></h3><div class="att-grid" style="margin-top:10px">' +
         (A.attendance.length ? A.attendance.map(function (m) { var p = m.wd ? Math.round(m.at * 100 / m.wd) : null; return '<div class="' + (p != null && p < 75 ? 'lo' : '') + '"><span>' + esc(m.m) + '</span><b>' + (SS.isNum(m.at) ? m.at : '–') + '</b><span>of ' + (SS.isNum(m.wd) ? m.wd : '–') + '</span></div>'; }).join('') : '<p class="muted">No attendance in the sheet.</p>') + '</div></div>' +
       '</div>';

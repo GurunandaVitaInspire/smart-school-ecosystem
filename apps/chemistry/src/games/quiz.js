@@ -96,13 +96,13 @@ export function mountQuiz(body, { items, session, onDone, mode = 'learn' }) {
         state = 'done';
         b.classList.add('right');
         lockAll();
-        const pts = session.correct(b, { quiet: true });
+        const pts = session.correct(b);
         reveal();
         explain('good', `${icon('check')} ${t('Correct')} <span class="pts">+${pts}</span>`, cheerLine());
       } else {
         state = 'retry';
         b.classList.add('wrong');
-        session.wrong(b, { quiet: true, label: label() });
+        session.wrong(b, { label: label() });
         const c = correctBtn();
         root.querySelectorAll('.opt').forEach(x => { if (x !== c) { x.disabled = true; if (x !== b) x.classList.add('dim'); } });
         c.classList.add('reveal');
@@ -117,7 +117,7 @@ export function mountQuiz(body, { items, session, onDone, mode = 'learn' }) {
       b.classList.remove('reveal'); b.classList.add('learned');
       b.querySelector('.tap-hand')?.remove();
       lockAll();
-      session.learned(b, { quiet: true });
+      session.learned(b);
       explain('learn', `${icon('sparkles')} ${t('Now you know it. No points this time, but you learnt it.')}`, knownLine());
     }
   }
@@ -241,12 +241,12 @@ export function mountQuiz(body, { items, session, onDone, mode = 'learn' }) {
       if (state === 'answer') {
         if (ok) {
           state = 'done'; disp.classList.add('right'); lockKeys();
-          const pts = session.correct(disp, { quiet: true });
+          const pts = session.correct(disp);
           reveal();
           explain('good', `${icon('check')} ${t('Correct')} · <b>${ansText}</b> <span class="pts">+${pts}</span>`, cheerLine());
         } else {
           state = 'retry';
-          session.wrong(disp, { quiet: true, label: label() });
+          session.wrong(disp, { label: label() });
           disp.classList.add('bad');
           setTimeout(() => { v = ''; upd(); disp.classList.remove('bad'); disp.classList.add('reveal'); }, 700);
           reveal();
@@ -256,7 +256,7 @@ export function mountQuiz(body, { items, session, onDone, mode = 'learn' }) {
       } else if (state === 'retry') {
         if (ok) {
           state = 'done'; disp.classList.remove('reveal'); disp.classList.add('learned'); lockKeys();
-          session.learned(chk, { quiet: true });
+          session.learned(chk);
           explain('learn', `${icon('sparkles')} ${t('Now you know it. No points this time, but you learnt it.')}`, knownLine());
         } else { disp.classList.add('bad'); audio.wrong(); }
       }

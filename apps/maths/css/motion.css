@@ -8,6 +8,7 @@ body{background-color:var(--paper-2)}
 .bg-blobs i:nth-child(2){background:#D9E1FF; right:-16vmax; top:20vh; animation-delay:-9s}
 .bg-blobs i:nth-child(3){background:#FFD6E3; left:20vw; bottom:-22vmax; animation-delay:-18s}
 @keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.12)}}
+@media (max-width:760px){ .bg-blobs i{animation:none} } /* phones: a moving blur drains battery and slows the game */
 
 /* top bar: glassy, calmer */
 .topbar{background:rgba(255,253,248,.82); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px); border-bottom:2px solid rgba(30,27,58,.9)}

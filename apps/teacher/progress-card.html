@@ -346,14 +346,7 @@ const $=s=>document.querySelector(s),cl=v=>String(v==null?'':v).replace(/\s+/g,'
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S=[],E=[],sel=new Set();
 let PC=null;const cfg=()=>PC||({faT:+$('#faT').value||350,saT:+$('#saT').value||600,faM:+$('#faM').value||50,saM:+$('#saM').value||100,n:+$('#str').value||S.length});
-function mk(v){if(typeof v==='number')return v;const t=cl(v);if(/^(ab|absent)$/i.test(t))return'AB';return t!==''&&!isNaN(t)?+t:'-'}
-const gr=v=>cl(v).toUpperCase()||'-',isN=v=>typeof v==='number';
-const MON=/^(jan|feb|mar(?!k)|apr|may|jun|jul|aug|sep|oct|nov|dec|జన|ఫిబ్ర|మార్చి|ఏప్రి|మే|జూన్|జూలై|జులై|ఆగ|సెప్టె|అక్టో|నవం|డిసెం)/i;
-const NOSUB=/^(grade|grades|grd|gr|gpa|%|percent(age)?|గ్రేడ్|గ్రేడు)\.?$/i;
-const SORD=[/tel|తెలుగు/i,/hin|హిందీ/i,/eng|ఇంగ్లీ|ఆంగ్ల/i,/mat|గణిత|లెక్క/i,/phy|^p\.?\s?s\b|భౌతిక/i,/bio|^b\.?\s?s\b|^n\.?\s?s\b|జీవ/i,/soc|^s\.?\s?s\b|సాంఘిక/i,/sci|సైన్స్/i];
-const sord=n=>{const i=SORD.findIndex(r=>r.test(String(n).trim()));return i<0?99:i};
-const wdOf=v=>{const m=cl(v).match(/(\d+)/);const n=m?+m[1]:0;return n>0&&n<=31?n:0};
-const monName=v=>cl(v).replace(/[\s\-:(\/]*\d+.*$/,'').replace(/[\s\-:(]+$/,'')||cl(v);
+const isN=v=>typeof v==='number';
 function parse(rows){return SSAT.parse(rows)}
 /* ---------- Telugu AI analysis ---------- */
 const GOOD=['A1','A2','B1','A+','A'],list=a=>a.join(', ');
@@ -562,7 +555,7 @@ async function fillQR(root){if(!PURL||!window.qrcode||!root)return;
  for(const im of root.querySelectorAll('img.qr[data-q]')){const i=+im.dataset.q;if(!S[i])continue;
   try{const d=await qrData(i);if(!QC[d]){const q=qrcode(0,'L');q.addData(PURL+'#d='+d);q.make();QC[d]=q.createDataURL(4,2)}im.src=QC[d]}catch(e){const b=im.closest('.qrb');if(b)b.remove()}}}
 async function parentMode(){const m=(location.hash+'&'+location.search).match(/[#&?]d=([A-Za-z0-9_-]+)/);if(!m)return false;
- try{const t=m[1];let u=ub64(t.slice(1));if(t[0]==='z')u=await zipBytes(u,1);const r=unpack(JSON.parse(new TextDecoder().decode(u)));
+ try{const t=m[1];let u=ub64(t.slice(1));if(t[0]==='z')u=await zipBytes(u,1);const r=unpack(JSON.parse(new TextDecoder().decode(u),(k,v)=>typeof v==='string'?v.replace(/[<>"]/g,''):v)) /* anyone can make a link: no tags in its text */;
   S=[r.s];E=r.E;PC=r.c;sel=new Set([0]);document.body.classList.add('parent');$('#school').value=r.sch||'';
   $('#one1').innerHTML='<option value="0">'+esc(r.s.name)+'</option>';$('#one1').value='0';$('#pbT').textContent='👋 '+r.s.name+' – '+(r.sch||'Report Card');
   document.title=r.s.name+' – Digital Progress Card';dcShow(r);return true}

@@ -71,17 +71,26 @@ self.addEventListener('fetch', (e) => {
   }
 
   // Files (scripts, styles, fonts, 3D models): use the saved copy first.
+  // Names in assets/ change with their content; the rest (voice, models) keep theirs, so the saved copy is renewed for next time.
+  const renew = async () => {
+    const r = await fetch(url.pathname);
+    if (r.status === 200) await (await caches.open(CACHE)).put(url.pathname, r);
+  };
   e.respondWith(
     caches.match(req, { ignoreSearch: true, ignoreVary: true }).then(
-      (hit) =>
-        hit ||
-        fetch(req).then((r) => {
-          if (r.ok && (r.type === 'basic' || r.type === 'default')) {
-            const copy = r.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return r;
-        })
+      (hit) => {
+        if (hit && !url.pathname.startsWith(BASE + 'assets/')) e.waitUntil(renew().catch(() => {}));
+        return (
+          hit ||
+          fetch(req).then((r) => {
+            if (r.ok && (r.type === 'basic' || r.type === 'default')) {
+              const copy = r.clone();
+              caches.open(CACHE).then((c) => c.put(req, copy));
+            }
+            return r;
+          })
+        );
+      }
     )
   );
 });

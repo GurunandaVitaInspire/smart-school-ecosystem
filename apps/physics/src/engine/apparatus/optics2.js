@@ -74,8 +74,6 @@ export function traceRay(p0, d0, bodies, { maxEvents = 10 } = {}) {
   return { pts, dir: d, events, end: p };
 }
 
-/** Angle (deg) between a direction and a surface normal (0..90). */
-export const angleToNormal = (d, n) => Math.acos(Math.min(1, Math.abs(d.clone().normalize().dot(n)))) / DEG;
 
 /** Intersection of two infinite lines p1 + t d1 and p2 + s d2. */
 export function lineX(p1, d1, p2, d2) {
@@ -84,8 +82,6 @@ export function lineX(p1, d1, p2, d2) {
   return p1.clone().addScaledVector(d1, t);
 }
 
-/** Perpendicular distance of point q from the line through p with unit direction d. */
-export const distToLine = (q, p, d) => Math.abs(cross2(d, q.clone().sub(p)));
 
 /* ======================================================= spectral colour */
 /** Visible wavelength (nm) → linear-ish RGB 0..1 (Bruton approximation with edge fall-off). */

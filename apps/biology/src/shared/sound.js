@@ -108,25 +108,6 @@ export function sfx(kind) {
   } catch (_) {}
 }
 
-/** Read text aloud with the device's voice, if it has one for the language. */
-export function speak(text, l) {
-  try {
-    const s = window.speechSynthesis;
-    if (!s) return false;
-    s.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const want = l === 'te' ? 'te' : 'en';
-    const v = s.getVoices().find((v) => v.lang.toLowerCase().startsWith(want));
-    if (!v && want === 'te') return false;
-    if (v) u.voice = v;
-    u.lang = want === 'te' ? 'te-IN' : 'en-IN';
-    u.rate = 0.95;
-    s.speak(u);
-    return true;
-  } catch (_) {
-    return false;
-  }
-}
 export const stopSpeak = () => {
   stopClips();
   try {

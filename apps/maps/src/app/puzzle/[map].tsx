@@ -144,9 +144,9 @@ export default function PuzzleGame() {
   useEffect(() => {
     if (!L.ready) return;
     slotPieces.forEach((id, i) => {
-      if (!id) return;
-      const a = getAnim(id);
       const slot = L.slots[i];
+      if (!id || !slot) return; // a smaller screen has fewer slots: the deal above trims the table next
+      const a = getAnim(id);
       if (a.scNow === 0) {
         a.pos.setValue({ x: slot.x, y: slot.y - 40 });
         a.rot.setValue(slot.rot * 2);

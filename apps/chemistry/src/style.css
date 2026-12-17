@@ -50,6 +50,7 @@
     animation: gridMove 4s linear infinite;
   }
   @keyframes gridMove { to { background-position: 0 64px, 0 0; } }
+  @media (max-width: 760px) { .space i, .grid-floor { animation: none; } } /* phones: redrawing the blurred background all the time drains battery and slows the game */
   html:not(.dark) .space { background: radial-gradient(120% 90% at 50% 110%, #eef0f6 0%, #f7f7f8 50%, #fafafa 100%); }
   html:not(.dark) .space i { opacity: 0.16; }
   html:not(.dark) .grid-floor { background-image: linear-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.07) 1px, transparent 1px); }

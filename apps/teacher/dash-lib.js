@@ -31,7 +31,7 @@ function examStats(S,k){
     e.subs.forEach(x=>{const t=o.subs[x.n]||(o.subs[x.n]={n:x.n,sum:0,cnt:0,P:0,F:0,A:0});
       if(x.m==='AB'){t.A++;return}
       if(!isN(x.m))return;
-      t.cnt++;if(x.mx)t.sum+=x.m/x.mx*100;
+      if(x.mx){t.cnt++;t.sum+=x.m/x.mx*100} // no maximum in the header: no percentage to average
       (hsOf(s)?(x.g==='D2'||x.g==='F'):x.g==='C')?t.F++:t.P++});
   });
   o.n=o.P+o.F;o.pass=o.n?o.P/o.n*100:null;o.avg=mean(o.pcts);return o}

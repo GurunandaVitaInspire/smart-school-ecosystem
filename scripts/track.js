@@ -33,7 +33,9 @@
     logout: function () { write(ME, null); }
   };
   // a page restored by the Back button would carry on as the old student, with its games already closed
-  addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+  addEventListener('pageshow', function (e) { // the landing page has no game: it reloads only if someone else logged in meanwhile
+    if (e.persisted && (APP || JSON.stringify(read(ME)) !== JSON.stringify(me))) location.reload();
+  });
   if (APP && !me) { location.replace('/#student'); return; }
 
   /* ---------- sending ---------- */

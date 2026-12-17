@@ -172,9 +172,6 @@ export function quizScore(tries: number) {
 
 // ---- puzzle --------------------------------------------------------------------
 
-/** Regions too small to grab are pre-placed on the puzzle board instead of being pieces. */
-export const PUZZLE_MIN_AREA = 300;
-
 /** Score per puzzle piece from wrong drops before it was placed. */
 export function puzzleScore(misses: number) {
   return misses === 0 ? 100 : misses === 1 ? 80 : misses === 2 ? 50 : 20;

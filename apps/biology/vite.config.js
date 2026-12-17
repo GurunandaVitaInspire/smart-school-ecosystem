@@ -18,9 +18,7 @@ function precacheManifest() {
           const p = resolve(dir, f);
           return statSync(p).isDirectory() ? walk(p, base + f + '/') : [base + f];
         });
-      const pub = walk(resolve(root, 'public')).filter(
-        (f) => f !== 'sw.js' && f !== 'draco/draco_decoder.js'
-      );
+      const pub = walk(resolve(root, 'public')).filter((f) => f !== 'sw.js');
       // Skip files the app never loads on modern phones (old font formats, unused subsets,
       // and the Draco copies three.js bundles by default; we load the decoder from /draco/).
       const skip = (f) => /\.woff$|vietnamese|assets\/draco_/.test(f);

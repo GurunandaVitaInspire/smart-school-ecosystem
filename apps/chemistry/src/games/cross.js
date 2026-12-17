@@ -62,7 +62,7 @@ export function mountCross(body, { items, session, onDone }) {
   // every message is shown and read aloud (formulas are spelt out); clips: its recorded Telugu
   const say = (kind, html, clips, spoken) => { UI.fb.hidden = false; UI.fb.className = 'feedback ' + kind; UI.fb.innerHTML = `<div class="fb-text"><div class="fb-head">${html}</div></div>`; narrate(spoken ?? plain(html), { clips }); };
   function wrong(html, hintEl, clip, spoken) {
-    if (!S.wrong) session.wrong(null, { quiet: true, label: formulaOf(cur.cat, cur.an).text });
+    if (!S.wrong) session.wrong(null, { label: formulaOf(cur.cat, cur.an).text });
     else audio.wrong();
     S.wrong = true;
     say('bad', icon('x') + ' ' + html, [clip], spoken);
@@ -230,8 +230,8 @@ export function mountCross(body, { items, session, onDone }) {
       showStage(fm.nc, fm.na, true);
       const name = compound(cur.cat, cur.an);
       let head;
-      if (!S.wrong) { const pts = session.correct(qs('.xform'), { quiet: true }); head = `${icon('check')} ${t('Correct.')} ${t('{f} is {name}.', { f: `<b class="big-f">${F(fm.text)}</b>`, name })} <span class="pts">+${pts}</span>`; banner(F(fm.text), name, 'formula'); }
-      else { session.learned(qs('.xform'), { quiet: true }); head = `${icon('sparkles')} ${t('You fixed it.')} ${t('{f} is {name}.', { f: `<b class="big-f">${F(fm.text)}</b>`, name })} ${t('No points this time.')}`; }
+      if (!S.wrong) { const pts = session.correct(qs('.xform')); head = `${icon('check')} ${t('Correct.')} ${t('{f} is {name}.', { f: `<b class="big-f">${F(fm.text)}</b>`, name })} <span class="pts">+${pts}</span>`; banner(F(fm.text), name, 'formula'); }
+      else { session.learned(qs('.xform')); head = `${icon('sparkles')} ${t('You fixed it.')} ${t('{f} is {name}.', { f: `<b class="big-f">${F(fm.text)}</b>`, name })} ${t('No points this time.')}`; }
       const told = narrate(`${S.wrong ? t('You fixed it.') : t('Correct.')} ${t('{f} is {name}.', { f: sayFormula(fm.text), name })} ${t('Rule')}: ${t(cur.rule)}. ${t('The number 1 is not written.')}`,
         { clips: [S.wrong ? 'x:fixed' : 'ok', `made:${cur.catKey}+${cur.anKey}`, 'x:one'] });
       UI.fb.hidden = false; UI.fb.className = 'feedback ' + (S.wrong ? 'learn' : 'good');

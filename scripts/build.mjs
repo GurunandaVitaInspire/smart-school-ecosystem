@@ -63,7 +63,7 @@ for (const [name, app] of Object.entries(apps)) {
     run(app.cmd);
   }
   const from = join(dir, app.copy ?? 'dist');
-  const skip = new Set(['node_modules', '.claude', '.gitignore', 'README.md', ...(app.skip ?? [])].map((f) => join(from, f)));
+  const skip = new Set(['node_modules', '.claude', '.gitignore', 'README.md'].map((f) => join(from, f)));
   if (to) rmSync(dest, { recursive: true, force: true }); // no stale files on a one-app rebuild (the root is never wiped)
   mkdirSync(dest, { recursive: true });
   cpSync(from, dest, { recursive: true, filter: (src) => !skip.has(src) });

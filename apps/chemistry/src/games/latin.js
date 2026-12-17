@@ -81,11 +81,9 @@ export function mountLatin(body, { boards, session, onDone }) {
       if (sel === chip) sel = null;
       placed++;
       audio.pop();
-      const fact = t('{el} is {latin} in Latin, so its symbol is {sym}.', { el: t(p.el), latin: p.latin, sym: p.sym });
-      if (missed.has(i)) { session.learned(box, { quiet: true }); say('learn', `${icon('sparkles')} ${t('Yes.')} <b>${t(p.el)}</b> → <b>${p.latin} (${p.sym})</b>. ${t('No points for this one, but now you know it.')}`); }
-      else { const pts = session.correct(box, { small: true, quiet: true }); say('good', `${icon('check')} <b>${t(p.el)}</b> → <b>${p.latin} (${p.sym})</b> <span class="pts">+${pts}</span>`); }
+      if (missed.has(i)) { session.learned(box); say('learn', `${icon('sparkles')} ${t('Yes.')} <b>${t(p.el)}</b> → <b>${p.latin} (${p.sym})</b>. ${t('No points for this one, but now you know it.')}`); }
+      else { const pts = session.correct(box, { small: true }); say('good', `${icon('check')} <b>${t(p.el)}</b> → <b>${p.latin} (${p.sym})</b> <span class="pts">+${pts}</span>`); }
       narrate(t('{el} is {latin} in Latin, so its symbol is {sym}.', { el: t(p.el), latin: p.latin, sym: sayOption(p.sym) }), { clips: [`latin:${p.latin}`] });
-      void fact;
       session.step();
       holdUntil = performance.now() + 2500;
       show(p, true);
@@ -95,7 +93,7 @@ export function mountLatin(body, { boards, session, onDone }) {
       box.classList.add('bad'); setTimeout(() => box.classList.remove('bad'), 450);
       const right = root.querySelector(`.drop[data-i="${i}"]`);
       right.classList.add('reveal');
-      if (!missed.has(i)) { missed.add(i); session.wrong(box, { quiet: true, label: `${p.el} = ${p.latin}` }); }
+      if (!missed.has(i)) { missed.add(i); session.wrong(box, { label: `${p.el} = ${p.latin}` }); }
       else audio.wrong();
       holdUntil = performance.now() + 2500;
       say('bad', `${icon('x')} ${t('Not that one. {latin} belongs to {el}. See the glowing box? Drag it there.', { latin: `<b>${p.latin} (${p.sym})</b>`, el: `<b>${t(p.el)}</b>` })}`);

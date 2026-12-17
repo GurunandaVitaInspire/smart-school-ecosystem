@@ -93,20 +93,6 @@ export function MusicIcon({ size = 20, on = true, color = colors.ink }: { size?:
   );
 }
 
-export function PuzzleIcon({ size = 24, color = colors.primary }: { size?: number; color?: string }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Path
-        d="M4 8h3.2a2.3 2.3 0 1 1 4.6 0H15v3.2a2.3 2.3 0 1 1 0 4.6V19H11.8a2.3 2.3 0 1 0-4.6 0H4z"
-        fill={color}
-        stroke={color}
-        strokeWidth={1.2}
-        strokeLinejoin="round"
-      />
-    </Svg>
-  );
-}
-
 /** Wave with a play/pause badge: toggles ambient motion. */
 export function MotionIcon({ size = 20, on = true, color = colors.ink }: { size?: number; on?: boolean; color?: string }) {
   return (

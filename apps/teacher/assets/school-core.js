@@ -21,8 +21,10 @@
     try {
       if (v === undefined) return localStorage.getItem(k);
       if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+      return true;
     } catch (e) { return null; }
   };
+  SS.NOT_SAVED = 'Could not save on this device (storage is full or blocked).';
   SS.school = function () { return { name: SS.ls('ssat_school') || '', addr: SS.ls('ssat_addr') || '' }; };
   SS.toast = function (msg) {
     var t = SS.$('#toast');
@@ -31,11 +33,11 @@
     clearTimeout(SS._tt); SS._tt = setTimeout(function () { t.classList.remove('on'); }, 3200);
   };
 
-  /* ---------------------------------------------- libraries (same CDN as the tools) */
+  /* ---------------------------------------------- libraries (the same saved copies as the tools) */
   var LIBS = {
-    XLSX: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+    XLSX: 'vendor/xlsx.full.min.js',
     SSAT: 'ssat-sheet.js',
-    html2pdf: 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'
+    html2pdf: 'vendor/html2pdf.bundle.min.js'
   };
   SS.need = function (name) {
     if (window[name]) return Promise.resolve();
@@ -67,8 +69,7 @@
   SS.loadMarks = function () {
     return idbGet('marks').then(function (rec) {
       if (!rec || !rec.buf) return null;
-      return SS.need('XLSX').then(function () { return SS.need('SSAT'); }).then(function () {
-        var data = window.SSAT.fromWorkbook(window.XLSX.read(rec.buf, { type: 'array' }));
+      return SS.need('SSAT').then(function () { return window.SSAT.load(rec.buf); }).then(function (data) {
         return { file: rec.name, time: rec.time, data: data };
       });
     });
@@ -89,15 +90,18 @@
 
   /* ------------------------------------------------------------ grades */
   SS.GRADE_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2'];
-  SS.GRADE_POINTS = { A1: 10, A2: 9, B1: 8, B2: 7, C1: 6, C2: 5, D1: 4, D2: 3 };
-  SS.GRADE_COLOR = { A1: '#12A37A', A2: '#34B98A', B1: '#2F80ED', B2: '#5B9BF0', C1: '#D99A00', C2: '#E8B23A', D1: '#EA6A1B', D2: '#E5484D' };
+  SS.GRADE_PRIMARY = ['A+', 'A', 'B+', 'B', 'C']; /* Classes 1-5 */
+  SS.GRADE_POINTS = { A1: 10, A2: 9, B1: 8, B2: 7, C1: 6, C2: 5, D1: 4, D2: 3, 'A+': 10, A: 8.5, 'B+': 7, B: 5.5, C: 4 };
+  function failGrade(g) { return g === 'D2' || g === 'C'; } /* the lowest grade of each scale */
+  SS.GRADE_COLOR = { A1: '#12A37A', A2: '#34B98A', B1: '#2F80ED', B2: '#5B9BF0', C1: '#D99A00', C2: '#E8B23A', D1: '#EA6A1B', D2: '#E5484D', 'A+': '#12A37A', A: '#34B98A', 'B+': '#2F80ED', B: '#D99A00', C: '#E5484D' };
 
   /* Port of class_stats.compute_class_stats */
   SS.classStats = function (students, exams, selectedKey) {
     var keys = exams.map(function (e) { return e.k; });
     var key = keys.indexOf(selectedKey) >= 0 ? selectedKey : keys[keys.length - 1];
     var exDef = exams.filter(function (e) { return e.k === key; })[0];
-    var counts = {}; SS.GRADE_ORDER.forEach(function (g) { counts[g] = 0; });
+    var order = students.some(function (s) { return s.ex[key] && SS.GRADE_PRIMARY.indexOf(s.ex[key].tg) >= 0; }) ? SS.GRADE_PRIMARY : SS.GRADE_ORDER;
+    var counts = {}; order.forEach(function (g) { counts[g] = 0; });
     var pass = 0, fail = 0, graded = 0, absent = 0;
     var subMarks = {}, subMax = {}, subOrder = [];
     var ranked = [];
@@ -105,7 +109,7 @@
       var e = s.ex[key]; if (!e) return;
       if (e.res === 'ABSENT') { absent++; return; }
       var g = e.tg;
-      if (SS.GRADE_POINTS[g]) { graded++; counts[g]++; if (g === 'D2' || e.res === 'FAIL') fail++; else pass++; }
+      if (SS.GRADE_POINTS[g]) { graded++; counts[g]++; if (failGrade(g) || e.res === 'FAIL') fail++; else pass++; }
       (e.subs || []).forEach(function (x) {
         if (!SS.isNum(x.m)) return;
         if (!subMarks[x.n]) { subMarks[x.n] = []; subOrder.push(x.n); subMax[x.n] = x.mx; }
@@ -119,13 +123,13 @@
       var passN = v.filter(function (m) { return mx && m / mx >= 0.35; }).length;
       return { subject: n, avg: SS.round1(avg), max: mx, pct: mx ? SS.round1(avg * 100 / mx) : 0, passPct: Math.round(passN * 100 / v.length), n: v.length };
     });
-    var top = ranked.filter(function (r) { return r.grade !== 'D2' && r.res !== 'FAIL'; }).slice(0, 5);
+    var top = ranked.filter(function (r) { return !failGrade(r.grade) && r.res !== 'FAIL'; }).slice(0, 5);
     var attention = [], seen = [];
     students.forEach(function (s) {
       var e = s.ex[key];
-      if (e && (e.tg === 'D2' || e.res === 'FAIL')) { attention.push({ s: s, rank: e.rk, total: e.tm, max: e.tmax, grade: e.tg, reason: 'fail' }); seen.push(s); }
+      if (e && (failGrade(e.tg) || e.res === 'FAIL')) { attention.push({ s: s, rank: e.rk, total: e.tm, max: e.tmax, grade: e.tg, reason: 'fail' }); seen.push(s); }
     });
-    ranked.filter(function (r) { return seen.indexOf(r.s) < 0 && ['C1', 'C2', 'D1'].indexOf(r.grade) >= 0; })
+    ranked.filter(function (r) { return seen.indexOf(r.s) < 0 && ['C1', 'C2', 'D1', 'B'].indexOf(r.grade) >= 0; })
       .sort(function (a, b) { return b.rank - a.rank; })
       .forEach(function (r) { if (attention.length < 6) attention.push({ s: r.s, rank: r.rank, total: r.total, max: r.max, grade: r.grade, reason: 'low' }); });
     var attPcts = [], lowAtt = [];
@@ -142,7 +146,7 @@
     return {
       key: key, exam: exDef, total: students.length, graded: graded, pass: pass, fail: fail, absent: absent,
       passPct: graded ? Math.round(pass * 100 / graded) : null,
-      grades: SS.GRADE_ORDER.map(function (g) { return { grade: g, count: counts[g] }; }),
+      grades: order.map(function (g) { return { grade: g, count: counts[g] }; }),
       subjects: subjectAverages, top: top, attention: attention.slice(0, 6),
       avgAttendance: attPcts.length ? SS.round1(attPcts.reduce(function (a, b) { return a + b; }, 0) / attPcts.length) : null,
       lowAttendance: lowAtt, trend: trend
@@ -152,7 +156,7 @@
   SS.attendancePct = function (s) {
     var a = s.att; if (!a || !a.ms) return null;
     var wd = 0, at = 0;
-    a.ms.forEach(function (m) { if (SS.isNum(m.wd) && SS.isNum(m.at)) { wd += m.wd; at += m.at; } });
+    a.ms.forEach(function (m) { if (m.wd > 0 && SS.isNum(m.at)) { wd += m.wd; at += m.at; } });
     return wd ? SS.round1(at * 100 / wd) : null;
   };
 
@@ -181,7 +185,7 @@
       }
       if (graded.length) {
         var avg = graded.reduce(function (t, x) { return t + SS.GRADE_POINTS[x.g]; }, 0) / graded.length;
-        if (graded.some(function (x) { return x.g === 'D2'; })) failing.push(n);
+        if (graded.some(function (x) { return failGrade(x.g); })) failing.push(n);
         else if (avg < 6) weak.push(n);
         else if (avg >= 8) strengths.push(n);
       }
@@ -310,7 +314,7 @@
       c.dayHours = SS.isNum(c.dayHours) ? c.dayHours : null;
       return c;
     },
-    save: function (c) { SS.ls(CAL_KEY, JSON.stringify(c)); },
+    save: function (c) { return SS.ls(CAL_KEY, JSON.stringify(c)); },
     isSet: function () { return !!SS.ls(CAL_KEY); },
     holidaySet: function (c) {
       var set = {};

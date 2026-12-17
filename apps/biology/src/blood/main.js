@@ -5,7 +5,7 @@ import { makeT, applyI18n, toggleLang, onLang, lang, L, both } from '../shared/i
 import { sfx, soundOn, setSound, narrate, stopSpeak } from '../shared/sound.js';
 import { voiceToggle, wireListen, listenBtn, sayBtn } from '../shared/voiceui.js';
 import { xpChip, addXP, unlock, markSeen } from '../shared/xp.js';
-import { confetti, burst, toast, shuffle, pick, reduceMotion } from '../shared/fx.js';
+import { confetti, burst, shuffle, pick, reduceMotion } from '../shared/fx.js';
 import { registerSW, warmCache } from '../shared/pwa.js';
 import { T, EXTRA, FACTS, DONLIST, INDIA, QUIZ } from './data.js';
 import {

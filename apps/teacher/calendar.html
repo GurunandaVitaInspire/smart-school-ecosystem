@@ -71,7 +71,7 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-
 <body class="p-cal">
 <header class="topbar"><div class="wrap">
   <a href="index.html"><span class="mk" aria-hidden="true"></span>← Smart School AI Tools (Home)</a>
-  <nav class="sp" aria-label="Tools"><a href="dashboard.html">Class Dashboard</a><a href="timetable-generator.html">Timetable Generator</a></nav>
+  <nav class="sp" aria-label="Tools"><a href="dashboard.html">Student Dashboard</a><a href="timetable-generator.html">Timetable Generator</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -156,7 +156,7 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-
   var view = (function () { var t = new Date(); return { y: t.getFullYear(), m: t.getMonth() }; })();
   var today = SS.isoDate(new Date());
 
-  function save() { SS.calendar.save(cal); renderAll(); }
+  function save() { var ok = SS.calendar.save(cal); renderAll(); return ok; }
 
   /* academic year + plan */
   $('#yStart').value = cal.year.start; $('#yEnd').value = cal.year.end; $('#yPat').value = cal.year.pattern;
@@ -168,7 +168,7 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-
       cal.year = { start: s || cal.year.start, end: e || cal.year.end, pattern: $('#yPat').value };
       var h = parseFloat($('#yHours').value); cal.dayHours = isFinite(h) && h > 0 ? h : null;
       cal.examPlan = { fa: Math.max(0, Math.min(8, parseInt($('#pFa').value, 10) || 0)), sa: Math.max(0, Math.min(4, parseInt($('#pSa').value, 10) || 0)) };
-      save(); SS.toast('Saved.');
+      SS.toast(save() ? 'Saved.' : SS.NOT_SAVED);
     });
   });
 
@@ -271,12 +271,13 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-
   dlg.addEventListener('close', function () {
     if (dlg.returnValue !== 'save' || !editing) return;
     var iso = editing;
-    /* clear what was on this date, then add the new thing */
-    cal.events = cal.events.filter(function (e) { return !(e.start <= iso && (e.end || e.start) >= iso); });
+    /* clear the entry that was shown, then add the new thing; a holiday inside a longer exam leaves the exam alone */
+    var old = coverH || (kind === 'holiday' && coverX && coverX.end > coverX.start ? null : coverX);
+    cal.events = cal.events.filter(function (e) { return e !== old && !(kind === 'exam' && e === coverX); });
     var hs = coverH ? coverH.start : iso, xs = coverX ? coverX.start : iso;
     if (kind === 'holiday') { var to = $('#dHolTo').value >= hs ? $('#dHolTo').value : hs; cal.events.push({ id: SS.calendar.uid(), type: 'holiday', label: $('#dHolName').value.trim() || 'Holiday', start: hs, end: to }); }
     if (kind === 'exam') setExam($('#dExKey').value, xs, $('#dExTo').value >= xs ? $('#dExTo').value : xs);
-    save(); SS.toast('Saved.');
+    SS.toast(save() ? 'Saved.' : SS.NOT_SAVED);
   });
 
   /* share */

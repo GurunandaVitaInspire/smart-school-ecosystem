@@ -174,36 +174,6 @@ export function rulerTexture({ cm = 100, w = 4096, h = 160, bg = '#f4e6c3', from
   }, { aniso: 16 });
 }
 
-/** Analog meter dial face (ammeter/voltmeter/galvanometer). */
-export function meterFaceTexture({ letter = 'A', max = 1, divisions = 10, centerZero = false, unitLabel = '' } = {}) {
-  return canvasTexture(512, 512, (g, w, h) => {
-    g.fillStyle = '#f8f6ef'; g.fillRect(0, 0, w, h);
-    const cx = w / 2, cy = h * 0.78, R = w * 0.4;
-    const a0 = Math.PI * 1.2, a1 = Math.PI * 1.8;
-    g.strokeStyle = '#111'; g.lineWidth = 3;
-    g.beginPath(); g.arc(cx, cy, R, a0, a1); g.stroke();
-    const n = divisions * 5;
-    for (let i = 0; i <= n; i++) {
-      const a = a0 + (a1 - a0) * (i / n);
-      const major = i % 5 === 0;
-      const r2 = R - (major ? 30 : 16);
-      g.lineWidth = major ? 3 : 1.5;
-      g.beginPath(); g.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); g.stroke();
-      if (major) {
-        const v = centerZero ? (-max + (2 * max * i) / n) : (max * i) / n;
-        g.font = '600 26px "Segoe UI", Arial'; g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        const lab = Math.abs(v) < 1e-9 ? '0' : (Number.isInteger(v) ? String(v) : v.toFixed(1));
-        g.fillText(lab, cx + Math.cos(a) * (R - 52), cy + Math.sin(a) * (R - 52));
-      }
-    }
-    g.fillStyle = '#b91c1c'; g.font = '800 72px "Segoe UI", Arial'; g.textAlign = 'center';
-    g.fillText(letter, cx, cy - R * 0.38);
-    if (unitLabel) { g.fillStyle = '#333'; g.font = '600 22px "Segoe UI", Arial'; g.fillText(unitLabel, cx, cy - R * 0.12); }
-    // mirror strip
-    g.fillStyle = 'rgba(160,170,180,0.6)'; g.beginPath(); g.arc(cx, cy, R - 70, a0, a1); g.arc(cx, cy, R - 80, a1, a0, true); g.fill();
-  });
-}
-
 /** Paper with optional grid, used as a drawing sheet. Returns { texture, canvas, ctx } so it can be drawn on live. */
 export function liveSheet({ w = 2048, h = 1448, grid = false, bg = '#fbfbf7' } = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -240,17 +210,4 @@ export function smokeSprite() {
       g.fillStyle = grd; g.fillRect(0, 0, w, h);
     }
   }, { key: 'smoke' });
-}
-
-export function textTexture(text, { font = '700 64px "Segoe UI", Arial', color = '#111', bg = null, pad = 16, w, h } = {}) {
-  const c = document.createElement('canvas');
-  const g = c.getContext('2d'); g.font = font;
-  const m = g.measureText(text);
-  c.width = w || Math.ceil(m.width + pad * 2); c.height = h || Math.ceil(parseInt(font.match(/(\d+)px/)[1]) * 1.4 + pad);
-  if (bg) { g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); }
-  g.font = font; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(text, c.width / 2, c.height / 2);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  t.userData = { aspect: c.width / c.height };
-  return t;
 }
