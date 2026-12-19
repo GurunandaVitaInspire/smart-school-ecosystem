@@ -66,7 +66,7 @@ const Music = {
   }
 };
 
-/* ---------- Voice: speaks feedback & explanations (English: browser voice, Telugu: recorded clips) ---------- */
+/* ---------- Voice: speaks feedback & explanations (recorded clips; browser voice for any English line without one) ---------- */
 const Voice = {
   voices: {}, ok: 'speechSynthesis' in window,
   pick() {
@@ -88,16 +88,23 @@ const Voice = {
       .replace(/\s\+\s/g, ' plus ').replace(/=/g, ' equals ').replace(/°/g, ' degrees')
       .replace(/\s+/g, ' ').trim();
   },
-  /* play recorded Tenglish clips one after another */
+  /* play recorded clips (audio/te or audio/en) one after another */
   play(ids) {
-    this.stop(); if (!State.voice || !ids.length) return;
-    const a = this.clip = new Audio(); let i = 0;
-    const next = () => { if (this.clip !== a) return; if (i >= ids.length) return this.stop(); a.src = `audio/te/${ids[i++]}.mp3`; a.play().catch(() => { }); };
-    a.onended = a.onerror = next; // a missing clip is skipped
-    Music.duck(true); next();
+    if (!ids.length) return; // nothing recorded: leave what is playing alone
+    this.stop(); if (!State.voice) return;
+    const dir = State.lang === 'te' ? 'te' : 'en', seq = this.seq = {};
+    const list = ids.map(id => { const a = new Audio(`audio/${dir}/${id}.mp3`); a.preload = 'auto'; return a; }); // all fetched at once: no gap between clips
+    let i = 0;
+    const next = from => {
+      if (this.seq !== seq || from !== this.clip) return; // stopped, or this clip already moved on
+      const a = this.clip = list[i++]; if (!a) return this.stop();
+      a.onended = a.onerror = () => next(a); // a missing clip is skipped
+      a.play().catch(e => e.name === 'NotAllowedError' ? this.stop() : next(a));
+    };
+    Music.duck(true); next(this.clip);
   },
   say(text, { rate = 0.97 } = {}) {
-    if (State.lang === 'te') { const ids = teClips(text); if (ids.length) return this.play(ids); }
+    const ids = teClips(text); if (ids.length) return this.play(ids); // recorded clips first; the browser voice only reads lines nobody recorded
     if (!this.ok || !State.voice || !text) return;
     try {
       speechSynthesis.cancel();
@@ -109,7 +116,7 @@ const Voice = {
       setTimeout(() => speechSynthesis.speak(u), 60);
     } catch (e) { }
   },
-  stop() { if (this.clip) { this.clip.pause(); this.clip = null; } if (this.ok) { try { speechSynthesis.cancel(); } catch (e) { } } Music.duck(false); }
+  stop() { this.seq = null; if (this.clip) { this.clip.pause(); this.clip = null; } if (this.ok) { try { speechSynthesis.cancel(); } catch (e) { } } Music.duck(false); }
 };
 if (Voice.ok) { Voice.pick(); speechSynthesis.onvoiceschanged = () => Voice.pick(); }
 

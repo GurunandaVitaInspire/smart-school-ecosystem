@@ -18,7 +18,7 @@ Then visit http://localhost:5178.
 
 - 15 games covering Integers, Fractions, Linear Equations, Real Numbers, Polynomials, Pairs of Linear Equations, Quadratics, AP, Coordinate Geometry, Triangles, Trigonometry, Areas of Circles, Surface Areas & Volumes, Statistics and Probability
 - Mistake Notebook and Formula Wall for revision
-- Background music, sound effects and voice explanations, each with its own on/off button (music, effects and the English voice are generated in the browser; Telugu uses recorded Tenglish clips in audio/te)
+- Background music, sound effects and voice explanations, each with its own on/off button (music and effects are generated in the browser; the voice uses recorded clips: English in audio/en, Tenglish in audio/te)
 - English / Telugu interface switch
 - Progress, XP and stars saved in the browser
 
@@ -31,7 +31,8 @@ css/motion.css     palette refresh and animation layer
 js/core.js         helpers, state, sound, mascot, level engine
 js/i18n.js         English and Telugu text
 js/audio.js        background music and voice
-js/voice-te.js     which Tenglish clip speaks which English line
+js/voice-te.js     which recorded clip speaks which English line
+audio/en/*.mp3     English clips (text and times: audio/english-map.txt and audio/english-timestamps.txt in the maths repo)
 audio/te/*.mp3     Tenglish clips (text and times: audio/tenglish-timestamps.txt in the maths repo)
 js/games/*.js      the games
 js/app.js          screens and router

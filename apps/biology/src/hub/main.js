@@ -6,7 +6,7 @@ import { sfx, soundOn, setSound } from '../shared/sound.js';
 import { xpChip, getProgress, BADGES, showBadges } from '../shared/xp.js';
 import { toast, reduceMotion } from '../shared/fx.js';
 import { registerSW, saveOffline, isOfflineSaved, markOfflineSaved, warmCache, prefetchModels, prefetchPage } from '../shared/pwa.js';
-import { icon, palm, bird, hut, studentShape, paperGrain, sunReveal, sunOpen } from '../shared/ink.js';
+import { icon, fillIcons, palm, bird, hut, studentShape, paperGrain, sunReveal, sunOpen } from '../shared/ink.js';
 
 registerSW();
 warmCache();
@@ -69,7 +69,6 @@ const t = makeT({
 });
 
 const $ = (s) => document.querySelector(s);
-const fillIcons = (root = document) => root.querySelectorAll('[data-ico]').forEach((el) => (el.innerHTML = icon(el.dataset.ico)));
 $('#topActions').prepend(xpChip());
 
 /* =================== The poster illustration =================== */
@@ -338,7 +337,7 @@ $('#soundBtn').onclick = () => {
 $('#offlineBtn').onclick = async () => {
   const label = $('#offlineBtn span:last-child');
   try {
-    await saveOffline((d, n) => (label.textContent = t('saving', { p: Math.round((d / n) * 100) })));
+    await saveOffline((d, n) => (label.textContent = t('saving', { p: Math.round((d / n) * 100) })), lang);
     markOfflineSaved();
     label.textContent = t('savedBtn');
     toast(t('saved'), { kind: 'good', ms: 3500 });

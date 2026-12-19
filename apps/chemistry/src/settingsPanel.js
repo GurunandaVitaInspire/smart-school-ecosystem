@@ -24,7 +24,7 @@ export function openSettings() {
 
     <section class="set-sec">
       <h3>${icon('listen')} ${t('Voice')}</h3>
-      <p class="hint">${t('Telugu plays a recorded voice. English uses the voice of this device.')}</p>
+      <p class="hint">${t('English and Telugu play a recorded voice.')}</p>
       <button class="mbtn small" data-a="test">${icon('play')} ${t('Test the voice')}</button>
     </section>
 
@@ -39,7 +39,7 @@ export function openSettings() {
       const k = segBtn.parentElement.dataset.k, v = segBtn.dataset.v;
       segBtn.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === segBtn));
       audio.tap();
-      if (k === 'lang') { setLang(v); close(); setTimeout(openSettings, 300); return; }
+      if (k === 'lang') { setLang(v).then(() => { close(); setTimeout(openSettings, 300); }); return; }
       saveSettings({ [k]: v });
       return;
     }

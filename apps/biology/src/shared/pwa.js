@@ -6,7 +6,7 @@ export function registerSW() {
   });
 }
 
-export async function saveOffline(onProgress) {
+export async function saveOffline(onProgress, lang) {
   if (!('serviceWorker' in navigator)) throw new Error('unsupported');
   const reg = await navigator.serviceWorker.ready;
   const sw = reg.active;
@@ -18,7 +18,17 @@ export async function saveOffline(onProgress) {
       else if (e.data.finished) resolve();
       else onProgress && onProgress(e.data.done, e.data.total);
     };
-    sw.postMessage('precache', [ch.port2]);
+    sw.postMessage({ type: 'precache', lang }, [ch.port2]);
+    // a helper from before this version only understands the plain word: ask again that way if it stays silent
+    let heard = false;
+    const on = ch.port1.onmessage;
+    ch.port1.onmessage = (e) => ((heard = true), on(e));
+    setTimeout(() => {
+      if (heard) return;
+      const ch2 = new MessageChannel();
+      ch2.port1.onmessage = on;
+      sw.postMessage('precache', [ch2.port2]);
+    }, 5000);
   });
 }
 

@@ -1,10 +1,17 @@
 'use strict';
-/* ============ Tenglish voice: which recorded clip (audio/te/<id>.mp3) says which English line ============
+/* ============ Recorded voice: which clip (audio/te/<id>.mp3 for Telugu, audio/en/<id>.mp3 for English) says which English line ============
    Game text holds random numbers, so each line is recognised by a fixed phrase in it.
-   If you reword an English explanation, update its phrase here. All lines: audio/tenglish-map.txt in the maths repo */
+   If you reword an English explanation, update its phrase here. All lines: audio/tenglish-map.txt, audio/english-map.txt in the maths repo */
+/* spoken around a wrong answer (why, why_2.., next_1..) */
+const WHY = ["Let's see why.", 'Not quite. Let’s look at it together.', 'Almost there. Here’s what happened.', 'Good try! Let’s find the slip.', 'Hmm, that’s not it. Let me show you.'];
+const NEXT = ['Now you know the trick. Let’s try the next one.', 'Remember this, and the next round will be easy.', 'Mistakes help us learn. You’ve got this!'];
+/* how many of each variant are recorded per language: good_N praise, WHY openers, NEXT closers, <game>.right_N */
+const VARIANTS = { te: { good: 5, why: 1, next: 0, right: 0 }, en: { good: 8, why: 5, next: 3, right: 2 } };
+const escRe = s => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 const TE_CLIPS = [
-  ['voice_on', /^Voice explanations are on/], ['good_1', /^Brilliant!/], ['good_2', /^Nailed it!/], ['good_3', /^Great thinking!/], ['good_4', /^Spot on!/], ['good_5', /^Excellent!/],
-  ['why', /^Let's see why/], ['result_0', /^Keep going, every/], ['result_1', /^Good start!/], ['result_2', /^Great run!/], ['result_3', /^Perfect trail!/],
+  ['voice_on', /^Voice explanations are on/],
+  ...WHY.map((s, i) => [i ? `why_${i + 1}` : 'why', escRe(s)]), ...NEXT.map((s, i) => [`next_${i + 1}`, escRe(s)]),
+  ['result_0', /^Keep going, every/], ['result_1', /^Good start!/], ['result_2', /^Great run!/], ['result_3', /^Perfect trail!/],
   [m => `score_${m[1]}`, /You scored (\d+) out of/],
 
   ['frog.wrong', /but the frog landed on/], ['frog.add_pos', /"\+ [^"]*" means \d+ hops? right/], ['frog.add_neg', /"\+ [^"]*" means \d+ hops? left/],
@@ -48,7 +55,8 @@ const TE_CLIPS = [
   ['tangent.coach_ruler', /Turn the ruler/], ['tangent.coach_corners', /Tap the two corners/], ['tangent.both_90', /Both 90°/], ['tangent.found', /Tangent found/]
 ];
 
-/* clips for an English line, in the order it says them */
+/* clips for an English line, in the order it says them. A clip stands for its whole line: it says the idea in general
+   words because one recording cannot say the round's random numbers, which stay on screen. */
 function teClips(text) {
   const s = stripTags(text), hits = [];
   for (const [id, re] of TE_CLIPS) { const m = s.match(re); if (m) hits.push([m.index, typeof id === 'string' ? id : id(m)]); }

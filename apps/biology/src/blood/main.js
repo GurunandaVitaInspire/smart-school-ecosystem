@@ -14,7 +14,7 @@ import {
 } from './logic.js';
 import { createStream, createLab } from './three-cells.js';
 import { playIntro, dropWipe } from './intro.js';
-import { icon, face, PATIENTS, paperGrain, sunOpen } from '../shared/ink.js';
+import { icon, fillIcons, face, PATIENTS, paperGrain, sunOpen } from '../shared/ink.js';
 
 registerSW();
 warmCache();
@@ -41,7 +41,7 @@ const langHooks = [];
 function applyLang() {
   applyI18n(document, t);
   $('#langBtn').textContent = lang === 'en' ? 'తెలుగు' : 'English';
-  document.querySelectorAll('[data-ico]').forEach((el) => (el.innerHTML = icon(el.dataset.ico)));
+  fillIcons();
   document.title = t('appTitle') + ' – ZPHS Gurajanapalli';
   paintHeroTitle();
   voiceBtn.repaint();
@@ -146,6 +146,7 @@ function show(v, animate = true) {
   if (!VIEWS.includes(v)) v = 'home';
   if (v === current) return;
   const swap = () => {
+    if (current === 'quiz') clearInterval(quiz.tick); // a hidden question must not time out and speak
     current = v;
     trackView(v);
     VIEWS.forEach((x) => $('#v-' + x).classList.toggle('on', x === v));
@@ -259,7 +260,7 @@ $('#mixDonors').addEventListener('click', (e) => {
     say(fb.textContent);
     fb.insertAdjacentHTML('beforeend', listenBtn());
     narrate(explainTransfusion(donor, labType, bad), lang);
-    if (!bad) burst(innerWidth / 2, innerHeight / 2, { emoji: ['💚', '✨'], n: 10 });
+    if (!bad) burst(innerWidth / 2, innerHeight / 2, { n: 10 });
     if (markSeen('pours', donor + '>' + labType) === 3) unlock('bloodLab');
     addXP(2);
   }, bad ? 2300 : 1400);
@@ -712,7 +713,7 @@ function giveBag(tp, timedOut = false) {
   if (!game.ok) $('#patient').classList.add('shake');
   else {
     const r = $('#patient').getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + 60, { emoji: ['💚', '❤️', '✨'], n: 14, spread: 120 });
+    burst(r.left + r.width / 2, r.top + 60, { n: 14, spread: 120 });
   }
 }
 langHooks.push(renderGame);
@@ -973,7 +974,7 @@ function renderQuiz() {
       addXP(gain);
       sfx('good');
       const r = b.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + r.height / 2, { emoji: ['⭐', '✨', '🩸'], n: 12 });
+      burst(r.left + r.width / 2, r.top + r.height / 2, { n: 12 });
     } else {
       quiz.streak = 0;
       sfx('bad');
@@ -1038,6 +1039,8 @@ function growIndia() {
   if (!reduceMotion) gsap.from('.fcard', { rotateY: -90, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'back.out(1.4)', delay: 0.3 });
 }
 enterHooks.india = growIndia;
+// coming back to an unanswered question restarts its countdown
+enterHooks.quiz = () => quiz.stage === 'q' && quiz.chosen === null && nextQ();
 langHooks.push(renderIndia);
 renderIndia();
 

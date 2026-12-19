@@ -1,20 +1,19 @@
 import './index.css';
 import './style.css';
-import { audio } from './audio.js';
+import { audio, line } from './audio.js';
 import { initFx, rain, fireworks, banner } from './fx.js';
 import { plateImages } from './three/plates.js';
 import { h, F, shuffle, initTilt, soundButtons, stars, toast } from './ui.js';
 import { icon } from './icons.js';
 import { initTheme } from './theme.js';
-import { t, getLang } from './i18n.js';
+import { t, getLang, loadLang } from './i18n.js';
 import { openSettings } from './settingsPanel.js';
 import { narrate, narrateAll, hush, sayOption, isSpeaking } from './narrate.js';
 import { GAMES, LAB, GAME1, GAME3, GAME4, GAME5, LATIN_BOARDS } from './data/questions.js';
 import { LESSONS, HOW, MODES } from './data/lessons.js';
 import { explainAll, questionText, optionNote, noteClip } from './data/notes.js';
 import { progress, saveResult, totalXp, totalStars, starsFor } from './state.js';
-import { startTour, tourDone, tourRunning } from './tour/tour.js';
-import { HOME_TOUR } from './tour/steps.js';
+import { HOME_TOUR, tourDone } from './tour/steps.js';
 
 const app = document.getElementById('app');
 // games and the 3D library load only when a game opens (started as soon as its intro shows)
@@ -45,6 +44,11 @@ function go(build) {
 document.addEventListener('langchange', () => { document.querySelectorAll('.modal-back:not(.settings-back)').forEach(m => m.remove()); if (builder) go(builder); });
 document.addEventListener('opensettings', () => openSettings());
 document.addEventListener('speechnote', e => toast(t(e.detail)));
+
+// the tour, with its animation library (gsap), loads only when it starts
+let tour = null;
+const startTour = steps => import('./tour/tour.js').then(m => (tour = m).startTour(steps));
+const tourRunning = () => !!tour?.tourRunning();
 
 const QUIZ = { elements: GAME1, ions: GAME3, laws: GAME5 };
 const brand = () => `<div class="brand">
@@ -322,9 +326,9 @@ function reviewScreen(g, answers, st, quick) {
       // a wrong number typed on the keypad has no recording, so Telugu leaves this line out (it is on the card)
       { text: t('You chose {x}.', { x: chose }), clips: pad && !a.correct ? [] : ['review:chose', pad ? `ans:${ansText(a)}` : `opt:${a.choice}`] },
     ];
-    if (a.correct) lines.push({ text: `${t('That is correct.')} ${t(a.item.w)}`, clips: ['review:yes', why] });
+    if (a.correct) lines.push(line('right'), { text: t(a.item.w), clips: [why] });
     else {
-      lines.push({ text: t('That is not correct. The right answer is {a}.', { a: pad ? ansText(a) : sayOption(t(a.item.a)) }), clips: ['review:no', pad ? `ans:${ansText(a)}` : `opt:${a.item.a}`] });
+      lines.push(line('wrong'), { text: t('The right answer is {a}.', { a: pad ? ansText(a) : sayOption(t(a.item.a)) }), clips: ['review:no', pad ? `ans:${ansText(a)}` : `opt:${a.item.a}`] });
       if (!pad) lines.push({ text: optionNote(a.item, a.choice), clips: [noteClip(a.item, a.choice)] });
       lines.push({ text: t(a.item.w), clips: [why] });
     }
@@ -420,9 +424,11 @@ document.addEventListener('keydown', unlock, { once: true, capture: true });
 document.addEventListener('visibilitychange', () => (document.hidden ? audio.pause() : audio.resume()));
 
 // Direct links for teachers: /#elements, /#latin, /#ions, /#cross, /#laws, /#lab
-const hash = location.hash.slice(1);
-const direct = GAMES.find(g => g.id === hash);
-if (direct) { go(homeScreen); setTimeout(() => intro(direct), 250); }
-else if (hash === 'lab') go3d(labScreen);
-else go(homeScreen);
-void getLang;
+// (a Telugu visitor first loads the Telugu text; if it can't load, the page opens in English rather than staying blank)
+loadLang(getLang()).catch(() => {}).then(() => {
+  const hash = location.hash.slice(1);
+  const direct = GAMES.find(g => g.id === hash);
+  if (direct) { go(homeScreen); setTimeout(() => intro(direct), 250); }
+  else if (hash === 'lab') go3d(labScreen);
+  else go(homeScreen);
+});

@@ -211,7 +211,7 @@ function showSheet({ ok, title, html, btn = 'Next ➜', onNext, speech }) {
   const s = h(`<div class="sheet torn ${ok ? 'good' : 'oops'}"><div class="row">
       <div>${bulbo(ok ? 'wow' : 'think', 90)}</div>
       <div style="flex:1"><h2>${title}</h2><div class="body">${html}${!ok && t('en_note') ? `<p class="en-note">${t('en_note')}</p>` : ''}</div></div></div>
-      <div class="actions">${speech && Voice.ok ? `<button class="btn small ghost replay">${t('fb_replay')}</button>` : ''}<button class="btn ${ok ? 'green' : 'primary'} big go">${btn}</button></div></div>`);
+      <div class="actions">${speech ? `<button class="btn small ghost replay">${t('fb_replay')}</button>` : ''}<button class="btn ${ok ? 'green' : 'primary'} big go">${btn}</button></div></div>`);
   tornClip(s, { top: true, bottom: false, amp: 12 });
   wrap.appendChild(s); requestAnimationFrame(() => wrap.classList.add('show'));
   $('.bulbo', s).classList.add('bounce');
@@ -243,7 +243,7 @@ function playLevel(g, root) {
     const api = {
       round: sess.round,
       stage: $('.stage', body), controls: $('.controls', body), promptEl: $('.prompt', body),
-      say(t) { typeInto($('.bubble', body), t); if (State.lang !== 'te') return; const ids = teClips(t); intro ? intro.push(...ids) : Voice.play(ids); },
+      say(t) { typeInto($('.bubble', body), t); const ids = teClips(t); intro ? intro.push(...ids) : Voice.play(ids); },
       prompt(t) { $('.prompt', body).innerHTML = `<span class="q">${t}</span>`; },
       hint(t, ms = 4200) { const old = $('.inline-hint', api.stage); old && old.remove(); const n = h(`<div class="inline-hint">💡 ${t}</div>`); api.stage.appendChild(n); setTimeout(() => n.remove(), ms); },
       /* a slip inside the round: logged to notebook, round no longer "perfect" */
@@ -264,26 +264,26 @@ function playLevel(g, root) {
         if (!ok) logMistake(g, question, wrong, explain, sess);
         if (ok) { Sound.good(); if (!flawed) Confetti.burst(70); } else Sound.bad();
         State.xp += pts; save(); const xp = $('#xp'); xp.classList.add('bump'); setTimeout(() => xp.classList.remove('bump'), 300);
-        const speech = ok ? R.pick(['Brilliant!', 'Nailed it!', 'Great thinking!', 'Spot on!', 'Excellent!']) : `Let's see why. ${wrong} ${explain}`;
+        const v = VARIANTS[State.lang] || VARIANTS.en;
+        const speech = ok ? null : [R.pick(WHY.slice(0, v.why)), wrong, explain, v.next ? R.pick(NEXT.slice(0, v.next)) : ''].join(' ').trim();
+        const cheer = ok ? [`good_${R.int(1, v.good)}`, ...(v.right && Math.random() < .6 ? [`${g.id}.right_${R.int(1, v.right)}`] : [])] : null;
         setTimeout(() => {
           showSheet({
-            ok, speech: ok ? null : speech,
+            ok, speech,
             title: title || R.pick(ok ? t('fb_good') : t('fb_bad')),
             html: (ok ? '' : (wrong ? `<div class="whybox">❌ ${wrong}</div>` : '')) + `<div class="${ok ? 'rightbox' : 'explain'}">${explain}</div>` + `<p>${ok && flawed ? t('fb_half') : ok ? t('fb_full') : t('fb_saved')}</p>`,
             btn: sess.round + 1 < ROUNDS ? t('fb_next') : t('fb_score'),
             onNext: () => { sess.round++; sess.round < ROUNDS ? startRound() : results(); }
           });
-          Voice.say(speech, { rate: ok ? 1.05 : .95 });
+          ok ? Voice.play(cheer) : Voice.say(speech, { rate: .95 });
         }, ok ? 650 : 900);
       }
     };
     const coach = g.coach ? g.coach(sess.round) : 'Let’s go!';
     api.say(State.lang === 'te' && g.te?.coach ? g.te.coach : coach);
     g.round(api, sess.round);
-    if (State.lang === 'te') {
-      const lines = [...new Set([...(coach === sess.coach ? [] : teClips(coach)), ...intro])];
-      sess.coach = coach; if (lines.length) Voice.play(lines);
-    }
+    const cids = teClips(coach), lines = [...new Set([...cids, ...intro])].filter(i => coach !== sess.coach || !cids.includes(i)); // the same coach tip is not repeated round after round
+    sess.coach = coach; if (lines.length) Voice.play(lines);
     intro = null;
     stagger([$('.coach', body), $('.prompt', body), api.stage, api.controls], 90);
   }

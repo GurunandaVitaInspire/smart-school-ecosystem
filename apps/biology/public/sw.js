@@ -13,12 +13,15 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-/** Save files listed in precache.json. shellOnly skips the big 3D models and voice clips. */
-async function precacheAll(port, shellOnly = false) {
+/** Save files listed in precache.json. shellOnly skips the big 3D models and voice clips;
+ *  lang saves only that language's voice clips (the other folder is fetched when first played). */
+async function precacheAll(port, shellOnly = false, lang) {
   try {
     const res = await fetch(BASE + 'precache.json', { cache: 'no-store' });
     let { urls } = await res.json();
     if (shellOnly) urls = urls.filter((u) => !/^(models|voice)\//.test(u.slice(BASE.length)));
+    else if (lang) urls = urls.filter((u) => !u.startsWith(BASE + 'voice/') || u.startsWith(`${BASE}voice/${lang}/`));
+    port && port.postMessage({ done: 0, total: urls.length }); // answer at once, so the page knows this helper heard it
     const cache = await caches.open(CACHE);
     let done = 0;
     for (const u of urls) {
@@ -38,7 +41,7 @@ async function precacheAll(port, shellOnly = false) {
 }
 
 self.addEventListener('message', (e) => {
-  if (e.data === 'precache') precacheAll(e.ports && e.ports[0]);
+  if (e.data === 'precache' || e.data?.type === 'precache') precacheAll(e.ports && e.ports[0], false, e.data?.lang);
   else if (e.data === 'precache-shell') e.waitUntil ? e.waitUntil(precacheAll(null, true)) : precacheAll(null, true);
 });
 
@@ -70,27 +73,23 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Files (scripts, styles, fonts, 3D models): use the saved copy first.
-  // Names in assets/ change with their content; the rest (voice, models) keep theirs, so the saved copy is renewed for next time.
-  const renew = async () => {
-    const r = await fetch(url.pathname);
-    if (r.status === 200) await (await caches.open(CACHE)).put(url.pathname, r);
+  // Files: use the saved copy first. assets/ names change with their content, so a saved copy is
+  // always right; other files (voice clips, 3D models, pictures) keep their name when re-made,
+  // so they are also refreshed quietly in the background for next time.
+  const save = (r) => {
+    if (r.ok && (r.type === 'basic' || r.type === 'default')) {
+      const copy = r.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy));
+    }
+    return r;
   };
   e.respondWith(
-    caches.match(req, { ignoreSearch: true, ignoreVary: true }).then(
-      (hit) => {
-        if (hit && !url.pathname.startsWith(BASE + 'assets/')) e.waitUntil(renew().catch(() => {}));
-        return (
-          hit ||
-          fetch(req).then((r) => {
-            if (r.ok && (r.type === 'basic' || r.type === 'default')) {
-              const copy = r.clone();
-              caches.open(CACHE).then((c) => c.put(req, copy));
-            }
-            return r;
-          })
-        );
-      }
-    )
+    caches.match(req, { ignoreSearch: true, ignoreVary: true }).then((hit) => {
+      if (!hit) return fetch(req).then(save);
+      // only re-save when the server's version tag changed, so unchanged models are not rewritten every visit
+      if (!url.pathname.startsWith(BASE + 'assets/'))
+        e.waitUntil(fetch(req).then((r) => (r.headers.get('etag') !== hit.headers.get('etag') ? save(r) : r)).catch(() => {}));
+      return hit;
+    })
   );
 });

@@ -1,8 +1,9 @@
 // Speech for every line in the app, in English or Telugu.
-// Telugu plays recorded clips (public/voice/te), English is spoken by the device's own voice. No server, no keys.
+// Both play recorded clips (public/voice/en and public/voice/te); a line with no recording is spoken by the device's own voice. No server, no keys.
 import { settings } from './settings.js';
-import { getLang } from './i18n.js';
-import TE_CLIPS from './i18n/te-voice.json'; // what is said → numbers of the recorded clips
+import { getLang, teClips } from './i18n.js';
+import EN_CLIPS from './i18n/en-voice.json'; // what is said → numbers of the recorded clips
+const clipMap = lang => (lang === 'en' ? EN_CLIPS : lang === 'te' ? teClips() : null);
 
 let enabled = true;
 export const setVoiceEnabled = on => { enabled = on; if (!on) stop(); };
@@ -72,14 +73,32 @@ export function speakable(text, lang = getLang()) {
     .trim();
 }
 
-/* ---------- recorded Telugu ---------- */
-/** The recorded clips for a line, or null when it has to be spoken by the device. */
-const recorded = (clips, lang) => (clips && lang === 'te' ? clips.flatMap(k => TE_CLIPS[k] || []) : null);
+/* ---------- recorded voice ---------- */
+/** The recorded clips for a line ({ lang, n }), or null when it has to be spoken by the device. */
+function recorded(clips, lang) {
+  const map = clipMap(lang);
+  if (!clips || !map) return null;
+  const nums = clips.map(k => map[k]);
+  // English can always be spoken by the device, so a line missing any recording is said whole by the device voice
+  // (Telugu leaves the missing part out: most devices have no Telugu voice)
+  if (lang === 'en' && (!nums.length || nums.includes(undefined))) return null;
+  return nums.flatMap((x = []) => x.map(n => ({ lang, n })));
+}
+// a clip asked for again shares the same download
+const loading = new Map();
 // fetched whole, not streamed: the offline worker saves only whole files
-const clipBlob = async n => {
-  const r = await fetch(`${import.meta.env.BASE_URL}voice/te/${n}.mp3`);
-  if (!r.ok) throw new Error(`voice clip ${n}: ${r.status}`);
-  return r.blob();
+const clipBlob = ({ lang, n }) => {
+  const key = `${lang}/${n}`;
+  if (loading.has(key)) return loading.get(key);
+  const p = fetch(`${import.meta.env.BASE_URL}voice/${key}.mp3`).then(r => {
+    if (!r.ok) throw new Error(`voice clip ${key}: ${r.status}`);
+    return r.blob();
+  });
+  // keep the last 60 clips (about 2 MB): cheers and answer clips repeat within a game, so they are not downloaded again
+  loading.set(key, p);
+  if (loading.size > 60) loading.delete(loading.keys().next().value);
+  p.catch(() => loading.delete(key)); // a failed clip is tried again next time
+  return p;
 };
 async function playClips(nums, my) {
   const blobs = nums.map(clipBlob);
@@ -156,10 +175,11 @@ export async function say(text, { lang = getLang(), onend, clips } = {}) {
 export async function sequence(lines, { onitem, lang = getLang() } = {}) {
   stop();
   const my = token;
-  prefetch(lines, lang, my);
   for (let i = 0; i < lines.length; i++) {
     if (my !== token) return false;
     onitem?.(i);
+    // only the next two lines: a long list (the test review) must not queue hundreds of downloads ahead of the first line
+    prefetch(lines.slice(i + 1, i + 3), lang);
     // say() bumps the token, so carry ours forward
     const ok = await sayKeep(lines[i], lang, my);
     if (!ok && my !== token) return false;
@@ -181,11 +201,8 @@ async function sayKeep({ text, clips }, lang, my) {
 }
 
 /** Fetch clips ahead of time so the next lines start without a pause (the browser or offline worker keeps them). */
-async function prefetch(lines, lang, my) {
+function prefetch(lines, lang) {
   if (!enabled) return;
-  for (const { clips } of lines) {
-    const nums = recorded(clips, lang);
-    if (my !== token || !nums) return;
-    try { await Promise.all(nums.map(clipBlob)); } catch { return; }
-  }
+  // recorded clips are small static files: ask for all of them at once
+  for (const { clips } of lines) recorded(clips, lang)?.forEach(n => clipBlob(n).catch(() => {}));
 }

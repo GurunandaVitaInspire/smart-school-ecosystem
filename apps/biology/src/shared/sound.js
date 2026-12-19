@@ -116,7 +116,7 @@ export const stopSpeak = () => {
 };
 
 /* ---------------- Spoken explanations ---------------- */
-// Telugu explanations play recorded clips from /voice/te/. English, and any clip that fails to load,
+// Explanations play recorded clips from /voice/<lang>/ (Telugu and English). Any clip that fails to load
 // is read with the device's own voice. If the device has no Telugu voice, the English version is read
 // instead and a one-time notice is sent.
 let clipRun = 0; // goes up whenever playback is stopped or replaced
@@ -128,19 +128,28 @@ function stopClips() {
   clipSrcs.forEach((s) => s.stop());
   clipSrcs = [];
 }
-export const clipUrl = (key) => `${import.meta.env.BASE_URL}voice/te/${key.replace('+', '-pos').replace('−', '-neg')}.mp3`;
-async function playClips(keys, onFail) {
+export const clipUrl = (key, l) => `${import.meta.env.BASE_URL}voice/${l}/${key.replace('+', '-pos').replace('−', '-neg')}.mp3`;
+// Decoded clips are big (about 3 MB per 15 s), so only the last few are kept, for "Listen again".
+const decoded = new Map();
+function loadClip(a, url) {
+  let p = decoded.get(url);
+  if (p) decoded.delete(url); // re-insert below so the most recent stays at the end
+  else
+    p = fetch(url).then((r) => {
+      if (!r.ok) throw new Error('missing clip ' + url);
+      return r.arrayBuffer().then((b) => a.decodeAudioData(b));
+    });
+  decoded.set(url, p);
+  p.catch(() => decoded.delete(url));
+  if (decoded.size > 8) decoded.delete(decoded.keys().next().value);
+  return p;
+}
+async function playClips(keys, l, onFail) {
   const run = ++clipRun;
   clipBusy = true;
   try {
     const a = ac();
-    const bufs = await Promise.all(
-      keys.map(async (k) => {
-        const r = await fetch(clipUrl(k));
-        if (!r.ok) throw new Error('missing clip ' + k);
-        return a.decodeAudioData(await r.arrayBuffer());
-      })
-    );
+    const bufs = await Promise.all(keys.map((k) => loadClip(a, clipUrl(k, l))));
     if (run !== clipRun) return;
     let at = a.currentTime + 0.03;
     clipSrcs = bufs.map((b) => {
@@ -199,8 +208,8 @@ export function narrate(text, l, { force = false } = {}) {
   last = { text, l };
   if ((!voiceOn || !on) && !force) return false;
   stopSpeak();
-  if (l === 'te' && text.clips) {
-    playClips(text.clips, () => readAloud(text, l));
+  if (text.clips) {
+    playClips(text.clips, l, () => readAloud(text, l));
     return true;
   }
   return readAloud(text, l);

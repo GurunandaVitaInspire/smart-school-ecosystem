@@ -204,7 +204,7 @@ function openDeck(games, i, deckEl, decks) {
   fig.addEventListener('pointerdown', e => { clearTimeout(auto); dr = { x: e.clientX, a: angle }; fig.setPointerCapture(e.pointerId); spin.style.transition = 'none'; });
   fig.addEventListener('pointermove', e => { if (!dr) return; setAngle(dr.a + (e.clientX - dr.x) * .6, false); });
   fig.addEventListener('pointerup', () => { if (!dr) return; dr = null; const f = ((angle % 360) + 360) % 360; turnTo(f > 90 && f < 270 ? 'grip' : 'art'); });
-  State.lang === 'te' ? Voice.play([`${g.id}.title`, `${g.id}.big`]) : Voice.say(`${g.title}. ${g.learn.big}.`);
+  Voice.play([`${g.id}.title`, `${g.id}.big`]);
 
   /* close: fly back onto the hook */
   let closing = false;

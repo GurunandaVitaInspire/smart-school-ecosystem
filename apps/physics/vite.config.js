@@ -38,7 +38,7 @@ function swPrecache() {
       const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
       // relative to sw.js, so the app works at / or under a sub-path like /physics/
       const files = walk(outDir).map((f) => path.relative(outDir, f).split(path.sep).join('/'))
-        .filter((f) => !/^(sw\.js|index\.html|vercel\.json)$/.test(f) && !f.endsWith('.map') && !f.startsWith('te/')); // Telugu clips: fetched only by those who pick Telugu
+        .filter((f) => !/^(sw\.js|index\.html|vercel\.json)$/.test(f) && !f.endsWith('.map') && !/^(en|te)\//.test(f)); // voice clips: audio.js keeps the chosen language's clips in its own cache
       // app code first (needed to open a lab), pictures after
       files.sort((a, b) => (a.startsWith('assets/') ? 0 : 1) - (b.startsWith('assets/') ? 0 : 1));
       const version = crypto.createHash('sha1').update(files.join('|')).digest('hex').slice(0, 10);

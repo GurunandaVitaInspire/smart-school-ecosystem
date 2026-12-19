@@ -100,11 +100,14 @@ function QuizGame({ map }: { map: MapDefinition }) {
   }, [finished]);
 
   useEffect(() => {
-    if (q) say(`quiz.${unit}`);
-  }, [q, unit]);
+    if (q) say(index === 0 && 'quiz.how', `quiz.${unit}`);
+  }, [q, unit, index]);
 
   // the neighbour named in the second hint: one that is not among the options, if there is one
-  const near = (q?.region.neighbors ?? []).map((id) => map.data.regions.find((r) => r.id === id)).filter((r): r is Region => !!r);
+  const near = useMemo(
+    () => (q?.region.neighbors ?? []).map((id) => map.data.regions.find((r) => r.id === id)).filter((r): r is Region => !!r),
+    [q, map],
+  );
   const hintRegion = near.find((r) => !q.options.includes(r)) ?? near[0];
   // border lines were recorded for states only; for a country the voice repeats its continent
   const bordersRecorded = unit === 'state';
@@ -128,7 +131,7 @@ function QuizGame({ map }: { map: MapDefinition }) {
     setResults((r) => [...r, { region: q.region, tries, score, points: score + bonus }]);
     const at = frame.toRoot(q.region.cx, q.region.cy);
     const [eureka, eurekaVoice] = shuffle(EUREKA)[0];
-    say(tries === 1 && eurekaVoice, `quiz.try.${Math.min(tries, 3)}`, whereVoice(map, q.region), near.length > 0 && bordersRecorded && `state.near.${q.region.id}`);
+    say(tries === 1 && eurekaVoice, `quiz.try.${Math.min(tries, 3)}`, bonus > 0 && 'streak', whereVoice(map, q.region), near.length > 0 && bordersRecorded && `state.near.${q.region.id}`);
     if (tries === 1) {
       playSfx('perfect');
       if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});

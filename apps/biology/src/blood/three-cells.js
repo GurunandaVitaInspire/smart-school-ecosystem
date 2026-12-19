@@ -61,25 +61,6 @@ export function createStream(canvas) {
   glow.position.set(-3, -2, 4);
   scene.add(glow);
 
-  // vessel wall (seen from inside)
-  const wallMat = new THREE.ShaderMaterial({
-    side: THREE.BackSide,
-    transparent: true,
-    depthWrite: false,
-    uniforms: { uTime: { value: 0 }, uFlow: { value: 0 } },
-    vertexShader: `varying vec2 vUv; varying vec3 vP; void main(){ vUv=uv; vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader: `uniform float uTime; uniform float uFlow; varying vec2 vUv; varying vec3 vP;
-      void main(){
-        float bands = sin(vUv.y*60.0 + uFlow*1.5) * 0.5 + 0.5;
-        float vein = smoothstep(0.92, 1.0, sin(vUv.x*40.0 + sin(vUv.y*20.0+uTime*0.3)*2.0));
-        vec3 c = mix(vec3(0.20,0.01,0.04), vec3(0.42,0.04,0.09), bands*0.6) + vec3(0.5,0.08,0.12)*vein*0.5;
-        gl_FragColor = vec4(c, 0.95);
-      }`,
-  });
-  const wall = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 140, 48, 1, true), wallMat);
-  wall.rotation.x = Math.PI / 2;
-  wall.position.z = -50;
-  // (paper world: no vessel wall)
 
   // flowing red cells (one draw call)
   const N = lowPower ? 90 : 170;
@@ -172,15 +153,13 @@ export function createStream(canvas) {
   new ResizeObserver(() => fit(renderer, cam, canvas)).observe(canvas);
   fit(renderer, cam, canvas);
 
-  renderer.setAnimationLoop(() => {
-    if (!active || document.hidden) return;
+  const loop = () => {
+    if (document.hidden) return;
     // when the stream is only a dimmed background, draw every other frame to save battery
     if (rig.lite && frame++ % 2) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
     flowT += dt * rig.speed;
-    wallMat.uniforms.uTime.value = t;
-    wallMat.uniforms.uFlow.value = flowT;
     for (let i = 0; i < N; i++) {
       const d = data[i];
       d.z += dt * rig.speed * d.w;
@@ -217,7 +196,8 @@ export function createStream(canvas) {
     hero.visible = rig.heroZ > -39;
     hero.position.z = rig.heroZ;
     hero.rotation.set(0.9 + Math.sin(t * 0.5) * 0.15, rig.heroRot + t * 0.25, 0);
-    agGroup.children.forEach((m) => {
+    // the hero cell's antigens only need animating while the hero cell is on screen (the intro)
+    if (hero.visible) agGroup.children.forEach((m) => {
       const k = Math.min(1, Math.max(0, (performance.now() - m.userData.born) / 380));
       const b = 1 + 2.70158 * Math.pow(k - 1, 3) + 1.70158 * Math.pow(k - 1, 2);
       m.scale.setScalar(Math.max(0.001, b * 1.3));
@@ -235,14 +215,18 @@ export function createStream(canvas) {
     }
     renderer.toneMappingExposure = rig.exposure;
     renderer.render(scene, cam);
-  });
+  };
+  renderer.setAnimationLoop(loop);
 
   return {
     rig,
     setHeroGroup,
+    // a paused stream stops its loop entirely instead of waking every frame to do nothing
     setActive: (v) => {
+      if (v === active) return;
       active = v;
       if (v) clock.getDelta();
+      renderer.setAnimationLoop(v ? loop : null);
     },
   };
 }
@@ -429,8 +413,8 @@ export function createLab(canvas) {
   const CL = [new THREE.Vector3(-2.2, 0.6, 0.8), new THREE.Vector3(2.3, -0.4, 0.6), new THREE.Vector3(0.2, -1.5, 1.6)];
 
   let lastT = 0;
-  renderer.setAnimationLoop((time) => {
-    if (!active || document.hidden) return void (lastT = 0);
+  const loop = (time) => {
+    if (document.hidden) return void (lastT = 0);
     const dt = Math.min((time - (lastT || time)) / 1000, 0.1);
     lastT = time;
     const k = (rate) => 1 - Math.exp(-rate * dt); // frame-rate independent easing
@@ -487,7 +471,7 @@ export function createLab(canvas) {
       }
     });
     renderer.render(scene, cam);
-  });
+  };
 
   return {
     setType,
@@ -496,6 +480,12 @@ export function createLab(canvas) {
       clearGroup(donorHolder);
       mixState = null;
     },
-    setActive: (v) => (active = v),
+    // the lab starts hidden: its loop only runs while it is on screen
+    setActive: (v) => {
+      if (v === active) return;
+      active = v;
+      lastT = 0;
+      renderer.setAnimationLoop(v ? loop : null);
+    },
   };
 }

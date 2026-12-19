@@ -117,7 +117,7 @@ function viewLevel(id) {
   mountCloth(th, `<h2>${g.icon} ${gt(g, 'topic') || gt(g, 'title')}</h2><p class="cm-game">🎮 ${gt(g, 'title')}</p><p>${t('curtain_p')}</p>`, () => {
     stagger($$('.concept > *', root), 90, 650);
     setTimeout(() => $('.mascot .bulbo', root)?.classList.add('bounce'), 1300);
-    State.lang === 'te' ? Voice.play([`${g.id}.big`, `${g.id}.real`]) : Voice.say(`${g.learn.big}. ${g.learn.real}`);
+    Voice.play([`${g.id}.big`, `${g.id}.real`]);
   });
   const play = () => { Sound.click(); Voice.stop(); playLevel(g, root); };
   $('.go', root).onclick = play; $('.skip', root).onclick = play;

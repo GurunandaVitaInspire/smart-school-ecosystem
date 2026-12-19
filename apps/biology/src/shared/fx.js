@@ -65,7 +65,7 @@ function step() {
   }
 }
 
-/** Little burst of emoji / dots flying out from a point (e.g. a tapped button). */
+/** Little burst of coloured dots flying out from a point (e.g. a tapped button). */
 export function burst(x, y, { colors = ['#f2453d', '#e3a02b', '#3f6b4a', '#2e4a7a'], n = 12, spread = 90 } = {}) {
   if (reduceMotion) return;
   for (let i = 0; i < n; i++) {

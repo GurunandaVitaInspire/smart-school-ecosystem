@@ -2,3 +2,6 @@ node_modules
 dist
 .vercel
 *.log
+
+# full-length English recording (48 MB); clips in public/voice/en are cut from it
+english-audio/source/

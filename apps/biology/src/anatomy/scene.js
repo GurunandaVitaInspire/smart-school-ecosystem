@@ -31,7 +31,10 @@ export async function createScene(canvas, { onProgress, onPick, onHover } = {}) 
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const room = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  room.dispose(); // only the lighting texture is needed; free the helper scene and generator
+  pmrem.dispose();
   scene.add(new THREE.HemisphereLight(0xfff4e2, 0xcdb894, 1.15));
   const key = new THREE.DirectionalLight(0xffffff, 1.6);
   key.position.set(1.5, 3, 2.5);
@@ -333,14 +336,15 @@ export async function createScene(canvas, { onProgress, onPick, onHover } = {}) 
   canvas.addEventListener('pointerleave', () => (hoverQueued = { x: -9999, y: -9999 }));
 
   /* ---------- Screen positions for HTML labels ---------- */
-  const tmp = new THREE.Vector3();
+  // runs several times a frame for labels and pins: canvas size comes from resize(), not a layout read
+  const tmp = new THREE.Vector3(), scratch = new THREE.Vector3(), box = new THREE.Box3();
+  let cw = canvas.clientWidth, ch = canvas.clientHeight;
   function screenOf(worldPos) {
     tmp.copy(worldPos).project(camera);
-    const r = canvas.getBoundingClientRect();
-    return { x: (tmp.x * 0.5 + 0.5) * r.width, y: (-tmp.y * 0.5 + 0.5) * r.height, visible: tmp.z < 1 && tmp.z > -1 };
+    return { x: (tmp.x * 0.5 + 0.5) * cw, y: (-tmp.y * 0.5 + 0.5) * ch, visible: tmp.z < 1 && tmp.z > -1 };
   }
   const labelAnchor = (id) => {
-    const p = organs[id].pivots[0].position.clone();
+    const p = scratch.copy(organs[id].pivots[0].position);
     if (id === 'kidney') p.set(-0.002, 1.02, -0.048);
     return screenOf(p);
   };
@@ -348,17 +352,21 @@ export async function createScene(canvas, { onProgress, onPick, onHover } = {}) 
   const organPoint = (id, nx, ny, nz, twin = 0) => {
     const e = organs[id];
     const pv = e.pivots[twin];
-    return screenOf(pv.localToWorld(new THREE.Vector3(nx * e.size.x, ny * e.size.y, nz * e.size.z)));
+    return screenOf(pv.localToWorld(scratch.set(nx * e.size.x, ny * e.size.y, nz * e.size.z)));
   };
   /** Find the centre of a named sub-part of a model (used for the liver's vessels). */
+  const parts = new Map(); // the mesh search is done once per part, not every frame
   const partPoint = (id, nameStart) => {
-    let found = null;
-    organs[id].pivots[0].traverse((o) => {
-      if (!found && o.isMesh && o.name.toLowerCase().startsWith(nameStart)) found = o;
-    });
-    if (!found) return null;
-    const b = new THREE.Box3().setFromObject(found);
-    return screenOf(b.getCenter(new THREE.Vector3()));
+    const k = id + '/' + nameStart;
+    if (!parts.has(k)) {
+      let found = null;
+      organs[id].pivots[0].traverse((o) => {
+        if (!found && o.isMesh && o.name.toLowerCase().startsWith(nameStart)) found = o;
+      });
+      parts.set(k, found);
+    }
+    const found = parts.get(k);
+    return found ? screenOf(box.setFromObject(found).getCenter(scratch)) : null;
   };
 
   /* ---------- Render loop ---------- */
@@ -370,6 +378,8 @@ export async function createScene(canvas, { onProgress, onPick, onHover } = {}) 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
+    cw = w;
+    ch = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -392,8 +402,8 @@ export async function createScene(canvas, { onProgress, onPick, onHover } = {}) 
     return 1 + (p < 0.14 ? Math.sin((p / 0.14) * Math.PI) * 0.07 : p > 0.26 && p < 0.38 ? Math.sin(((p - 0.26) / 0.12) * Math.PI) * 0.035 : 0);
   }
 
-  renderer.setAnimationLoop(() => {
-    if (!active || document.hidden) return;
+  const frame = () => {
+    if (document.hidden) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
     skin.material.uniforms.uTime.value = t;
@@ -431,7 +441,8 @@ export async function createScene(canvas, { onProgress, onPick, onHover } = {}) 
     controls.update();
     renderer.render(scene, camera);
     frameHooks.forEach((f) => f(t));
-  });
+  };
+  renderer.setAnimationLoop(frame);
 
   return {
     camera,
@@ -447,9 +458,12 @@ export async function createScene(canvas, { onProgress, onPick, onHover } = {}) 
     organPoint,
     partPoint,
     onFrame: (f) => (frameHooks.add(f), () => frameHooks.delete(f)),
+    // a paused scene stops its loop entirely instead of waking every frame to do nothing
     setActive: (v) => {
+      if (v === active) return;
       active = v;
       if (v) clock.getDelta();
+      renderer.setAnimationLoop(v ? frame : null);
     },
     setAutoRotate: (v) => (controls.autoRotate = v),
     setInsets,

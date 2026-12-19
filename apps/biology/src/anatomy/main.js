@@ -4,9 +4,9 @@ import { gsap } from 'gsap';
 import { makeT, applyI18n, toggleLang, onLang, lang, L, both } from '../shared/i18n.js';
 import { sfx, soundOn, setSound, stopSpeak, narrate } from '../shared/sound.js';
 import { xpChip, addXP, unlock, markSeen, getProgress } from '../shared/xp.js';
-import { toast, confetti, reduceMotion } from '../shared/fx.js';
+import { toast, confetti, reduceMotion, lowPower } from '../shared/fx.js';
 import { registerSW, warmCache } from '../shared/pwa.js';
-import { icon, palm, bird, hut, paperGrain, sunReveal, sunOpen } from '../shared/ink.js';
+import { icon, fillIcons, palm, bird, hut, paperGrain, sunReveal, sunOpen } from '../shared/ink.js';
 import { UI, ORGANS, ORDER, PARTS } from './data.js';
 import { openInside } from './inside/index.js';
 import { openQuiz, openPuzzle } from './games.js';
@@ -19,12 +19,15 @@ gsap.ticker.lagSmoothing(0);
 paperGrain();
 const t = makeT(UI);
 const $ = (s) => document.querySelector(s);
-const fillIcons = (root = document) => root.querySelectorAll('[data-ico]').forEach((el) => (el.innerHTML = icon(el.dataset.ico)));
 $('#tbRight').prepend(xpChip());
 const voiceBtn = voiceToggle();
 $('#soundBtn').before(voiceBtn);
 wireListen();
-addEventListener('bio-sound-change', () => paintStatic());
+const paintSound = () => {
+  $('#soundBtn').innerHTML = icon(soundOn() ? 'sound' : 'mute');
+  voiceBtn.repaint();
+};
+addEventListener('bio-sound-change', paintSound);
 
 // arriving from the home page through a sun reveal: open the disc away
 try {
@@ -44,7 +47,8 @@ $('#bgLand').innerHTML = `
   <g class="bgpalm">${palm({ x: 1530, y: 800, h: 400, lean: 0.12, fronds: 10, s: 0.9 })}</g>
   <g class="bgpalm">${palm({ x: 60, y: 800, h: 330, lean: 0.16, fronds: 9, s: 0.8 })}</g>
   <g id="bgBirds">${bird(1200, 160, 0.9)}${bird(1270, 120, 0.6)}${bird(320, 200, 0.7)}</g>`;
-if (!reduceMotion) {
+// the scenery sways forever; skip it on weak phones, where the 3D body needs every frame
+if (!reduceMotion && !lowPower) {
   document.querySelectorAll('#bgLand .palm').forEach((p, i) =>
     gsap.to(p, { rotation: i % 2 ? 1.4 : -1.2, svgOrigin: `${p.dataset.ox} ${p.dataset.oy}`, duration: 3 + i, yoyo: true, repeat: -1, ease: 'sine.inOut' })
   );
@@ -113,10 +117,9 @@ let lands = null;
 function paintStatic() {
   applyI18n(document, t);
   $('#langBtn').textContent = lang === 'te' ? 'English' : 'తెలుగు';
-  $('#soundBtn').innerHTML = icon(soundOn() ? 'sound' : 'mute');
   document.title = t('title') + ' – ZPHS Gurajanapalli';
   fillIcons();
-  voiceBtn.repaint();
+  paintSound();
   buildDock();
   buildLabels();
   if (current) fillSheet(current);
@@ -156,7 +159,7 @@ $('#langBtn').onclick = () => {
 $('#soundBtn').onclick = () => {
   setSound(!soundOn());
   sfx('tap');
-  paintStatic();
+  paintSound();
 };
 onLang(paintStatic);
 
@@ -229,7 +232,7 @@ async function boot() {
   updateInsets();
   window.__anatReady = true;
   if (import.meta.env.DEV) window.__anat = { scene, select, gsap, lands };
-  scene.setActive($('#lands').hidden && $('#inside').hidden);
+  scene.setActive(uncovered());
   scene.intro();
   setTimeout(() => $('#hint').classList.add('hide'), 9000);
   waiting.splice(0).forEach((fn) => fn());
@@ -298,6 +301,10 @@ function placeOverlay() {
   }
 }
 
+function uncovered() {
+  return $('#lands').hidden && $('#inside').hidden && !$('#gameModal').classList.contains('open');
+}
+
 /* ---------- Keep the 3D subject centred in the free space ---------- */
 function updateInsets() {
   if (!scene) return;
@@ -312,10 +319,11 @@ addEventListener('resize', () => {
   updateInsets();
   document.querySelectorAll('.olabel').forEach((l) => (l._w = 0));
 });
-// stop drawing 3D while a full-screen layer (lands chooser, inside view) covers it
-const coverWatch = new MutationObserver(() => scene && scene.setActive($('#lands').hidden && $('#inside').hidden));
+// stop drawing 3D while a full-screen layer (lands chooser, inside view, game window) covers it
+const coverWatch = new MutationObserver(() => scene && scene.setActive(uncovered()));
 coverWatch.observe($('#lands'), { attributes: true, attributeFilter: ['hidden'] });
 coverWatch.observe($('#inside'), { attributes: true, attributeFilter: ['hidden'] });
+coverWatch.observe($('#gameModal'), { attributes: true, attributeFilter: ['class'] });
 new MutationObserver(() => setTimeout(updateInsets, 30)).observe($('#sheet'), { attributes: true, attributeFilter: ['class'] });
 
 /* ---------- Selecting an organ ---------- */

@@ -261,6 +261,7 @@ function PlayGame({ map }: { map: MapDefinition }) {
     ]);
     say(
       placement ? cheerVoice(tier, message) : 'drag.skipped',
+      pts.bonus > 0 && 'streak',
       ...(placement && acc < 80 ? tipVoice(map, region, dx, dy) : []),
       // how to fix a drop is explained once a round
       acc < 100 && answers.every((a) => a.placement?.accuracy === 100) && 'drag.fix',
@@ -571,7 +572,7 @@ function ResultBlock({ answer, s, board, streak, map, mode }: { answer: Answer; 
   const r = rate(p?.accuracy ?? 0);
   const low = !p || p.accuracy < 50;
   const districts = mode === 'inline' && answer.region.districts?.length ? ` · ${answer.region.districts.length} districts` : '';
-  const distance = p ? (p.km < 10 ? 'Right on the spot' : `Off by ~${p.km.toLocaleString()} km`) : '';
+  const distance = p ? (p.km < 10 ? 'Right on the spot' : `Off by ~${String(p.km).replace(/\B(?=(\d{3})+$)/g, ',')} km`) : '';
 
   if (low) {
     // Motivating, calm feedback for a miss: no red alarm, a clear next step.
