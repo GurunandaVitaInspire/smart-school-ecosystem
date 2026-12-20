@@ -23,12 +23,12 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-  /* school scene behind the home page; it fades back on the app lists so their text stays easy to read */
-  /* the 300-byte blurred copy underneath paints at once, so slow connections see colour while the real scene downloads */
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(thumbs/hero-bg.webp) center bottom / cover, url(data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADQBQCdASogABIAPrVInUmnJCKhMAgA4BaJagCdMoR/d0eDDrOzaZn/Nz7N5pJtVWjaQtNf9Ty4AP7QkomepXxDRKyAOcGlXsEOO2kM+Wdj9AkEABzYoQ4zp1HOTV4kVC7mF6f/Ym3RaUF8vlKC/2v8ajx2M2J0w4c12GYK3aaGozIzhWcDUVRQlLA1ebNDflevSq8RF2tu4CmEyLAE9FcCY98oN/3CksJQpT4Yu6z382xD4iEujH3oKZO9VNCEeVNUi9oV5nRsFqeBQ1TFjOw7fksDxHoj4/TeYtjurIs7L7VngAA=) center bottom / cover; transition: opacity .4s; }
-  /* app lists: the sunset campus (fetched only when a list opens, or early via the prefetch in <head>); 28% keeps its sun on phone screens */
-  /* a soft dusk wash and darker edges calm the bright sunset, so the game cards stand out in front of it */
-  body:not([data-view="home"])::before { background-image: radial-gradient(ellipse at 50% 30%, transparent 30%, rgb(24 12 48 / .5)), linear-gradient(rgb(24 12 48 / .42), rgb(24 12 48 / .22) 45%, rgb(24 12 48 / .48)), url(thumbs/apps-bg.webp), url(data:image/webp;base64,UklGRiABAABXRUJQVlA4IBQBAABQBgCdASogABIAPrVIoEunI6MhsBgIAOAWiWwAnTKEZJpgKGKFw2mp9luQQtezKfvFYo6QNACTS73AoAD+5c8s5cLtpxKEA2tnORFGpZpe3k/CgkSD2eb0O2HODqO39U6NOBWohETloGeTJjHve/L1We9CcP8PPf3s4hMMXvONdjJG6yWvc6MkZcpcAL3Zz7KyaaFxVrY0NIlgDlZ5g+Twpa8am1l0c9Kq8g5yV7rK3A3VUv4CpYgEDDydQdWBBnnCcZSODKh4HuE/JCMYw1WcCjeyaVlPOtjmqpXVfwt2RI49eidslMevROHaZfwbyngvLU/g3lPEt/dGX5FrqDQVLzqJM4Rq43EEGQe8RSjXTM4AAAA=); background-position: 28% bottom; }
+  /* the sunset school scene behind every page; a dusk wash and darker edges keep it calm so the cards stand out.
+     The 300-byte blurred copy underneath paints at once, so slow connections see colour while the real scene downloads;
+     28% keeps its sun on phone screens */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+    background: radial-gradient(ellipse at 50% 30%, transparent 30%, rgb(24 12 48 / .5)), linear-gradient(rgb(24 12 48 / .42), rgb(24 12 48 / .22) 45%, rgb(24 12 48 / .48)),
+      url(thumbs/apps-bg.webp) 28% bottom / cover, url(data:image/webp;base64,UklGRiABAABXRUJQVlA4IBQBAABQBgCdASogABIAPrVIoEunI6MhsBgIAOAWiWwAnTKEZJpgKGKFw2mp9luQQtezKfvFYo6QNACTS73AoAD+5c8s5cLtpxKEA2tnORFGpZpe3k/CgkSD2eb0O2HODqO39U6NOBWohETloGeTJjHve/L1We9CcP8PPf3s4hMMXvONdjJG6yWvc6MkZcpcAL3Zz7KyaaFxVrY0NIlgDlZ5g+Twpa8am1l0c9Kq8g5yV7rK3A3VUv4CpYgEDDydQdWBBnnCcZSODKh4HuE/JCMYw1WcCjeyaVlPOtjmqpXVfwt2RI49eidslMevROHaZfwbyngvLU/g3lPEt/dGX5FrqDQVLzqJM4Rq43EEGQe8RSjXTM4AAAA=) 28% bottom / cover; }
   @media (prefers-color-scheme: dark) { body::before { filter: brightness(.5); } }
   /* frosted glass so text stays readable on top of the scene */
   footer { background: color-mix(in srgb, var(--surface) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
@@ -44,20 +44,16 @@
   .back:hover { border-color: var(--muted); }
   body[data-view="teacher"] .back, body[data-view="student"] .back { display: inline-flex; }
 
-  /* sunshine behind the heading: a warm glow plus slowly turning rays, lightening the scene below */
-  .sun { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transition: opacity .4s; container-type: size; }
-  .sun::before, .sun::after { content: ""; position: absolute; left: 50%; top: 160px; translate: -50% -50%; border-radius: 50%; }
+  /* sunshine: a warm glow and slowly turning rays on the picture's own sun (26% across, 62% down). The picture covers the
+     screen, so it is max(screen width, 1.777 x screen height) wide; the first left/top is for browsers without cq units */
+  .sun { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .5; container-type: size; }
+  .sun::before, .sun::after { content: ""; position: absolute; left: 25%; top: 62%; translate: -50% -50%; border-radius: 50%;
+    left: calc(28cqw - max(100cqw, 177.7cqh) * .0204); top: calc(100cqh - max(100cqw, 177.7cqh) * .2147); }
   .sun::before { width: 220vmax; height: 220vmax; background: repeating-conic-gradient(rgb(255 196 80 / .32) 0 5deg, transparent 5deg 15deg);
     -webkit-mask-image: radial-gradient(closest-side, #000, transparent 70%); mask-image: radial-gradient(closest-side, #000, transparent 70%); animation: spin 100s linear infinite; }
-  .sun::after { width: 1600px; height: 1600px; background: radial-gradient(closest-side, rgb(255 246 200 / .95) 0, rgb(255 204 90 / .8) 9%, rgb(255 150 40 / .5) 24%, rgb(255 120 30 / .2) 46%, transparent 70%); }
+  .sun::after { width: 1000px; height: 1000px; background: radial-gradient(closest-side, rgb(255 246 200 / .95) 0, rgb(255 204 90 / .8) 9%, rgb(255 150 40 / .5) 24%, rgb(255 120 30 / .2) 46%, transparent 70%); }
   @keyframes spin { to { rotate: 1turn; } }
-  /* on the app lists the glow and rays sit on the picture's own sun (26% across, 62% down). The picture covers the
-     screen, so it is max(screen width, 1.777 x screen height) wide; the first left/top is for browsers without cq units */
-  body:not([data-view="home"]) .sun::before, body:not([data-view="home"]) .sun::after { left: 25%; top: 62%;
-    left: calc(28cqw - max(100cqw, 177.7cqh) * .0204); top: calc(100cqh - max(100cqw, 177.7cqh) * .2147); }
-  body:not([data-view="home"]) .sun::after { width: 1000px; height: 1000px; }
-  body:not([data-view="home"]) .sun { opacity: .5; }
-  @media (prefers-color-scheme: dark) { .sun { opacity: .6; } }
+  @media (prefers-color-scheme: dark) { .sun { opacity: .4; } }
 
   /* game title like the Maps app's: every letter drops in, bobs, pops on hover, and the whole line hops when tapped */
   .hero { margin: 36px auto 0; text-align: center; }
@@ -83,7 +79,7 @@
   @keyframes glint { 0% { background-position: 100% 0, 0 0; } 32%, 100% { background-position: 0 0, 0 0; } }
   @keyframes drop { from { opacity: 0; transform: translateY(-.9em) rotate(-14deg) scale(.5); } 55% { opacity: 1; transform: translateY(.06em) rotate(4deg) scale(1.08); } 80% { transform: translateY(-.03em) rotate(-2deg); } }
   @keyframes bob { 50% { translate: 0 -.07em; } }
-  .hero p { margin: 0 auto; max-width: 52ch; font-size: 19px; font-weight: 600; color: var(--ink); text-shadow: 0 0 3px var(--bg), 0 0 14px var(--bg), 0 0 28px var(--bg); animation: rise .6s 1.1s backwards; }
+  .hero p { margin: 0 auto; max-width: 52ch; font-size: 19px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .6), 0 0 16px rgb(24 12 48 / .5); animation: rise .6s 1.1s backwards; }
   @keyframes rise { from { opacity: 0; translate: 0 10px; } }
 
   /* 3D tilt cards (vanilla port of the 21st.dev InteractiveTravelCard) */
@@ -131,7 +127,6 @@
 
   @media (max-width: 600px) {
     .hero { margin-top: 16px; }
-    .sun::before, .sun::after { top: 130px; }
     .roles { gap: 20px; }
     .role { height: 23rem; }
   }
@@ -261,13 +256,6 @@
   for (const el of document.querySelectorAll('[data-count]')) {
     const n = apps.filter((a) => a.side === el.dataset.count).length;
     el.textContent = `${n} app${n === 1 ? '' : 's'}`;
-  }
-
-  // the app lists' background: fetched only after the home page has fully loaded (so it never slows it down),
-  // ready by the time a card is tapped; skipped when the phone's Data Saver is on
-  if (!navigator.connection?.saveData) {
-    const prefetch = () => document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: 'thumbs/apps-bg.webp' }));
-    document.readyState === 'complete' ? prefetch() : addEventListener('load', prefetch);
   }
 
   // tap the heading: its letters hop in a wave
