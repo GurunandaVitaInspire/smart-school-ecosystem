@@ -1,7 +1,7 @@
 // Anatomy quiz (timed, with streaks) and the organ puzzle (drag organs into the body).
 import { gsap } from 'gsap';
 import { lang, both } from '../shared/i18n.js';
-import { sfx, narrate, stopSpeak } from '../shared/sound.js';
+import { sfx, narrate, stopSpeak, prefetchClips } from '../shared/sound.js';
 import { listenBtn, sayBtn } from '../shared/voiceui.js';
 import { confetti, burst, shuffle, reduceMotion } from '../shared/fx.js';
 import { addXP, unlock } from '../shared/xp.js';
@@ -29,6 +29,8 @@ export function openQuiz(box, t) {
     next();
   }
   function next() {
+    const qi = QUIZ.indexOf(st.list[st.idx].q);
+    prefetchClips(['common.correct', 'bq.ans.' + qi, 'bq.why.' + qi]); // the answer's voice is ready the moment it is needed
     st.chosen = null;
     st.timedOut = false;
     st.deadline = performance.now() + QSEC * 1000;

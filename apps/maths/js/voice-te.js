@@ -1,12 +1,12 @@
 'use strict';
-/* ============ Recorded voice: which clip (audio/te/<id>.mp3 for Telugu, audio/en/<id>.mp3 for English) says which English line ============
+/* ============ Recorded voice: which clip (audio/te/<id>.mp3 for Telugu, audio/hi/<id>.mp3 for Hindi, audio/en/<id>.mp3 for English) says which English line ============
    Game text holds random numbers, so each line is recognised by a fixed phrase in it.
-   If you reword an English explanation, update its phrase here. All lines: audio/tenglish-map.txt, audio/english-map.txt in the maths repo */
+   If you reword an English explanation, update its phrase here. All lines: audio/tenglish-map.txt, audio/hindi-map.txt, audio/english-map.txt in the maths repo */
 /* spoken around a wrong answer (why, why_2.., next_1..) */
 const WHY = ["Let's see why.", 'Not quite. Let’s look at it together.', 'Almost there. Here’s what happened.', 'Good try! Let’s find the slip.', 'Hmm, that’s not it. Let me show you.'];
 const NEXT = ['Now you know the trick. Let’s try the next one.', 'Remember this, and the next round will be easy.', 'Mistakes help us learn. You’ve got this!'];
 /* how many of each variant are recorded per language: good_N praise, WHY openers, NEXT closers, <game>.right_N */
-const VARIANTS = { te: { good: 5, why: 1, next: 0, right: 0 }, en: { good: 8, why: 5, next: 3, right: 2 } };
+const VARIANTS = { te: { good: 5, why: 1, next: 0, right: 0 }, en: { good: 8, why: 5, next: 3, right: 2 }, hi: { good: 8, why: 5, next: 3, right: 2 } };
 const escRe = s => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 const TE_CLIPS = [
   ['voice_on', /^Voice explanations are on/],

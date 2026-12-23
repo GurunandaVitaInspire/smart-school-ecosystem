@@ -1,7 +1,7 @@
 import '../shared/base.css';
 import './anatomy.css';
 import { gsap } from 'gsap';
-import { makeT, applyI18n, toggleLang, onLang, lang, L, both } from '../shared/i18n.js';
+import { makeT, applyI18n, toggleLang, onLang, lang, L, both, nextLangName } from '../shared/i18n.js';
 import { sfx, soundOn, setSound, stopSpeak, narrate } from '../shared/sound.js';
 import { xpChip, addXP, unlock, markSeen, getProgress } from '../shared/xp.js';
 import { toast, confetti, reduceMotion, lowPower } from '../shared/fx.js';
@@ -116,7 +116,7 @@ let lands = null;
 
 function paintStatic() {
   applyI18n(document, t);
-  $('#langBtn').textContent = lang === 'te' ? 'English' : 'తెలుగు';
+  $('#langBtn').textContent = nextLangName();
   document.title = t('title') + ' – ZPHS Gurajanapalli';
   fillIcons();
   paintSound();

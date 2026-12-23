@@ -1,5 +1,5 @@
 'use strict';
-/* ============ Math Trail i18n: English + Telugu ============
+/* ============ Math Trail i18n: English + Telugu (+ Hindi voice: only the notes below; all other text falls back to English) ============
    UI text, game titles, chapters, concept cards and coach lines are translated.
    Step-by-step maths explanations stay in English on screen; their Telugu voice is in voice-te.js. */
 
@@ -83,6 +83,9 @@ const STR = {
     s_unit: 'యూనిట్', s_marks: 'మార్కులు', s_ch: 'అధ్యాయం', s_class: 'తరగతి',
     s_review_h: 'పునాది పునశ్చరణ (6–8 తరగతులు)', s_review_p: '10వ తరగతి పరీక్షలో ఉండవు, కానీ 10వ తరగతి వీటిపైనే ఆధారపడుతుంది. ముందు ఇక్కడ సాధన చేయండి.',
     s_note: 'ఈ జాబితా 2025-26కి CBSE ఉపయోగించే హేతుబద్ధీకరించిన NCERT పాఠ్యపుస్తకాన్ని అనుసరిస్తుంది (నిర్మాణాలు అధ్యాయం తొలగించబడింది). AP, తెలంగాణ వంటి రాష్ట్ర బోర్డులు అధ్యాయాల పేర్లు లేదా క్రమాన్ని వేరుగా ఇవ్వవచ్చు.'
+  },
+  hi: {
+    lang_changed: 'भाषा: हिंदी', in_game: 'अगली screen से भाषा बदल जाएगी।', en_note: 'ℹ️ आवाज़ हिंदी में है, screen पर लिखा हुआ अभी English में है।'
   }
 };
 

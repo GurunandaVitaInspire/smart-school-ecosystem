@@ -424,7 +424,8 @@ document.addEventListener('keydown', unlock, { once: true, capture: true });
 document.addEventListener('visibilitychange', () => (document.hidden ? audio.pause() : audio.resume()));
 
 // Direct links for teachers: /#elements, /#latin, /#ions, /#cross, /#laws, /#lab
-// (a Telugu visitor first loads the Telugu text; if it can't load, the page opens in English rather than staying blank)
+// (a Telugu or Hindi visitor first loads that text while the home screen's code downloads; if it can't load, the page opens in English rather than staying blank)
+if (location.hash !== '#lab') import('./home/Home.tsx').catch(() => {});
 loadLang(getLang()).catch(() => {}).then(() => {
   const hash = location.hash.slice(1);
   const direct = GAMES.find(g => g.id === hash);

@@ -1,9 +1,10 @@
-// Speech for every line in the app, in English or Telugu.
-// Both play recorded clips (public/voice/en and public/voice/te); a line with no recording is spoken by the device's own voice. No server, no keys.
+// Speech for every line in the app, in English, Telugu or Hindi.
+// All three play recorded clips (public/voice/en, te and hi); a line with no recording is spoken by the device's own voice. No server, no keys.
 import { settings } from './settings.js';
 import { getLang, teClips } from './i18n.js';
 import EN_CLIPS from './i18n/en-voice.json'; // what is said → numbers of the recorded clips
-const clipMap = lang => (lang === 'en' ? EN_CLIPS : lang === 'te' ? teClips() : null);
+// Hindi was recorded line for line from the English script, so its clips have the English numbers
+const clipMap = lang => (lang === 'en' || lang === 'hi' ? EN_CLIPS : lang === 'te' ? teClips() : null);
 
 let enabled = true;
 export const setVoiceEnabled = on => { enabled = on; if (!on) stop(); };
@@ -29,6 +30,7 @@ const letter = (ch, lang) => (lang === 'te' ? TE_LETTERS[ch.toUpperCase()] || ch
 const WORDS = {
   en: { plus: 'plus', minus: 'minus', capital: 'capital', small: 'small', ratio: 'to', u: 'u', g: 'grams' },
   te: { plus: 'ప్లస్', minus: 'మైనస్', capital: 'పెద్ద', small: 'చిన్న', ratio: 'కి', u: 'యూనిట్లు', g: 'గ్రాములు' },
+  hi: { plus: 'प्लस', minus: 'माइनस', capital: 'कैपिटल', small: 'स्मॉल', ratio: 'अनुपात', u: 'यू', g: 'ग्राम' },
 };
 const FORMULA = /^\(?[A-Z][a-z]?\d*(?:\(?[A-Z][a-z]?\d*\)?\d*)*\)?\d*(?:\^\d*[+−-])?$/;
 
@@ -79,9 +81,9 @@ function recorded(clips, lang) {
   const map = clipMap(lang);
   if (!clips || !map) return null;
   const nums = clips.map(k => map[k]);
-  // English can always be spoken by the device, so a line missing any recording is said whole by the device voice
+  // English and Hindi can be spoken by the device, so a line missing any recording is said whole by the device voice
   // (Telugu leaves the missing part out: most devices have no Telugu voice)
-  if (lang === 'en' && (!nums.length || nums.includes(undefined))) return null;
+  if (lang !== 'te' && (!nums.length || nums.includes(undefined))) return null;
   return nums.flatMap((x = []) => x.map(n => ({ lang, n })));
 }
 // a clip asked for again shares the same download
@@ -124,8 +126,8 @@ function playBlob(blob, my) {
 /* ---------- device voice ---------- */
 function pickVoice(lang) {
   const vs = deviceVoices();
-  const want = lang === 'te' ? /^te/i : /^en/i;
-  const pref = lang === 'te' ? [/te-IN/i] : [/en-IN/i, /en-GB/i, /en-US/i];
+  const want = new RegExp(`^${lang}`, 'i');
+  const pref = lang === 'en' ? [/en-IN/i, /en-GB/i, /en-US/i] : [new RegExp(`${lang}-IN`, 'i')];
   const list = vs.filter(v => want.test(v.lang));
   for (const p of pref) { const v = list.find(x => p.test(x.lang) && /female|zira|heera|samantha|google|neural|online/i.test(x.name)) || list.find(x => p.test(x.lang)); if (v) return v; }
   return list[0] || null;
@@ -136,7 +138,7 @@ function deviceSay(text, lang, my) {
     const ss = window.speechSynthesis;
     const voice = pickVoice(lang);
     if (!ss || (lang !== 'en' && !voice)) {
-      if (lang === 'te') warn('The recorded Telugu voice could not load. Check the internet connection.');
+      if (lang !== 'en') warn(`The recorded ${lang === 'hi' ? 'Hindi' : 'Telugu'} voice could not load. Check the internet connection.`);
       return resolve(false);
     }
     // long text is cut into sentences (some browsers stop after ~15 s)
@@ -146,7 +148,7 @@ function deviceSay(text, lang, my) {
       if (my !== token) return resolve(false);
       if (k >= parts.length) return resolve(true);
       const u = new SpeechSynthesisUtterance(parts[k++]);
-      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = lang === 'te' ? 'te-IN' : 'en-IN';
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = `${lang}-IN`;
       u.rate = 0.98 * settings.rate; u.pitch = 1.15;
       u.onend = next; u.onerror = () => resolve(false);
       ss.speak(u);

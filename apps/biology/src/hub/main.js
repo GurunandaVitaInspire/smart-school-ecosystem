@@ -1,7 +1,7 @@
 import '../shared/base.css';
 import './hub.css';
 import { gsap } from 'gsap';
-import { makeT, applyI18n, toggleLang, onLang, lang } from '../shared/i18n.js';
+import { makeT, applyI18n, toggleLang, onLang, lang, choice, nextLangName } from '../shared/i18n.js';
 import { sfx, soundOn, setSound } from '../shared/sound.js';
 import { xpChip, getProgress, BADGES, showBadges } from '../shared/xp.js';
 import { toast, reduceMotion } from '../shared/fx.js';
@@ -311,7 +311,7 @@ function paint() {
     .split(/(<em>.*?<\/em>)/)
     .flatMap((part) => (part.startsWith('<em>') ? [part.replace('<em>', '<em class="w">')] : part.split(' ').filter(Boolean).map((w) => `<span class="w">${w}</span>`)))
     .join(' ');
-  $('#langBtn').textContent = lang === 'te' ? 'English' : 'తెలుగు';
+  $('#langBtn').textContent = nextLangName();
   $('#soundBtn').innerHTML = icon(soundOn() ? 'sound' : 'mute');
   document.title = t('brand') + ' – ZPHS Gurajanapalli';
   const p = getProgress();
@@ -320,7 +320,7 @@ function paint() {
       .map(([id, b]) => `<span class="mini-badge ${p.badges.includes(id) ? '' : 'off'}" title="${b[lang]}">${icon(b.icon)}</span>`)
       .join('') + `<button class="btn ghost" id="badgesBtn" style="min-height:40px">${t('badges')}</button>`;
   $('#badgesBtn').onclick = showBadges;
-  if (isOfflineSaved()) $('#offlineBtn span:last-child').textContent = t('savedBtn');
+  if (isOfflineSaved(choice)) $('#offlineBtn span:last-child').textContent = t('savedBtn');
   fillIcons();
   paintNotes();
 }
@@ -336,9 +336,10 @@ $('#soundBtn').onclick = () => {
 };
 $('#offlineBtn').onclick = async () => {
   const label = $('#offlineBtn span:last-child');
+  const c = choice; // the language being saved, even if the student switches during the download
   try {
-    await saveOffline((d, n) => (label.textContent = t('saving', { p: Math.round((d / n) * 100) })), lang);
-    markOfflineSaved();
+    await saveOffline((d, n) => (label.textContent = t('saving', { p: Math.round((d / n) * 100) })), c);
+    markOfflineSaved(c);
     label.textContent = t('savedBtn');
     toast(t('saved'), { kind: 'good', ms: 3500 });
     sfx('good');

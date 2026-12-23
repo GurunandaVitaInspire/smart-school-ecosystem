@@ -1,32 +1,42 @@
-// Telugu / English switch shared by every page. The choice is remembered.
+// Telugu / English / Hindi switch shared by every page. The choice is remembered.
 import { noEmoji } from './ink.js';
 const KEY = 'bio-lang';
 const hooks = new Set();
 
-export let lang = (() => {
+// choice: what the student picked (te, en or hi); it also picks the recorded voice. lang: the language of the on-screen text.
+const ORDER = ['te', 'en', 'hi'];
+const NAMES = { te: 'తెలుగు', en: 'English', hi: 'हिन्दी' };
+// shortcut: Hindi has recorded voice only, so its screen text is English; return c for 'hi' once Hindi text is written.
+const screenLang = (c) => (c === 'hi' ? 'en' : c);
+const next = () => ORDER[(ORDER.indexOf(choice) + 1) % ORDER.length];
+export let choice = (() => {
   try {
     const s = localStorage.getItem(KEY);
-    if (s === 'te' || s === 'en') return s;
+    if (ORDER.includes(s)) return s;
   } catch (_) {}
   return 'te';
 })();
+export let lang = screenLang(choice);
 document.documentElement.lang = lang;
+/** Name of the language the switch button changes to next. */
+export const nextLangName = () => NAMES[next()];
 
 export const onLang = (f) => {
   hooks.add(f);
   return () => hooks.delete(f);
 };
 
-export function setLang(l) {
-  lang = l;
+export function setLang(c) {
+  choice = c;
+  lang = screenLang(c);
   try {
-    localStorage.setItem(KEY, l);
+    localStorage.setItem(KEY, c);
   } catch (_) {}
-  document.documentElement.lang = l;
-  hooks.forEach((f) => f(l));
+  document.documentElement.lang = lang;
+  hooks.forEach((f) => f(lang));
 }
 
-export const toggleLang = () => setLang(lang === 'te' ? 'en' : 'te');
+export const toggleLang = () => setLang(next());
 
 /** Build a translator for a dictionary of { en:{}, te:{} }. Supports {var} placeholders. */
 export function makeT(dict) {
@@ -40,7 +50,7 @@ export function makeT(dict) {
   return t;
 }
 
-/** Build { en, te } by running a text builder once per language. clips: recorded Telugu clips to play for it. */
+/** Build { en, te } by running a text builder once per language. clips: recorded clips to play for it, in the chosen language. */
 export const both = (fn, clips) => ({ en: noEmoji(fn('en')), te: noEmoji(fn('te')), clips });
 
 /** Pick the current language from a { en, te } object. */

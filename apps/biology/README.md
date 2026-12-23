@@ -1,6 +1,6 @@
 # Bio Explorer — ZPHS Gurajanapalli
 
-Interactive biology for students (Telugu + English), by V. V. Ramana Murthy, ZPHS Gurajanapalli.
+Interactive biology for students (Telugu + English, with recorded Hindi voice), by V. V. Ramana Murthy, ZPHS Gurajanapalli.
 
 **Design idea — "Life is a living landscape" (జీవం ఒక సజీవ భూగోళం):** the body drawn as geography on cream paper with black ink and one coral sun. Heart = the sun, lungs = twin trees, liver = red-earth hill, kidneys = twin lakes, blood = a red river. Fonts: Fraunces + Noto Serif Telugu (headings), Anek Telugu (text), Gurajada (hand notes). No emojis — hand-drawn ink icons and faces.
 
@@ -33,5 +33,5 @@ Push this folder to a GitHub repository and import it in Vercel. Vercel detects 
 
 - Three.js, GSAP and the Telugu font are bundled — no CDN calls.
 - The 3D models are Draco-compressed (about 1.5 MB for all four) and the decoder is served from `/draco/`.
-- A service worker caches everything after the first visit; the hub's **Save for offline** button downloads the whole app (about 15 MB, most of it the recorded Telugu voice) so it works with no internet.
+- A service worker caches everything after the first visit; the hub's **Save for offline** button downloads the whole app (about 15 MB in Telugu, 19 MB in English or 22 MB in Hindi, most of it the recorded voice of the chosen language) so it works with no internet.
 - Weaker phones automatically get fewer particles, lower resolution and simpler materials.

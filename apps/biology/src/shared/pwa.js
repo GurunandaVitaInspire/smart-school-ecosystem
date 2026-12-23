@@ -32,16 +32,18 @@ export async function saveOffline(onProgress, lang) {
   });
 }
 
-export const isOfflineSaved = () => {
+// Each save keeps only one language's voice, so the saved languages are remembered one by one ("te hi").
+const savedLangs = () => {
   try {
-    return localStorage.getItem('bio-offline') === '1';
+    return (localStorage.getItem('bio-offline') || '').split(' ');
   } catch (_) {
-    return false;
+    return [];
   }
 };
-export const markOfflineSaved = () => {
+export const isOfflineSaved = (lang) => savedLangs().includes(lang);
+export const markOfflineSaved = (lang) => {
   try {
-    localStorage.setItem('bio-offline', '1');
+    localStorage.setItem('bio-offline', [...new Set([...savedLangs(), lang])].join(' ').trim());
   } catch (_) {}
 };
 

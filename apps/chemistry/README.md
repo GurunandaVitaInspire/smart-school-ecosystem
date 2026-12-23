@@ -19,7 +19,7 @@
 - Questions and options are shuffled every time. Each game offers a **Quick round (10)** or a **Full game**.
 - Stars per game: at least 90% right first time gives ★★★, 70% gives ★★, 40% gives ★. Best scores are saved in the browser.
 - Every 3D model follows the cursor or finger. Drag to spin it, tap to "poke" it, and scroll to zoom in the Lab.
-- Music and sound effects are generated in the browser, so they need no audio files and work offline. English and Telugu play recorded clips, which are kept in the browser after they are first heard. Each has an on/off button, and there is a full-screen button for the board.
+- Music and sound effects are generated in the browser, so they need no audio files and work offline. English, Telugu and Hindi play recorded clips, which are kept in the browser after they are first heard. Each has an on/off button, and there is a full-screen button for the board.
 - Direct links for teachers: `/#elements`, `/#latin`, `/#ions`, `/#cross`, `/#laws`, `/#lab`
 
 ## Two ways to play (Element Quiz, Ions, Laws & Masses)
@@ -32,15 +32,16 @@
 - Questions and answer choices are read aloud, with a replay button on each question. Symbols are spelled out with capital and small letters (so "Mn" is not heard as "Mg").
 - Ravi's tour, the home belt, the Element Lab and every feedback message are spoken too. Reading aloud and speed can be changed in **Settings** (gear button).
 
-## Telugu (తెలుగు)
-- The **EN / తె** button in the top bar switches every screen, question, explanation and lesson between English and Telugu. The choice is remembered.
+## Telugu (తెలుగు) and Hindi (हिंदी)
+- The language button in the top bar switches every screen, question, explanation and lesson between English, Telugu and Hindi, one after another (it shows the next one: **తె**, **हि**, **EN**). Settings → Language picks one directly. The choice is remembered.
+- Hindi text is in `src/i18n/hi.json` (same keys as `te.json`). **It was machine-written too, so a Hindi teacher should read through it.**
 - Built-in Telugu text is in `src/i18n/te.json` (691 lines, keyed by the English text). It uses the AP SCERT Class IX terms (మూలకం, పరమాణు సంఖ్య, సంయోజకత, అయాను…). Chemical symbols and formulas stay as they are. **It was machine-written, so a Telugu-medium teacher should read through it.** Corrections go straight into that file.
 
 ## Voice
-No server, no keys. English and Telugu (mixed with English) play recorded clips, so they sound the same on every device. A line with no English recording is read by the device's own voice.
+No server, no keys. English, Telugu and Hindi play recorded clips, so they sound the same on every device. A line with no English recording is read by the device's own voice.
 
-- `public/voice/en/001.mp3` … `742.mp3` and `public/voice/te/001.mp3` … `726.mp3`: one clip per line. The app joins clips while playing (question number + question + options…). The scripts and recording timestamps are in the `voice-script/` folder of the smart-science-lab repo.
-- `src/i18n/en-voice.json` and `src/i18n/te-voice.json` say which clips each spoken line uses. The Telugu text and its clip list load only in Telugu mode.
+- `public/voice/en/001.mp3` … `742.mp3` `public/voice/te/001.mp3` … `726.mp3` and `public/voice/hi/001.mp3` … `742.mp3`: one clip per line. The app joins clips while playing (question number + question + options…). The scripts and recording timestamps are in the `voice-script/` folder of the smart-science-lab repo.
+- `src/i18n/en-voice.json` and `src/i18n/te-voice.json` say which clips each spoken line uses (Hindi has the same clip numbers as English). The Telugu text and its clip list load only in Telugu mode.
 - To replace a line, record it again and save it over the mp3 with the same number.
 
 ## Run locally
@@ -70,7 +71,7 @@ Ravi is drawn entirely in SVG code (`src/tour/ravi.js`) as a jointed puppet: hip
 ## Tech
 - Vite + plain JavaScript for the games, and [Three.js](https://threejs.org) for all 3D: one WebGL canvas draws the space background and every 3D stage.
 - React 19 + TypeScript + Tailwind CSS v4 with the shadcn/ui structure (`components.json`, `src/components/ui`, `src/lib/utils.ts`, theme tokens in `src/index.css`) for the home belt. React only loads on the home page.
-- Icons are [Lucide](https://lucide.dev). The fonts are Geist, Geist Mono and Noto Sans Telugu.
+- Icons are [Lucide](https://lucide.dev). The fonts are Geist, Geist Mono, Noto Sans Telugu and Noto Sans Devanagari.
 
 ```
 src/
@@ -78,13 +79,13 @@ src/
   home/            Home.tsx (games on the belt)
   data/            elements.js (1–30), questions.js (all 100 questions),
                    notes.js (why each answer choice is right or wrong), lessons.js (topic lessons, how to play)
-  i18n/            te.json (Telugu text), en-voice.json and te-voice.json (which recorded clips each line plays)
+  i18n/            te.json and hi.json (Telugu and Hindi text), en-voice.json and te-voice.json (which recorded clips each line plays)
   three/           engine.js, models.js, plates.js, textures.js
   games/           quiz.js (Games 1, 3, 5), latin.js, cross.js, lab.js, session.js
   index.css        Tailwind + shadcn theme (light and dark)
   style.css        styles for the game screens
   theme.js         light / dark toggle
-  i18n.js          English / Telugu switch, t()
+  i18n.js          English / Telugu / Hindi switch, t()
   speech.js        recorded and device voice; narrate.js reads lines aloud
   settings.js, settingsPanel.js   reading-aloud and language settings
   audio.js, fx.js, main.js

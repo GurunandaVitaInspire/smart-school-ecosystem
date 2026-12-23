@@ -262,7 +262,7 @@ function PlayGame({ map }: { map: MapDefinition }) {
     say(
       placement ? cheerVoice(tier, message) : 'drag.skipped',
       pts.bonus > 0 && 'streak',
-      ...(placement && acc < 80 ? tipVoice(map, region, dx, dy) : []),
+      !!placement && acc < 80 && tipVoice(dx, dy),
       // how to fix a drop is explained once a round
       acc < 100 && answers.every((a) => a.placement?.accuracy === 100) && 'drag.fix',
     );
@@ -299,7 +299,7 @@ function PlayGame({ map }: { map: MapDefinition }) {
       setDragging(false);
       setFixed(true);
       setAttempt(null);
-      say('drag.fixed', !answer?.tip && whereVoice(map, current));
+      say('drag.fixed', whereVoice(map, current));
       playSfx('snap');
       setParty({ kind: 'sparkle', origin: toRoot(current.cx, current.cy), caption: '', n: Date.now() });
       return;

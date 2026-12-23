@@ -267,6 +267,7 @@ function playLevel(g, root) {
         const v = VARIANTS[State.lang] || VARIANTS.en;
         const speech = ok ? null : [R.pick(WHY.slice(0, v.why)), wrong, explain, v.next ? R.pick(NEXT.slice(0, v.next)) : ''].join(' ').trim();
         const cheer = ok ? [`good_${R.int(1, v.good)}`, ...(v.right && Math.random() < .6 ? [`${g.id}.right_${R.int(1, v.right)}`] : [])] : null;
+        Voice.prefetch(ok ? cheer : teClips(speech)); // downloads during the pause before the sheet
         setTimeout(() => {
           showSheet({
             ok, speech,

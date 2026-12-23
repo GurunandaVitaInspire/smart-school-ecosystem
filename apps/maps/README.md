@@ -31,7 +31,7 @@ Six games, picked from the home screen:
 
 **Sound:** CC0 sound effects for taps, pick-up, drop, snap, correct, wrong and rewards, plus an optional background music loop. Effects are on and music is off by default; both toggles live on the home screen and in the game header on big screens, and are remembered on the device. Credits: [assets/sounds/CREDITS.md](assets/sounds/CREDITS.md).
 
-**Voice:** a recorded voice reads the questions, hints, tips, facts and results. English is on by default; the speech-bubble button switches English (EN) → Telugu-English (తె) → off. The text on screen stays in English. English has 449 clips in `assets/voice/en/` (two to five wordings for lines heard often); Telugu has 396 in `assets/voice/te/`. The scripts are in `english-audio/` and `telugu-audio/` in the open-map-lab repo.
+**Voice:** a recorded voice reads the questions, hints, tips, facts and results. English is on by default; the speech-bubble button switches English (EN) → Telugu-English (తె) → Hindi (हि) → off. The text on screen stays in English. English has 449 clips in `assets/voice/en/` (two to five wordings for lines heard often); Telugu has 396 in `assets/voice/te/`; Hindi has 449 in `assets/voice/hi/`. The scripts are in `english-audio/`, `telugu-audio/` and `hindi-audio/` in the open-map-lab repo.
 
 **Two layouts, same game**
 - *Phone* (narrow screens): map on top, shape tray at the bottom.
@@ -70,7 +70,7 @@ While OneDrive is still syncing a newly created file, Node reports it as a symbo
 src/app/              Expo Router screens (index = landing page, play/ = Drag the State + World Explorer,
                       quiz/ = Name the State + Name the Country, puzzle/ = India Jigsaw, rivers/ = India Rivers)
 src/components/       MapCanvas (base map), RegionShape (piece), GameUI (shared header/results), Celebration, ui
-src/lib/sound.ts      Sound effects, music and the English and Telugu voice (expo-audio)
+src/lib/sound.ts      Sound effects, music and the English, Telugu and Hindi voice (expo-audio)
 src/lib/motion.ts     Pause-motion / reduced-motion setting
 src/lib/feel.ts       Shared drag physics (springs, lean, haptics, GPU layers)
 src/components/home/  Landing page pieces: HangingCards, Sky (clouds, balloons), Globe, RealSea
@@ -82,6 +82,7 @@ assets/brand/logo.svg Open Map Lab logo (source); the app, favicon and Android/i
 src/lib/jigsaw.ts     Jigsaw cutter (knobbed piece outlines)
 assets/sounds/        CC0 audio (see CREDITS.md)
 assets/voice/te/      Telugu voice clips, named by key
+assets/voice/hi/      Hindi voice clips, named by key (src/data/voiceClipsHi.ts lists them)
 assets/voice/en/      English voice clips, named by key
 src/data/maps.ts      Map registry — add new maps here
 src/data/generated/   Pre-projected SVG path data (built by the script below)

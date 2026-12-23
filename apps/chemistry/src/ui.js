@@ -2,7 +2,7 @@
 import { audio } from './audio.js';
 import { icon } from './icons.js';
 import { toggleTheme } from './theme.js';
-import { t, getLang, setLang } from './i18n.js';
+import { t, getLang, setLang, LANGS } from './i18n.js';
 
 /** Formula text to HTML: "SO4^2−" -> SO<sub>4</sub><sup>2−</sup> */
 export function F(s) {
@@ -47,10 +47,14 @@ export function initTilt() {
   document.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse' && cur) { reset(cur); cur = null; } });
 }
 
+// the language button shows, and switches to, the next language in turn: English → Telugu → Hindi → English
+const SHORT = { en: 'EN', te: 'తె', hi: 'हि' };
+const nextLang = () => { const k = Object.keys(LANGS); return k[(k.indexOf(getLang()) + 1) % k.length]; };
+
 /** Header buttons: theme, music, effects, voice, full screen. */
 export function soundButtons() {
   const el = h(`<div class="sound-btns">
-    <button class="icon-btn lang-btn" data-s="lang" title="${t('Language')}" aria-label="${t('Language')}"><span class="lang-label">${getLang() === 'te' ? 'EN' : 'తె'}</span></button>
+    <button class="icon-btn lang-btn" data-s="lang" title="${t('Language')}" aria-label="${t('Language')}"><span class="lang-label">${SHORT[nextLang()]}</span></button>
     <button class="icon-btn" data-s="theme" title="Light / dark" aria-label="Switch light or dark theme"><span class="i-dark">${icon('sun')}</span><span class="i-light">${icon('moon')}</span></button>
     <button class="icon-btn" data-s="music" title="Music on / off" aria-label="Music">${icon('music')}</button>
     <button class="icon-btn" data-s="sfx" title="Sound effects on / off" aria-label="Sound effects">${icon('volume')}</button>
@@ -71,7 +75,7 @@ export function soundButtons() {
     else if (s === 'voice') audio.toggleVoice();
     else if (s === 'full') toggleFull();
     else if (s === 'theme') toggleTheme();
-    else if (s === 'lang') { setLang(getLang() === 'te' ? 'en' : 'te'); return; }
+    else if (s === 'lang') { setLang(nextLang()); return; }
     else if (s === 'settings') { document.dispatchEvent(new Event('opensettings')); return; }
     audio.tap();
     document.querySelectorAll('.sound-btns').forEach(x => x.dispatchEvent(new Event('sync')));

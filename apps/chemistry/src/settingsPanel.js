@@ -24,7 +24,7 @@ export function openSettings() {
 
     <section class="set-sec">
       <h3>${icon('listen')} ${t('Voice')}</h3>
-      <p class="hint">${t('English and Telugu play a recorded voice.')}</p>
+      <p class="hint">${t('English, Telugu and Hindi play a recorded voice.')}</p>
       <button class="mbtn small" data-a="test">${icon('play')} ${t('Test the voice')}</button>
     </section>
 

@@ -69,7 +69,7 @@ for (const [name, app] of Object.entries(apps)) {
   cpSync(from, dest, { recursive: true, filter: (src) => !skip.has(src) });
   // a build that wrote nowhere would otherwise deploy as a silent 404
   if (!existsSync(join(dest, 'index.html'))) throw new Error(`${name}: no index.html in dist/${to}`);
-  // Chrome's Translate bubble fights the apps' own English/Telugu switch, so every page opts out of it.
+  // Chrome's Translate bubble fights the apps' own language switch, so every page opts out of it.
   // (the landing page's folder is dist/ itself, which also holds every other app: touch only its own page)
   for (const f of (to ? walk(dest) : [join(dest, 'index.html')]).filter((f) => f.endsWith('.html'))) {
     let html = readFileSync(f, 'utf8');

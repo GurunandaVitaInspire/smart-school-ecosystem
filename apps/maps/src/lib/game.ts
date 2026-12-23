@@ -110,9 +110,11 @@ export const cheerVoice = (tier: keyof typeof CHEERS, text: string) => `cheer.${
 export const whereVoice = (map: MapDefinition, r: Region) => (map.id === 'india' ? `state.where.${r.id}` : `country.${r.id}`);
 export const hintVoice = (map: MapDefinition, r: Region) =>
   `hint.${map.id === 'india' ? (stateDirections as Record<string, string>)[r.id] : r.group?.replace(' ', '-')}`;
-export function tipVoice(map: MapDefinition, r: Region, dx: number, dy: number): string[] {
+// Only the direction after a poor drop: the where-line (long in Hindi, it adds a fact) is said
+// once the piece is fixed in its real spot, so the next line never cuts the tip off.
+export function tipVoice(dx: number, dy: number) {
   const off = compass(dx, dy);
-  return off ? [whereVoice(map, r), `tooFar.${off}`] : [whereVoice(map, r)];
+  return off && `tooFar.${off}`;
 }
 
 function compass(dx: number, dy: number): string {

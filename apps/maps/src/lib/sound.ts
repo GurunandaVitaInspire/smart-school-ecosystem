@@ -26,7 +26,7 @@ const VOLUME: Partial<Record<Sfx, number>> = { tap: 0.5, pickup: 0.6, drop: 0.6,
 const MUSIC_VOLUME = 0.3;
 const KEY = 'sound-settings';
 
-export type VoiceLang = 'en' | 'te';
+export type VoiceLang = keyof typeof TABLES;
 type Settings = { sfx: boolean; music: boolean; voice: boolean; voiceLang: VoiceLang };
 // Effects and English voice on, music off by default (music on a classroom smartboard can be disruptive).
 let settings: Settings = { sfx: true, music: false, voice: true, voiceLang: 'en' };
@@ -38,6 +38,18 @@ let started = false;
 function emit() {
   listeners.forEach((l) => l());
 }
+
+// Read on import, not in initSound(): a game opened by a link speaks before the layout starts the sound.
+let ready = false;
+const loaded = AsyncStorage.getItem(KEY)
+  .then((raw) => {
+    if (raw) settings = { ...settings, ...JSON.parse(raw) };
+  })
+  .catch(() => {})
+  .then(() => {
+    ready = true;
+    emit();
+  });
 
 function player(name: Sfx) {
   let p = players[name];
@@ -73,11 +85,10 @@ export async function initSound() {
   try {
     await setAudioModeAsync({ playsInSilentMode: true });
   } catch {}
-  try {
-    const raw = await AsyncStorage.getItem(KEY);
-    if (raw) settings = { ...settings, ...JSON.parse(raw) };
-  } catch {}
-  emit();
+  await loaded;
+  // the saved voice's clip table now, so the first line (often a game opened within seconds) need not wait for it
+  const lang = settings.voiceLang;
+  if (settings.voice) TABLES[lang]?.().then((t) => (clips[lang] ??= t), () => {});
   // Preload the (small) effects a moment after start-up, so they never compete with the first
   // paint for bandwidth. playSfx() also creates players on demand if someone is faster.
   setTimeout(() => {
@@ -118,13 +129,16 @@ export function toggleMusic() {
   save();
 }
 
-// ---- recorded voice, English or Telugu -------------------------------------------------
+// ---- recorded voice, English, Telugu or Hindi ---------------------------------------------
 
-// separate downloads, like the world map, so they never slow the first page load
+// separate downloads, like the world map, so they never slow the first page load;
+// the key order is the voice button's order
 const TABLES = {
   en: () => import('../data/voiceClipsEn').then((m) => m.VOICE_CLIPS),
   te: () => import('../data/voiceClips').then((m) => m.VOICE_CLIPS),
+  hi: () => import('../data/voiceClipsHi').then((m) => m.VOICE_CLIPS),
 };
+const LANGS = Object.keys(TABLES) as VoiceLang[];
 let voice: AudioPlayer | null = null;
 const clips: Partial<Record<VoiceLang, Record<string, number>>> = {};
 const lastPick: Record<string, string> = {};
@@ -133,7 +147,7 @@ let queue: string[] = [];
 
 /**
  * Says these recorded lines one after another, replacing whatever is being said.
- * The keys are listed in english-audio/lines.txt and telugu-audio/lines.txt in the open-map-lab repo; missing ones are skipped.
+ * The keys are listed in english-audio/, telugu-audio/ and hindi-audio/lines.txt in the open-map-lab repo; missing ones are skipped.
  * A key with numbered wordings (quiz.wrong.1, quiz.wrong.2 …) plays one of them, never the same twice in a row.
  */
 export function say(...keys: (string | false | undefined)[]) {
@@ -149,6 +163,8 @@ async function speak() {
   const request = (queue = [...said]);
   try {
     voice?.pause();
+    // the saved language and on/off, not the defaults; no await once read, so an answer's line starts at once
+    if (!ready) await loaded;
     if (!settings.voice || !request.length) return;
     const lang = settings.voiceLang;
     clips[lang] ??= await TABLES[lang]();
@@ -192,13 +208,10 @@ function pickClip(table: Record<string, number>, key: string) {
   return table[k];
 }
 
-/** English, then Telugu, then off. */
+/** English, then Telugu, then Hindi, then off. */
 export function toggleVoice() {
-  settings = !settings.voice
-    ? { ...settings, voice: true, voiceLang: 'en' }
-    : settings.voiceLang === 'en'
-      ? { ...settings, voiceLang: 'te' }
-      : { ...settings, voice: false };
+  const next = LANGS[LANGS.indexOf(settings.voiceLang) + 1];
+  settings = !settings.voice ? { ...settings, voice: true, voiceLang: LANGS[0] } : next ? { ...settings, voiceLang: next } : { ...settings, voice: false };
   save();
   speak();
 }

@@ -660,10 +660,12 @@
 /* ---------- languages, reading aloud, learn / test modes, review, settings ---------- */
 @layer components {
   html[lang="te"] body { line-height: 1.5; }
-  /* spacing letters apart breaks Telugu conjuncts */
-  html[lang="te"] * { letter-spacing: 0 !important; }
-  html[lang="te"] .qtext, html[lang="te"] .res-msg, html[lang="te"] .modal h2 { line-height: 1.3; letter-spacing: 0; }
-  .lang-btn .lang-label { font-family: system-ui, sans-serif; /* the phone's own Telugu: saves English users a 121 KB font */ font-weight: 600; font-size: 0.82em; }
+  /* spacing letters apart breaks Telugu conjuncts and the Hindi head line */
+  html[lang="te"] *, html[lang="hi"] * { letter-spacing: 0 !important; }
+  html:is([lang="te"], [lang="hi"]) :is(.qtext, .res-msg, .modal h2) { line-height: 1.3; }
+  .lang-btn .lang-label { font-weight: 600; font-size: 0.82em; }
+  /* language names in the system font, so two letters don't download a whole web font */
+  .lang-label, .seg[data-k="lang"] button { font-family: system-ui, sans-serif; }
 
   .qmeta { gap: 8px; }
   .qmeta .qnum { margin-left: auto; }

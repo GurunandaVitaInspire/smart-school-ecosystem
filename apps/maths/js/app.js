@@ -114,6 +114,7 @@ function viewLevel(id) {
     </div></section>`;
   const root = $('.level', app), th = $('.theatre', root);
   stagger([$('.level-head', root), th], 110);
+  Voice.prefetch([`${g.id}.big`, `${g.id}.real`]); // downloads while the curtain is up
   mountCloth(th, `<h2>${g.icon} ${gt(g, 'topic') || gt(g, 'title')}</h2><p class="cm-game">🎮 ${gt(g, 'title')}</p><p>${t('curtain_p')}</p>`, () => {
     stagger($$('.concept > *', root), 90, 650);
     setTimeout(() => $('.mascot .bulbo', root)?.classList.add('bounce'), 1300);

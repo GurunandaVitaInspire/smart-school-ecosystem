@@ -1,8 +1,8 @@
 import '../shared/base.css';
 import './blood.css';
 import { gsap } from 'gsap';
-import { makeT, applyI18n, toggleLang, onLang, lang, L, both } from '../shared/i18n.js';
-import { sfx, soundOn, setSound, narrate, stopSpeak } from '../shared/sound.js';
+import { makeT, applyI18n, toggleLang, onLang, lang, L, both, nextLangName } from '../shared/i18n.js';
+import { sfx, soundOn, setSound, narrate, stopSpeak, prefetchClips } from '../shared/sound.js';
 import { voiceToggle, wireListen, listenBtn, sayBtn } from '../shared/voiceui.js';
 import { xpChip, addXP, unlock, markSeen } from '../shared/xp.js';
 import { confetti, burst, shuffle, pick, reduceMotion } from '../shared/fx.js';
@@ -40,7 +40,7 @@ wireListen();
 const langHooks = [];
 function applyLang() {
   applyI18n(document, t);
-  $('#langBtn').textContent = lang === 'en' ? 'తెలుగు' : 'English';
+  $('#langBtn').textContent = nextLangName();
   fillIcons();
   document.title = t('appTitle') + ' – ZPHS Gurajanapalli';
   paintHeroTitle();
@@ -903,6 +903,8 @@ function startQuiz() {
   nextQ();
 }
 function nextQ() {
+  const qi = QUIZ.indexOf(quiz.list[quiz.idx].q);
+  prefetchClips(['common.correct', 'rq.ans.' + qi, 'rq.why.' + qi]); // the answer's voice is ready the moment it is needed
   quiz.chosen = null;
   quiz.timedOut = false;
   quiz.deadline = performance.now() + QSEC * 1000;

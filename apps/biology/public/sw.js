@@ -14,26 +14,31 @@ self.addEventListener('activate', (e) => {
 });
 
 /** Save files listed in precache.json. shellOnly skips the big 3D models and voice clips;
- *  lang saves only that language's voice clips (the other folder is fetched when first played). */
+ *  lang saves only that language's voice clips (the other folders are fetched when first played). */
 async function precacheAll(port, shellOnly = false, lang) {
+  // answer before any download, so the page knows this helper heard it and does not ask again the old way
+  port && port.postMessage({ done: 0, total: 1 });
   try {
     const res = await fetch(BASE + 'precache.json', { cache: 'no-store' });
     let { urls } = await res.json();
     if (shellOnly) urls = urls.filter((u) => !/^(models|voice)\//.test(u.slice(BASE.length)));
     else if (lang) urls = urls.filter((u) => !u.startsWith(BASE + 'voice/') || u.startsWith(`${BASE}voice/${lang}/`));
-    port && port.postMessage({ done: 0, total: urls.length }); // answer at once, so the page knows this helper heard it
     const cache = await caches.open(CACHE);
-    let done = 0;
-    for (const u of urls) {
-      try {
-        if (!(await cache.match(u))) {
-          const r = await fetch(u);
-          if (r.ok) await cache.put(u, r);
-        }
-      } catch (_) {}
-      done++;
-      port && port.postMessage({ done, total: urls.length });
-    }
+    let done = 0, next = 0;
+    // a few downloads at a time: one by one, each file waits a full round trip on slow networks
+    const worker = async () => {
+      while (next < urls.length) {
+        const u = urls[next++];
+        try {
+          if (!(await cache.match(u))) {
+            const r = await fetch(u);
+            if (r.ok) await cache.put(u, r);
+          }
+        } catch (_) {}
+        port && port.postMessage({ done: ++done, total: urls.length });
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
     port && port.postMessage({ finished: true });
   } catch (err) {
     port && port.postMessage({ error: String(err) });

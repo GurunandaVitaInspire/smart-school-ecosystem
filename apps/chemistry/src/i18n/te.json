@@ -522,7 +522,7 @@
   "Super!": "సూపర్!",
   "Superb!": "అద్భుతం!",
   "Superstar scientist": "సూపర్‌స్టార్ శాస్త్రవేత్త",
-  "Switch between English and Telugu, light and dark, and turn the music, sounds or my voice on and off. The gear opens Settings for voices.": "ఇంగ్లీష్, తెలుగు మధ్య, లైట్, డార్క్ మధ్య మార్చుకో; సంగీతం, శబ్దాలు లేదా నా గొంతును ఆన్, ఆఫ్ చేయి. గేర్ బటన్ గొంతుల కోసం సెట్టింగ్‌లను తెరుస్తుంది.",
+  "Switch between English, Telugu and Hindi, light and dark, and turn the music, sounds or my voice on and off. The gear opens Settings for voices.": "ఇంగ్లీష్, తెలుగు, హిందీ మధ్య, లైట్, డార్క్ మధ్య మార్చుకో; సంగీతం, శబ్దాలు లేదా నా గొంతును ఆన్, ఆఫ్ చేయి. గేర్ బటన్ గొంతుల కోసం సెట్టింగ్‌లను తెరుస్తుంది.",
   "Symbol": "సంకేతం",
   "Symbol of {name}": "{name} సంకేతం ఏది?",
   "Symbol {sym}. Atomic number {z}. Atomic mass {m} u.": "సంకేతం {sym}. పరమాణు సంఖ్య {z}. పరమాణు ద్రవ్యరాశి {m} u.",
@@ -689,5 +689,5 @@
   "The right answer is {a}.": "సరైన జవాబు {a}.",
   "You got this one right.": "ఇది నువ్వు సరిగ్గా చెప్పావు.",
   "{latin} belongs to {el}. See the glowing box? Drag it there.": "{latin} అనేది {el} కి చెందినది. మెరుస్తున్న పెట్టె చూశావా? దాన్ని అక్కడికి లాగు.",
-  "English and Telugu play a recorded voice.": "ఇంగ్లీష్‌లో, తెలుగులో రికార్డ్ చేసిన గొంతు వినిపిస్తుంది."
+  "English, Telugu and Hindi play a recorded voice.": "ఇంగ్లీష్‌లో, తెలుగులో, హిందీలో రికార్డ్ చేసిన గొంతు వినిపిస్తుంది."
 }

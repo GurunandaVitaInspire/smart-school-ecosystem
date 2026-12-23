@@ -88,12 +88,15 @@ const Voice = {
       .replace(/\s\+\s/g, ' plus ').replace(/=/g, ' equals ').replace(/°/g, ' degrees')
       .replace(/\s+/g, ' ').trim();
   },
-  /* play recorded clips (audio/te or audio/en) one after another */
+  url(id) { return `audio/${VARIANTS[State.lang] ? State.lang : 'en'}/${id}.mp3`; }, // audio/te, audio/hi, audio/en
+  /* start downloading clips that will play soon; the browser cache then serves them, so the voice starts without a wait */
+  prefetch(ids) { if (State.voice) ids.forEach(id => fetch(this.url(id)).catch(() => { })); },
+  /* play recorded clips one after another */
   play(ids) {
     if (!ids.length) return; // nothing recorded: leave what is playing alone
     this.stop(); if (!State.voice) return;
-    const dir = State.lang === 'te' ? 'te' : 'en', seq = this.seq = {};
-    const list = ids.map(id => { const a = new Audio(`audio/${dir}/${id}.mp3`); a.preload = 'auto'; return a; }); // all fetched at once: no gap between clips
+    const seq = this.seq = {};
+    const list = ids.map(id => { const a = new Audio(this.url(id)); a.preload = 'auto'; return a; }); // all fetched at once: no gap between clips
     let i = 0;
     const next = from => {
       if (this.seq !== seq || from !== this.clip) return; // stopped, or this clip already moved on

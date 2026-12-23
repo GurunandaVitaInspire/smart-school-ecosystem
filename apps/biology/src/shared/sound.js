@@ -1,4 +1,5 @@
 // Synthesised sound effects (no files to download) and spoken explanations.
+import { choice } from './i18n.js';
 const KEY = 'bio-sound';
 let on = true;
 try {
@@ -116,7 +117,7 @@ export const stopSpeak = () => {
 };
 
 /* ---------------- Spoken explanations ---------------- */
-// Explanations play recorded clips from /voice/<lang>/ (Telugu and English). Any clip that fails to load
+// Explanations play recorded clips from /voice/<lang>/ (Telugu, English and Hindi). Any clip that fails to load
 // is read with the device's own voice. If the device has no Telugu voice, the English version is read
 // instead and a one-time notice is sent.
 let clipRun = 0; // goes up whenever playback is stopped or replaced
@@ -130,6 +131,7 @@ function stopClips() {
 }
 export const clipUrl = (key, l) => `${import.meta.env.BASE_URL}voice/${l}/${key.replace('+', '-pos').replace('−', '-neg')}.mp3`;
 // Decoded clips are big (about 3 MB per 15 s), so only the last few are kept, for "Listen again".
+// The compressed files stay in the browser and offline caches anyway.
 const decoded = new Map();
 function loadClip(a, url) {
   let p = decoded.get(url);
@@ -141,33 +143,41 @@ function loadClip(a, url) {
     });
   decoded.set(url, p);
   p.catch(() => decoded.delete(url));
-  if (decoded.size > 8) decoded.delete(decoded.keys().next().value);
+  if (decoded.size > 3) decoded.delete(decoded.keys().next().value);
   return p;
 }
+// All clips start downloading at once, and each plays as soon as it is ready (after the one before it).
 async function playClips(keys, l, onFail) {
   const run = ++clipRun;
   clipBusy = true;
   try {
     const a = ac();
-    const bufs = await Promise.all(keys.map((k) => loadClip(a, clipUrl(k, l))));
-    if (run !== clipRun) return;
-    let at = a.currentTime + 0.03;
-    clipSrcs = bufs.map((b) => {
+    const loads = keys.map((k) => loadClip(a, clipUrl(k, l)));
+    let at = 0;
+    for (const p of loads) {
+      const b = await p;
+      if (run !== clipRun) return;
       const s = a.createBufferSource();
       s.buffer = b;
       s.connect(a.destination);
+      at = Math.max(at, a.currentTime + 0.03);
       s.start(at);
       at += b.duration + 0.25;
-      return s;
-    });
+      clipSrcs.push(s);
+    }
     clipSrcs.at(-1).onended = () => {
       if (run === clipRun) clipBusy = false;
     };
   } catch (_) {
     if (run !== clipRun) return;
-    clipBusy = false;
+    stopClips(); // a later clip failed: stop the ones already playing, so the device voice does not talk over them
     onFail();
   }
+}
+/** Download clips ahead of time (e.g. a quiz answer while its question is on screen), so they start at once. */
+export function prefetchClips(keys) {
+  if (!voiceOn || !on) return;
+  keys.forEach((k) => fetch(clipUrl(k, choice)).catch(() => {}));
 }
 /** True while an explanation is loading or being spoken. */
 export const isSpeaking = () => clipBusy || !!window.speechSynthesis?.speaking;
@@ -209,7 +219,8 @@ export function narrate(text, l, { force = false } = {}) {
   if ((!voiceOn || !on) && !force) return false;
   stopSpeak();
   if (text.clips) {
-    playClips(text.clips, l, () => readAloud(text, l));
+    // clips follow the chosen language (Hindi plays Hindi clips while its screen text is English)
+    playClips(text.clips, choice, () => readAloud(text, l));
     return true;
   }
   return readAloud(text, l);

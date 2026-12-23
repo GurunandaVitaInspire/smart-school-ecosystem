@@ -105,12 +105,12 @@ export function speakable(html) {
 export function speak(text, { onStart, onEnd, force = false, parts, optional = false } = {}) {
   if ((!force && (!state.voice || !state.sound)) || !text) return false;
   const list = parts || [text];
-  // recorded clips when every part of the line has one: Telugu if chosen, else English; anything else uses the device's voice
-  const te = lang === 'te' && voices.te && list.map((p) => clipOf('te', p));
-  if (optional && te && !te.every(Boolean)) return false; // extra feedback with no Telugu clip yet: stay quiet, don't switch language
+  // recorded clips when every part of the line has one: the chosen language (Telugu, Hindi), else English; anything else uses the device's voice
+  const own = lang !== 'en' && voices[lang] && list.map((p) => clipOf(lang, p));
+  if (optional && own && !own.every(Boolean)) return false; // extra feedback with no clip in the chosen language yet: stay quiet, don't switch language
   const en = list.map((p) => clipOf('en', p));
   stopSpeech();
-  if (te && te.every(Boolean)) { playClips(te.map((n) => clipUrl('te', n)), list, onStart, onEnd); return true; }
+  if (own && own.every(Boolean)) { playClips(own.map((n) => clipUrl(lang, n)), list, onStart, onEnd); return true; }
   if (en.every(Boolean)) { playClips(en.map((n) => clipUrl('en', n)), list, onStart, onEnd); return true; }
   return sayEnglish(text, onStart, onEnd);
 }
@@ -142,12 +142,13 @@ export function stopSpeech() {
   try { speechSynthesis.cancel(); } catch { /* ignore */ }
 }
 
-/* ---- Recorded narration: clips in /en/NNN.mp3 and /te/NNN.mp3, looked up by the English line they replace ---- */
-const RECORDED = { // bump a cache name when its clips are re-recorded; old copies are then dropped (sw.js keeps any ssl-en-* / ssl-te-*)
-  en: { rows: () => import('../data/en-voice.json'), cache: 'ssl-en-v1' },
-  te: { rows: () => import('../data/te-voice.json'), cache: 'ssl-te-v1' },
+/* ---- Recorded narration: clips in /<language>/NNN.mp3, looked up by the English line they replace ---- */
+const RECORDED = { // bump a cache name when its clips are re-recorded; old copies are then dropped (sw.js keeps any ssl-<language>-*)
+  en: { rows: () => import('../data/en-voice.json'), cache: 'ssl-en-v1', label: 'EN' },
+  te: { rows: () => import('../data/te-voice.json'), cache: 'ssl-te-v1', label: 'తె' },
+  hi: { rows: () => import('../data/hi-voice.json'), cache: 'ssl-hi-v1', label: 'हि' },
 };
-let lang = (() => { try { return localStorage.getItem('ssl.lang') || 'en'; } catch { return 'en'; } })();
+let lang = (() => { try { const l = localStorage.getItem('ssl.lang'); return l in RECORDED ? l : 'en'; } catch { return 'en'; } })();
 const voices = {}; // language -> { map, patterns }, once its clip list has loaded
 let clip = null, clipEnd = null;
 const norm = (t) => String(t) // keep in step with tools/check-te.mjs
@@ -157,14 +158,16 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const clipOf = (l, p) => { const v = voices[l]; if (!v) return undefined; const t = norm(p); return v.map.get(t) ?? v.patterns.find(([re]) => re.test(t))?.[1]; };
 
 function playClips(urls, texts, onStart, onEnd) {
+  const parts = urls.map((u) => new Audio(u)); // every part starts loading now: no pause mid-line while the next one downloads
   let i = 0; clipEnd = onEnd;
   const next = () => {
-    if (i === urls.length) { clip = null; clipEnd = null; onEnd?.(); return; }
-    const u = urls[i++], a = new Audio(u); clip = a;
+    if (i === parts.length) { clip = null; clipEnd = null; onEnd?.(); return; }
+    const u = urls[i], a = parts[i++]; clip = a;
     const go = () => { if (clip === a) next(); }; // ignore clips already stopped or replaced
     a.onended = () => { keep(u); go(); };
     // clip not downloaded and no internet: say the rest of the line with the device's voice rather than nothing
     a.onerror = () => { if (clip !== a) return; clip = null; clipEnd = null; sayEnglish(texts.slice(i - 1).join(' '), null, onEnd); };
+    if (a.error) { a.onerror(); return; } // failed while loading ahead, before it had a handler
     a.play().catch((e) => { if (e.name === 'NotAllowedError') go(); }); // load failures arrive as onerror
   };
   next(); onStart?.();
@@ -186,11 +189,14 @@ async function loadVoice(l) {
 function keep(u) {
   if ('caches' in window) caches.open(RECORDED[u.slice(0, 2)].cache).then((c) => c.match(u).then((hit) => hit || c.add(u))).catch(() => {});
 }
-export function language() { return lang; }
-export function setLanguage(l) {
+/** Short label for the language button: EN, తె, हि. */
+export function languageLabel() { return RECORDED[lang].label; }
+/** The language button steps through English, Telugu and Hindi. */
+export function nextLanguage() { const ls = Object.keys(RECORDED); setLanguage(ls[(ls.indexOf(lang) + 1) % ls.length]); }
+function setLanguage(l) {
   lang = l; try { localStorage.setItem('ssl.lang', l); } catch { /* storage unavailable */ }
   stopSpeech();
   loadVoice(l).catch(() => {});
 }
-loadVoice('en').catch(() => {}); // English clips also stand in for any line Telugu has no clip for
-if (lang === 'te') loadVoice('te').catch(() => {});
+loadVoice('en').catch(() => {}); // English clips also stand in for any line Telugu or Hindi has no clip for
+if (lang !== 'en') loadVoice(lang).catch(() => {});

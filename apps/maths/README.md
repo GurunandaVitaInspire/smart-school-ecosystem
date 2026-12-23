@@ -1,6 +1,6 @@
 # Math Trail
 
-An interactive, game-based maths journey for students, from the basics up to Class 10 (CBSE). It is available in English and Telugu.
+An interactive, game-based maths journey for students, from the basics up to Class 10 (CBSE). It is available in English and Telugu, with recorded voice in English, Telugu and Hindi.
 
 Students travel a road map of 15 stops. Each stop opens with a curtain reveal of one "big idea", then a hands-on game: hopping frogs, balance scales, parabola cannons, a trig telescope, a mean seesaw, a probability lab and more. Every wrong answer is explained, read aloud and saved to a Mistake Notebook for revision.
 
