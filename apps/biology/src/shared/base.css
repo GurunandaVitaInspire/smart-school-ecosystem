@@ -91,10 +91,18 @@ html[lang='te'] em {
   font-style: normal;
 }
 /* Hindi: the phone's own Devanagari font (no extra download); letter spacing and slant break its joined top line */
+/* Only the English letters of Anek Telugu: its Telugu file (137 KB) also claims the Hindi full stop "।", so Hindi pages downloaded it */
+@font-face {
+  font-family: 'Anek Latin';
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('@fontsource-variable/anek-telugu/files/anek-telugu-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
 html[lang='hi'] {
-  --display: 'Fraunces Variable', 'Noto Sans Devanagari', 'Nirmala UI', 'Noto Serif Telugu Variable', sans-serif;
+  --display: 'Fraunces Variable', 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
   --display-te: var(--display);
-  --font: 'Anek Telugu Variable', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+  --font: 'Anek Latin', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
   --hand: var(--font);
 }
 html[lang='hi'] * {

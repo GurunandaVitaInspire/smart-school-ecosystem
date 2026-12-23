@@ -345,5 +345,7 @@
   addEventListener('hashchange', render);
   render();
 </script>
+<!-- fetch an app's page as soon as a card is touched or hovered, before the tap ends -->
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a.app"},"eagerness":"moderate"}]}</script>
 </body>
 </html>

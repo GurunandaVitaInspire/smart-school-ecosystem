@@ -62,8 +62,13 @@
   --info: oklch(0.746 0.16 232.66);
 }
 
+/* download only the chosen language's font (about 120 KB each); the language button's own letters use the phone's font */
+:root { --lang-font: ui-sans-serif; }
+:root[lang="te"] { --lang-font: "Noto Sans Telugu"; }
+:root[lang="hi"] { --lang-font: "Noto Sans Devanagari"; }
+
 @theme inline {
-  --font-sans: "Geist", "Noto Sans Telugu", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", var(--lang-font), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

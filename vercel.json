@@ -47,7 +47,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
     },
     {
-      "source": "/:app(physics|biology)/:dir(thumbs|boards|models|draco)/(.*)",
+      "source": "/:app(physics|biology|chemistry)/:dir(thumbs|boards|models|draco|plates|mascot)/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
     },
     {

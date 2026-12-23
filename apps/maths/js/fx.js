@@ -5,7 +5,6 @@
 function mathDeskSVG() {
   const enter = (begin, dy = -34) => `<animate attributeName="opacity" from="0" to="1" begin="${begin}s" dur=".7s" fill="freeze"/>
     <animateTransform attributeName="transform" type="translate" additive="sum" from="0 ${dy}" to="0 0" begin="${begin}s" dur=".9s" fill="freeze" calcMode="spline" keySplines=".22 1 .36 1" keyTimes="0;1"/>`;
-  const drift = (dur, dy = 8) => `<animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 ${-dy};0 0" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/>`;
   // ruler ticks
   let ruler = '';
   for (let mm = 0; mm <= 150; mm++) { const x = 20 + mm * 4.8, L = mm % 10 === 0 ? 26 : mm % 5 === 0 ? 18 : 10; ruler += `<line x1="${x}" y1="0" x2="${x}" y2="${L}" stroke="#5a4320" stroke-width="${mm % 10 ? 1 : 1.6}"/>`; if (mm % 10 === 0) ruler += `<text x="${x}" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#5a4320" font-family="Nunito">${mm / 10}</text>`; }
@@ -31,7 +30,7 @@ function mathDeskSVG() {
   </defs>
 
   <!-- faint chalk symbols -->
-  ${chalk.map(([s, x, y, fs, r], k) => `<g class="px" data-d="${(k % 3) * 3 + 3}"><g transform="translate(${x} ${y}) rotate(${r})" opacity="0"><text font-family="Caveat, cursive" font-weight="700" font-size="${fs}" fill="#1E1B3A" fill-opacity=".14" text-anchor="middle">${s}</text>${enter(.15 + k * .06, -12)}${drift(5 + (k % 4), 6)}</g></g>`).join('')}
+  ${chalk.map(([s, x, y, fs, r], k) => `<g class="px" data-d="${(k % 3) * 3 + 3}"><g transform="translate(${x} ${y}) rotate(${r})" opacity="0"><text font-family="Caveat, cursive" font-weight="700" font-size="${fs}" fill="#1E1B3A" fill-opacity=".14" text-anchor="middle">${s}</text>${enter(.15 + k * .06, -12)}</g></g>`).join('')}
 
   <!-- graph paper with a parabola being drawn -->
   <g class="px" data-d="16"><g transform="translate(1020 70) rotate(6)" opacity="0" filter="url(#dsh)">
@@ -47,7 +46,7 @@ function mathDeskSVG() {
 
   <!-- sticky note -->
   <g class="px" data-d="12"><g transform="translate(1390 300) rotate(-8)" opacity="0" filter="url(#dsh2)">
-    ${enter(.55)}${drift(6, 5)}
+    ${enter(.55)}
     <path d="M0 0 H170 V150 L140 170 H0 Z" fill="#ff9ec4"/><path d="M140 170 L170 150 H140 Z" fill="#e57ea8"/>
     <text x="85" y="72" text-anchor="middle" font-family="Caveat, cursive" font-size="44" font-weight="700" fill="#1E1B3A">x = ?</text>
     <text x="85" y="120" text-anchor="middle" font-family="Caveat, cursive" font-size="28" font-weight="700" fill="#1E1B3A" opacity=".75">find me!</text>
@@ -118,8 +117,8 @@ function mathDeskSVG() {
     ${die(pip(-20, -20) + pip(20, -20) + pip(-20, 20) + pip(20, 20) + pip(-20, 0) + pip(20, 0))}
   </g></g>
 
-  <!-- sparkles -->
-  ${[[640, 70], [930, 210], [180, 420], [1500, 220], [760, 820]].map(([x, y], k) => `<g transform="translate(${x} ${y})"><path d="M0 -18 L4 -4 L18 0 L4 4 L0 18 L-4 4 L-18 0 L-4 -4 Z" fill="#fffdf8"><animateTransform attributeName="transform" type="scale" values="0;1.2;0" dur="2.4s" begin="${1.5 + k * .45}s" repeatCount="indefinite"/></path></g>`).join('')}
+  <!-- sparkles: once, not forever: each frame repaints this whole shadowed drawing, twice -->
+  ${[[640, 70], [930, 210], [180, 420], [1500, 220], [760, 820]].map(([x, y], k) => `<g transform="translate(${x} ${y})"><path d="M0 -18 L4 -4 L18 0 L4 4 L0 18 L-4 4 L-18 0 L-4 -4 Z" fill="#fffdf8"><animateTransform attributeName="transform" type="scale" values="0;1.2;.8" dur="2.4s" begin="${1.5 + k * .45}s" fill="freeze"/></path></g>`).join('')}
 </svg>`;
 }
 
