@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { useT } from '../../lib/text';
 import { colors, fonts } from '../../theme';
 import { Button, Chip, Label } from '../ui';
 
@@ -31,6 +32,7 @@ type Props = {
 
 /** Slide-up sheet (centred card on big screens) with a game's options and a big Play button. */
 export function SetupSheet({ open, onClose, title, subtitle, art, tint, groups, note, playLabel, onPlay, board, s }: Props) {
+  const t = useT();
   const v = useRef(new Animated.Value(0)).current;
   // only mounted while open (or animating closed), so a closed sheet costs nothing
   const [mounted, setMounted] = useState(open);
@@ -48,7 +50,7 @@ export function SetupSheet({ open, onClose, title, subtitle, art, tint, groups, 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents={open ? 'auto' : 'none'}>
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(34,24,74,0.38)', opacity: v }]}>
-        <Pressable accessibilityLabel="Close" style={StyleSheet.absoluteFill} onPress={onClose} />
+        <Pressable accessibilityLabel={t('Close options')} style={StyleSheet.absoluteFill} onPress={onClose} />
       </Animated.View>
       <View style={[StyleSheet.absoluteFill, { justifyContent: board ? 'center' : 'flex-end', alignItems: 'center' }]} pointerEvents="box-none">
         <Animated.View
@@ -71,7 +73,7 @@ export function SetupSheet({ open, onClose, title, subtitle, art, tint, groups, 
                 <Text style={[styles.title, { fontSize: s(26), lineHeight: s(30) }]}>{title}</Text>
                 <Text style={[styles.subtitle, { fontSize: s(14) }]}>{subtitle}</Text>
               </View>
-              <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.close} hitSlop={10}>
+              <Pressable accessibilityRole="button" accessibilityLabel={t('Close options')} onPress={onClose} style={styles.close} hitSlop={10}>
                 <Svg width={16} height={16} viewBox="0 0 24 24">
                   <Path d="M6 6l12 12M18 6L6 18" stroke={colors.ink} strokeWidth={3} strokeLinecap="round" />
                 </Svg>

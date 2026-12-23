@@ -1,7 +1,7 @@
 import '../shared/base.css';
 import './hub.css';
 import { gsap } from 'gsap';
-import { makeT, applyI18n, toggleLang, onLang, lang, choice, nextLangName } from '../shared/i18n.js';
+import { makeT, applyI18n, toggleLang, onLang, lang, nextLangName } from '../shared/i18n.js';
 import { sfx, soundOn, setSound } from '../shared/sound.js';
 import { xpChip, getProgress, BADGES, showBadges } from '../shared/xp.js';
 import { toast, reduceMotion } from '../shared/fx.js';
@@ -39,6 +39,12 @@ const t = makeT({
     savedBtn: 'Saved for offline',
     noOffline: 'Offline saving is not available here.',
     badges: 'My badges',
+    // aria-labels and picture descriptions (no Telugu yet: it falls back to these)
+    aBrand: 'Bio Explorer',
+    aSound: 'Sound',
+    aBack: 'Back',
+    alt1: 'Red blood cells',
+    alt2: 'Heart, lungs, liver and kidneys',
   },
   te: {
     brand: 'బయో ఎక్స్‌ప్లోరర్',
@@ -65,6 +71,37 @@ const t = makeT({
     savedBtn: 'ఆఫ్‌లైన్‌కు సేవ్ అయింది',
     noOffline: 'ఇక్కడ ఆఫ్‌లైన్ సేవ్ అందుబాటులో లేదు.',
     badges: 'నా బ్యాడ్జీలు',
+  },
+  hi: {
+    brand: 'बायो एक्सप्लोरर',
+    note: 'नन्हे खोजियों के लिए जीव विज्ञान की यात्रा',
+    title: 'जीवन एक <em>जीती-जागती धरती</em> है',
+    sub: 'आपका दिल एक सूरज है। आपके फेफड़े पेड़ हैं। आपका खून एक नदी है। आइए, अपने अंदर की धरती को देखिए।',
+    begin: 'यात्रा शुरू कीजिए',
+    hint: 'या सूरज को छुइए',
+    choose: 'एक दुनिया चुनिए',
+    w1: 'लाल नदी',
+    w1k: 'ब्लड ग्रुप',
+    w1d: 'रेड सेल से मिलिए, लैब में खून मिलाइए, ब्लड बैंक में मरीज़ों को बचाइए और जानिए कि आपका खून A, B, AB या O क्यों है।',
+    w2: 'जीती-जागती धरती',
+    w2k: 'मानव शरीर · चार अंग',
+    w2d: 'दिल, फेफड़े, लिवर और किडनी को 3D में देखिए, ब्लड सेल पर बैठकर इनके बीच सफ़र कीजिए, और हर एक के अंदर जाइए।',
+    enter: 'अंदर चलिए',
+    n1: 'दिल = सूरज',
+    n2: 'फेफड़े = पेड़',
+    n3: 'लिवर = पहाड़ी',
+    n4: 'किडनी = झीलें',
+    offline: 'ऑफ़लाइन के लिए सेव कीजिए',
+    saving: 'सेव हो रहा है… {p}%',
+    saved: 'सेव हो गया। अब यह बिना इंटरनेट के चलेगा।',
+    savedBtn: 'ऑफ़लाइन के लिए सेव है',
+    noOffline: 'यहाँ ऑफ़लाइन सेव नहीं हो सकता।',
+    badges: 'मेरे बैज',
+    aBrand: 'बायो एक्सप्लोरर',
+    aSound: 'आवाज़',
+    aBack: 'वापस',
+    alt1: 'रेड ब्लड सेल',
+    alt2: 'दिल, फेफड़े, लिवर और किडनी',
   },
 });
 
@@ -210,12 +247,12 @@ function heroEntrance() {
 /* =================== Two worlds artwork =================== */
 function buildWorlds() {
   // real renders of the 3D models (public/thumbs)
-  const art = (id, src, alt) => {
+  const art = (id, src) => {
     const box = document.getElementById(id).parentElement;
-    box.innerHTML = `<span class="world-disc" aria-hidden="true"></span><img src="${src}" alt="${alt}" width="900" height="900" decoding="async">`;
+    box.innerHTML = `<span class="world-disc" aria-hidden="true"></span><img src="${src}" alt="" width="900" height="900" decoding="async">`;
   };
-  art('artBlood', import.meta.env.BASE_URL + 'thumbs/cells.webp', 'Red blood cells');
-  art('artBody', import.meta.env.BASE_URL + 'thumbs/body.webp', 'Heart, lungs, liver and kidneys');
+  art('artBlood', import.meta.env.BASE_URL + 'thumbs/cells.webp');
+  art('artBody', import.meta.env.BASE_URL + 'thumbs/body.webp');
 }
 function paintNotes() {}
 
@@ -307,6 +344,7 @@ addEventListener('popstate', () => (location.hash === '#worlds' ? showWorlds(fal
 /* =================== Language, sound, progress =================== */
 function paint() {
   applyI18n(document, t);
+  document.querySelectorAll('.world-art img').forEach((img, i) => (img.alt = t('alt' + (i + 1))));
   $('#heroTitle').innerHTML = t('title')
     .split(/(<em>.*?<\/em>)/)
     .flatMap((part) => (part.startsWith('<em>') ? [part.replace('<em>', '<em class="w">')] : part.split(' ').filter(Boolean).map((w) => `<span class="w">${w}</span>`)))
@@ -320,7 +358,7 @@ function paint() {
       .map(([id, b]) => `<span class="mini-badge ${p.badges.includes(id) ? '' : 'off'}" title="${b[lang]}">${icon(b.icon)}</span>`)
       .join('') + `<button class="btn ghost" id="badgesBtn" style="min-height:40px">${t('badges')}</button>`;
   $('#badgesBtn').onclick = showBadges;
-  if (isOfflineSaved(choice)) $('#offlineBtn span:last-child').textContent = t('savedBtn');
+  if (isOfflineSaved(lang)) $('#offlineBtn span:last-child').textContent = t('savedBtn');
   fillIcons();
   paintNotes();
 }
@@ -336,7 +374,7 @@ $('#soundBtn').onclick = () => {
 };
 $('#offlineBtn').onclick = async () => {
   const label = $('#offlineBtn span:last-child');
-  const c = choice; // the language being saved, even if the student switches during the download
+  const c = lang; // the language being saved, even if the student switches during the download
   try {
     await saveOffline((d, n) => (label.textContent = t('saving', { p: Math.round((d / n) * 100) })), c);
     markOfflineSaved(c);

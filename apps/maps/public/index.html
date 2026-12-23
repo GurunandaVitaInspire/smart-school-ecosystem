@@ -33,6 +33,31 @@
         height: 100%;
         flex: 1;
       }
+      /* spaced-out letters break the joined Hindi script */
+      html[lang='hi'] * {
+        letter-spacing: 0 !important;
+      }
+      /* room for the marks above Hindi letters, which one-line text would cut off */
+      html[lang='hi'] [dir='auto'] {
+        padding-top: 0.3em;
+        margin-top: -0.2em;
+      }
+      /* the heading fonts have no Hindi letters: use the device's bold ones */
+      @font-face {
+        font-family: Baloo2_800ExtraBold;
+        src: local('Nirmala UI Bold'), local('Noto Sans Devanagari Bold'), local('Kohinoor Devanagari Bold');
+        unicode-range: U+0900-097F, U+200C-200D;
+      }
+      @font-face {
+        font-family: Nunito_800ExtraBold;
+        src: local('Nirmala UI Bold'), local('Noto Sans Devanagari Bold'), local('Kohinoor Devanagari Bold');
+        unicode-range: U+0900-097F, U+200C-200D;
+      }
+      @font-face {
+        font-family: Nunito_900Black;
+        src: local('Nirmala UI Bold'), local('Noto Sans Devanagari Bold'), local('Kohinoor Devanagari Bold');
+        unicode-range: U+0900-097F, U+200C-200D;
+      }
     </style>
   </head>
 

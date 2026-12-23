@@ -1,5 +1,5 @@
 // Synthesised sound effects (no files to download) and spoken explanations.
-import { choice } from './i18n.js';
+import { lang } from './i18n.js';
 const KEY = 'bio-sound';
 let on = true;
 try {
@@ -118,7 +118,7 @@ export const stopSpeak = () => {
 
 /* ---------------- Spoken explanations ---------------- */
 // Explanations play recorded clips from /voice/<lang>/ (Telugu, English and Hindi). Any clip that fails to load
-// is read with the device's own voice. If the device has no Telugu voice, the English version is read
+// is read with the device's own voice. If the device has no voice for the chosen language, the English version is read
 // instead and a one-time notice is sent.
 let clipRun = 0; // goes up whenever playback is stopped or replaced
 let clipSrcs = [];
@@ -177,7 +177,7 @@ async function playClips(keys, l, onFail) {
 /** Download clips ahead of time (e.g. a quiz answer while its question is on screen), so they start at once. */
 export function prefetchClips(keys) {
   if (!voiceOn || !on) return;
-  keys.forEach((k) => fetch(clipUrl(k, choice)).catch(() => {}));
+  keys.forEach((k) => fetch(clipUrl(k, lang)).catch(() => {}));
 }
 /** True while an explanation is loading or being spoken. */
 export const isSpeaking = () => clipBusy || !!window.speechSynthesis?.speaking;
@@ -199,7 +199,7 @@ if (typeof window !== 'undefined' && window.speechSynthesis) {
 }
 const findVoice = (l) => {
   const norm = (v) => v.lang.toLowerCase().replace('_', '-');
-  if (l === 'te') return voices.find((v) => norm(v).startsWith('te'));
+  if (l !== 'en') return voices.find((v) => norm(v).startsWith(l));
   return voices.find((v) => norm(v) === 'en-in') || voices.find((v) => norm(v).startsWith('en'));
 };
 export const voiceEnabled = () => voiceOn;
@@ -210,17 +210,16 @@ export function setVoice(v) {
   } catch (_) {}
   if (!v) stopSpeak();
 }
-let warnedTe = false;
+let warned = false;
 let last = null;
-/** Read an explanation aloud. text: string or { en, te, clips }. force: play even if explanations are switched off. */
+/** Read an explanation aloud. text: string or { en, te, hi, clips }. force: play even if explanations are switched off. */
 export function narrate(text, l, { force = false } = {}) {
   if (!text) return false;
   last = { text, l };
   if ((!voiceOn || !on) && !force) return false;
   stopSpeak();
   if (text.clips) {
-    // clips follow the chosen language (Hindi plays Hindi clips while its screen text is English)
-    playClips(text.clips, choice, () => readAloud(text, l));
+    playClips(text.clips, lang, () => readAloud(text, l));
     return true;
   }
   return readAloud(text, l);
@@ -230,14 +229,14 @@ function readAloud(text, l) {
   if (!voices.length) loadVoices();
   let say = typeof text === 'string' ? text : text[l] ?? text.en;
   let useL = l;
-  if (l === 'te' && !findVoice('te') && voices.length) {
+  if (l !== 'en' && !findVoice(l) && voices.length) {
     if (typeof text === 'object' && text.en) {
       say = text.en;
       useL = 'en';
     }
-    if (!warnedTe) {
-      warnedTe = true;
-      window.dispatchEvent(new CustomEvent('bio-no-telugu-voice'));
+    if (!warned) {
+      warned = true;
+      window.dispatchEvent(new CustomEvent('bio-no-voice'));
     }
   }
   try {
@@ -246,7 +245,7 @@ function readAloud(text, l) {
     const u = new SpeechSynthesisUtterance(String(say).replace(/<[^>]+>/g, ' '));
     const v = findVoice(useL);
     if (v) u.voice = v;
-    u.lang = useL === 'te' ? 'te-IN' : 'en-IN';
+    u.lang = useL + '-IN';
     u.rate = 0.94;
     s.speak(u);
     return true;

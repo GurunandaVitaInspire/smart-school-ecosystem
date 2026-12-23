@@ -31,6 +31,7 @@ so there are no image or audio files to download.
    (progress is saved in the browser).
 
 Voice narration (browser speech), synthesised sound effects, reset and camera controls are in the top bar.
+The language button cycles English, Telugu and Hindi. Hindi changes the voice and all screen text; Telugu changes the voice only.
 
 ## Run locally
 
@@ -68,7 +69,9 @@ Performance and weak-internet support:
 ```
 src/
   main.js, styles.css         app shell + hash router (#/, #/lesson/<slug>, #/lab/<id>)
+  i18n.js                     on-screen Hindi, looked up by the English wording
   data/lessons.js             curriculum: lessons, activities, aims, materials, safety
+  data/hi.json                "English": "Hindi"; reword an English line and its key here must change too
   pages/                      home (lab-console hero + experiment reel), lesson list, experiment page, Play & Learn
   engine/
     Lab.js                    renderer, lab room, camera, drag/tap/slide interactions, test driver

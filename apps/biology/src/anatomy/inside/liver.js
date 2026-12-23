@@ -6,14 +6,14 @@ import { sfx } from '../../shared/sound.js';
 import { icon } from '../../shared/ink.js';
 
 const JOBS = {
-  clean: { icon: 'check', name: { en: 'Clean the blood', te: 'రక్తాన్ని శుభ్రం చేయడం' }, text: { en: 'Harmful things (toxins) come in with the blood. Liver cells break them down and send them out with bile or urine.', te: 'హానికర పదార్థాలు (విషాలు) రక్తంతో వస్తాయి. కాలేయ కణాలు వాటిని విడగొట్టి, పైత్యరసం లేదా మూత్రం ద్వారా బయటకు పంపుతాయి.' } },
-  bile: { icon: 'drop', name: { en: 'Make bile', te: 'పైత్యరసం తయారీ' }, text: { en: 'Bile flows to the gallbladder. When you eat, it squeezes bile into the intestine to break fat into tiny drops.', te: 'పైత్యరసం పిత్తాశయానికి వెళ్తుంది. మీరు తిన్నప్పుడు, అది పైత్యరసాన్ని ప్రేగులోకి పిండి, కొవ్వును చిన్న చుక్కలుగా విడగొడుతుంది.' } },
-  sugar: { icon: 'cell', name: { en: 'Store sugar', te: 'చక్కెర నిల్వ' }, text: { en: 'Extra glucose (sugar) is joined into long chains called glycogen and stored for later energy.', te: 'అదనపు గ్లూకోజ్ (చక్కెర) గ్లైకోజెన్ అనే పొడవైన గొలుసులుగా కలిపి, తర్వాత శక్తి కోసం నిల్వ చేయబడుతుంది.' } },
-  protein: { icon: 'pipette', name: { en: 'Make proteins', te: 'ప్రోటీన్ల తయారీ' }, text: { en: 'The liver makes important proteins, like the ones that help blood clot when you get a cut.', te: 'దెబ్బ తగిలినప్పుడు రక్తం గడ్డకట్టడానికి సహాయపడే వంటి ముఖ్యమైన ప్రోటీన్లను కాలేయం తయారు చేస్తుంది.' } },
+  clean: { icon: 'check', name: { en: 'Clean the blood', te: 'రక్తాన్ని శుభ్రం చేయడం', hi: 'खून साफ़ करना' }, text: { en: 'Harmful things (toxins) come in with the blood. Liver cells break them down and send them out with bile or urine.', te: 'హానికర పదార్థాలు (విషాలు) రక్తంతో వస్తాయి. కాలేయ కణాలు వాటిని విడగొట్టి, పైత్యరసం లేదా మూత్రం ద్వారా బయటకు పంపుతాయి.', hi: 'नुकसानदेह चीज़ें (विष) खून के साथ आती हैं। लिवर की कोशिकाएँ उन्हें तोड़कर पित्त या पेशाब के साथ बाहर भेज देती हैं।' } },
+  bile: { icon: 'drop', name: { en: 'Make bile', te: 'పైత్యరసం తయారీ', hi: 'पित्त बनाना' }, text: { en: 'Bile flows to the gallbladder. When you eat, it squeezes bile into the intestine to break fat into tiny drops.', te: 'పైత్యరసం పిత్తాశయానికి వెళ్తుంది. మీరు తిన్నప్పుడు, అది పైత్యరసాన్ని ప్రేగులోకి పిండి, కొవ్వును చిన్న చుక్కలుగా విడగొడుతుంది.', hi: 'पित्त पित्ताशय में जाता है। जब आप खाना खाते हैं, तो पित्ताशय पित्त को आँत में निचोड़ता है, जिससे चिकनाई नन्ही बूँदों में टूट जाती है।' } },
+  sugar: { icon: 'cell', name: { en: 'Store sugar', te: 'చక్కెర నిల్వ', hi: 'शक्कर जमा करना' }, text: { en: 'Extra glucose (sugar) is joined into long chains called glycogen and stored for later energy.', te: 'అదనపు గ్లూకోజ్ (చక్కెర) గ్లైకోజెన్ అనే పొడవైన గొలుసులుగా కలిపి, తర్వాత శక్తి కోసం నిల్వ చేయబడుతుంది.', hi: 'फ़ालतू ग्लूकोज़ (शक्कर) को जोड़कर लंबी ज़ंजीरें बनती हैं, जिन्हें ग्लाइकोजन कहते हैं। ये बाद की ऊर्जा के लिए जमा रहती हैं।' } },
+  protein: { icon: 'pipette', name: { en: 'Make proteins', te: 'ప్రోటీన్ల తయారీ', hi: 'प्रोटीन बनाना' }, text: { en: 'The liver makes important proteins, like the ones that help blood clot when you get a cut.', te: 'దెబ్బ తగిలినప్పుడు రక్తం గడ్డకట్టడానికి సహాయపడే వంటి ముఖ్యమైన ప్రోటీన్లను కాలేయం తయారు చేస్తుంది.', hi: 'लिवर ज़रूरी प्रोटीन बनाता है, जैसे वे जो चोट लगने पर खून जमने में मदद करते हैं।' } },
 };
 
 const MARKUP = `
-<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inside the liver">
+<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img">
   <defs>
     <linearGradient id="lvF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c46a4a"/><stop offset=".6" stop-color="#8e3a26"/><stop offset="1" stop-color="#5e2216"/></linearGradient>
     <pattern id="hex" width="28" height="24" patternUnits="userSpaceOnUse"><path d="M7 0h14l7 12-7 12H7L0 12Z" fill="none" stroke="#ffb08f" stroke-opacity=".22" stroke-width="1.4"/></pattern>
@@ -81,11 +81,11 @@ export default function mountLiver(stage, kit, ctx) {
     label(lab, { x: 330, y: 560, tx: 420, ty: 590, text: kit.name('artery'), size: 18 });
     label(lab, { x: 292, y: 480, tx: 170, ty: 590, text: kit.name('duct'), size: 18 });
     dLab.innerHTML = '';
-    label(dLab, { x: 300, y: 300, tx: 300, ty: 40, text: lang2('Central vein', 'కేంద్ర సిర'), size: 24 });
-    label(dLab, { x: 470, y: 200, tx: 540, ty: 120, text: lang2('Portal triad', 'పోర్టల్ త్రయం'), size: 22 });
-    label(dLab, { x: 230, y: 380, tx: 140, ty: 560, text: lang2('Liver cells', 'కాలేయ కణాలు'), size: 22 });
+    label(dLab, { x: 300, y: 300, tx: 300, ty: 40, text: lang3('Central vein', 'కేంద్ర సిర', 'केंद्रीय शिरा'), size: 24 });
+    label(dLab, { x: 470, y: 200, tx: 540, ty: 120, text: lang3('Portal triad', 'పోర్టల్ త్రయం', 'पोर्टल त्रय'), size: 22 });
+    label(dLab, { x: 230, y: 380, tx: 140, ty: 560, text: lang3('Liver cells', 'కాలేయ కణాలు', 'लिवर कोशिकाएँ'), size: 22 });
   }
-  const lang2 = (en, te) => L({ en, te });
+  const lang3 = (en, te, hi) => L({ en, te, hi });
   paintLabels();
 
   /* ----- Liver jobs ----- */

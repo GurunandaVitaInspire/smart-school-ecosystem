@@ -75,7 +75,7 @@ body:not(.on-home) .bga-dim {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-html[lang='te'] .brand-name b {
+html:is([lang='te'], [lang='hi']) .brand-name b {
   font-family: var(--display-te);
 }
 .brand-name small {
@@ -330,7 +330,7 @@ main {
   line-height: 1.02;
   margin: 14px 0 16px;
 }
-html[lang='te'] .hero-title {
+html:is([lang='te'], [lang='hi']) .hero-title {
   font-size: clamp(42px, 6.6vw, 84px);
   line-height: 1.3;
   font-weight: 600;
@@ -397,7 +397,7 @@ html[lang='te'] .hero-title {
   font-size: 21px;
   font-weight: 560;
 }
-html[lang='te'] .tile b {
+html:is([lang='te'], [lang='hi']) .tile b {
   font-family: var(--display-te);
 }
 .tile span span {
@@ -696,7 +696,7 @@ html[lang='te'] .tile b {
   font-style: italic;
   font-size: 18px;
 }
-html[lang='te'] .rule {
+html:is([lang='te'], [lang='hi']) .rule {
   font-family: var(--font);
   font-style: normal;
   font-weight: 600;
@@ -1133,7 +1133,7 @@ html[lang='te'] .rule {
   line-height: 1.3;
   max-width: 34ch;
 }
-html[lang='te'] .qtext {
+html:is([lang='te'], [lang='hi']) .qtext {
   font-family: var(--display-te);
   line-height: 1.5;
 }
@@ -1187,7 +1187,7 @@ html[lang='te'] .qtext {
   font-weight: 460;
   line-height: 1.35;
 }
-html[lang='te'] .insight p {
+html:is([lang='te'], [lang='hi']) .insight p {
   font-family: var(--display-te);
   line-height: 1.6;
 }
@@ -1337,7 +1337,7 @@ body.intro-on main {
   color: var(--ink);
   text-shadow: 0 0 30px var(--paper), 0 0 12px var(--paper);
 }
-html[lang='te'] .intro-line {
+html:is([lang='te'], [lang='hi']) .intro-line {
   font-family: var(--display-te);
   font-weight: 600;
   letter-spacing: 0;

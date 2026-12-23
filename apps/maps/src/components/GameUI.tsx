@@ -3,6 +3,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { playSfx, say, stopVoice, toggleMusic, toggleSfx, toggleVoice, useSoundSettings } from '../lib/sound';
+import { useT } from '../lib/text';
 import { colors, fonts, rate, RATING_LEGEND } from '../theme';
 import { Looping } from './Looping';
 import { BackIcon, ExpandIcon, FlameIcon, MusicIcon, SpeakerIcon, StarIcon, VoiceIcon } from './icons';
@@ -21,9 +22,10 @@ function toggleFullscreen() {
 
 function VoiceButton({ s }: { s: S }) {
   const { voice, voiceLang } = useSoundSettings();
+  const t = useT();
   const label = !voice ? 'Turn English voice on' : { en: 'Switch voice to Telugu', te: 'Switch voice to Hindi', hi: 'Turn voice off' }[voiceLang];
   return (
-    <IconButton accessibilityLabel={label} size={s(42)} onPress={toggleVoice}>
+    <IconButton accessibilityLabel={t(label)} size={s(42)} onPress={toggleVoice}>
       <VoiceIcon size={s(21)} on={voice} lang={voiceLang} />
     </IconButton>
   );
@@ -32,13 +34,14 @@ function VoiceButton({ s }: { s: S }) {
 /** Voice, music and sound-effect toggles. */
 export function SoundButtons({ s }: { s: S }) {
   const { sfx, music } = useSoundSettings();
+  const t = useT();
   return (
     <>
       <VoiceButton s={s} />
-      <IconButton accessibilityLabel={music ? 'Turn music off' : 'Turn music on'} size={s(42)} onPress={toggleMusic}>
+      <IconButton accessibilityLabel={t(music ? 'Turn music off' : 'Turn music on')} size={s(42)} onPress={toggleMusic}>
         <MusicIcon size={s(19)} on={music} />
       </IconButton>
-      <IconButton accessibilityLabel={sfx ? 'Mute sound effects' : 'Unmute sound effects'} size={s(42)} onPress={toggleSfx}>
+      <IconButton accessibilityLabel={t(sfx ? 'Mute sound effects' : 'Unmute sound effects')} size={s(42)} onPress={toggleSfx}>
         <SpeakerIcon size={s(19)} on={sfx} />
       </IconButton>
     </>
@@ -60,12 +63,13 @@ type TopBarProps = {
 
 /** Shared game header: back, title + progress, stars, streak, sound and full-screen controls. */
 export function GameTopBar({ s, board, title, subtitle, done, total, stars, streak, extra }: TopBarProps) {
+  const t = useT();
   const progress = total ? Math.min(1, done / total) : 0;
   useEffect(() => stopVoice, []); // leaving the game
   return (
     <View style={[styles.topBar, { paddingHorizontal: s(14), paddingVertical: s(10), gap: s(10) }]}>
       <IconButton
-        accessibilityLabel="Back"
+        accessibilityLabel={t('Back')}
         size={s(42)}
         onPress={() => {
           playSfx('tap');
@@ -104,7 +108,7 @@ export function GameTopBar({ s, board, title, subtitle, done, total, stars, stre
       {board && extra}
       {board ? <SoundButtons s={s} /> : <VoiceButton s={s} />}
       {Platform.OS === 'web' && board && (
-        <IconButton accessibilityLabel="Toggle full screen" size={s(42)} onPress={toggleFullscreen}>
+        <IconButton accessibilityLabel={t('Toggle full screen')} size={s(42)} onPress={toggleFullscreen}>
           <ExpandIcon size={s(18)} />
         </IconButton>
       )}
@@ -189,6 +193,7 @@ type ResultsProps = {
 
 /** End-of-round card shared by all games. */
 export function RoundResults({ s, board, scores, names, points, stars, newBest, headline, hideBreakdown, voiceFirst, onAgain, onHome }: ResultsProps) {
+  const t = useT();
   const average = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
   const roundStars = average >= 90 ? 3 : average >= 70 ? 2 : average >= 45 ? 1 : 0;
   const message =
@@ -200,25 +205,25 @@ export function RoundResults({ s, board, scores, names, points, stars, newBest, 
     say(voiceFirst, 'round.complete', newBest && 'round.newBest', roundStars === 1 ? 'round.1star' : `round.${roundStars}stars`, weak.length > 0 && 'round.practise');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [newBest]);
-  const head = headline ?? { label: 'Accuracy', value: `${average}%`, color: rate(average).color };
+  const head = headline ?? { label: t('Accuracy'), value: `${average}%`, color: rate(average).color };
 
   return (
     <Card lip={8} style={[board ? { width: s(360), padding: s(22) } : styles.sheet, { gap: s(14) }, styles.panel]}>
       <ScrollView style={styles.panelScroll} contentContainerStyle={{ gap: s(14) }} showsVerticalScrollIndicator={false}>
         <View style={{ alignItems: 'center', gap: s(4) }}>
-          <Label size={s(11)}>Round complete</Label>
+          <Label size={s(11)}>{t('Round complete')}</Label>
           <StarsRow count={roundStars} size={s(board ? 44 : 34)} />
-          <Text style={[styles.name, { fontSize: s(board ? 28 : 22), textAlign: 'center' }]}>{message}</Text>
+          <Text style={[styles.name, { fontSize: s(board ? 28 : 22), textAlign: 'center' }]}>{t(message)}</Text>
           {newBest && (
             <Pill style={{ backgroundColor: colors.sun, borderColor: colors.sun, borderBottomColor: colors.sunDark }}>
-              <Text style={[styles.pillText, { fontSize: s(13) }]}>NEW BEST!</Text>
+              <Text style={[styles.pillText, { fontSize: s(13) }]}>{t('NEW BEST!')}</Text>
             </Pill>
           )}
         </View>
         <View style={{ flexDirection: 'row', gap: s(10) }}>
           <Stat label={head.label} value={head.value} color={head.color ?? colors.ink} s={s} />
-          <Stat label="Points" value={String(points)} color={colors.primary} s={s} />
-          <Stat label="Stars" value={String(stars)} color={colors.sunDark} s={s} />
+          <Stat label={t('Points')} value={String(points)} color={colors.primary} s={s} />
+          <Stat label={t('Stars')} value={String(stars)} color={colors.sunDark} s={s} />
         </View>
         {!hideBreakdown && (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: s(10), justifyContent: 'center' }}>
@@ -226,17 +231,17 @@ export function RoundResults({ s, board, scores, names, points, stars, newBest, 
               <View key={c.tier} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
                 <View style={{ width: s(12), height: s(12), borderRadius: 4, backgroundColor: c.fill, borderBottomWidth: 2, borderBottomColor: c.side }} />
                 <Text style={{ fontSize: s(13), color: colors.ink, fontFamily: fonts.body }}>
-                  {c.label} <Text style={{ fontFamily: fonts.black }}>{c.n}</Text>
+                  {t(c.label)} <Text style={{ fontFamily: fonts.black }}>{c.n}</Text>
                 </Text>
               </View>
             ))}
           </View>
         )}
-        {weak.length > 0 && <Text style={[styles.tip, { fontSize: s(13), textAlign: 'center' }]}>Practise next: {weak.join(', ')}</Text>}
+        {weak.length > 0 && <Text style={[styles.tip, { fontSize: s(13), textAlign: 'center' }]}>{t('Practise next: {names}', { names: weak.join(', ') })}</Text>}
       </ScrollView>
       <View style={{ gap: s(10) }}>
         <Button
-          label="Play again"
+          label={t('Play again')}
           size={s(17)}
           onPress={() => {
             playSfx('tap');
@@ -244,7 +249,7 @@ export function RoundResults({ s, board, scores, names, points, stars, newBest, 
           }}
         />
         <Button
-          label="Choose game"
+          label={t('Choose game')}
           variant="soft"
           size={s(16)}
           onPress={() => {

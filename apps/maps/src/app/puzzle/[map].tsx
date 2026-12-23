@@ -15,6 +15,7 @@ import { PUZZLE_SIZES, makeJigsaw, type Jigsaw, type Piece } from '../../lib/jig
 import { creditFor, saveBest, useRun } from '../../lib/progress';
 import { GPU_LAYER, LIFT_SHADOW, SPRING, haptic, makeLean } from '../../lib/feel';
 import { playSfx, say } from '../../lib/sound';
+import { useT } from '../../lib/text';
 import { colors, fonts, rate, useLayoutMode } from '../../theme';
 
 const fmtTime = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
@@ -44,9 +45,10 @@ export default function PuzzleGame() {
   const { mode: layoutMode, s } = useLayoutMode();
   const board = layoutMode === 'board';
 
-  const pic = useMemo(() => buildPicture(map.data), [map]);
+  const t = useT();
+  const pic = useMemo(() => buildPicture(map.data, t), [map, t]);
   const [round, setRound] = useState(0);
-  const jig = useMemo(() => makeJigsaw(pic.width, pic.height, rows, cols, Date.now() + round), [pic, rows, cols, round]);
+  const jig = useMemo(() => makeJigsaw(map.data.width, map.data.height, rows, cols, Date.now() + round), [map, rows, cols, round]);
   const order = useMemo(() => shuffle(jig.pieces.map((p) => p.id)), [jig]);
   const byId = useMemo(() => new Map(jig.pieces.map((p) => [p.id, p])), [jig]);
 
@@ -325,8 +327,8 @@ export default function PuzzleGame() {
         <GameTopBar
           s={s}
           board={board}
-          title="Jigsaw · India"
-          subtitle={`${total} pieces`}
+          title={t('Jigsaw · India')}
+          subtitle={t('{n} pieces', { n: total })}
           done={placedCount}
           total={total}
           stars={stars}
@@ -334,7 +336,7 @@ export default function PuzzleGame() {
             <>
               <StatPill s={s}>{fmtTime(seconds)}</StatPill>
               <StatPill s={s}>
-                {mistakes} {mistakes === 1 ? 'miss' : 'misses'}
+                {t(mistakes === 1 ? '{n} miss' : '{n} misses', { n: mistakes })}
               </StatPill>
             </>
           }
@@ -355,7 +357,7 @@ export default function PuzzleGame() {
                 {hintPiece && <HintGlow piece={hintPiece} pic={pic} scale={L.scale} />}
                 {selected && (
                   <Pressable
-                    accessibilityLabel="Place the selected piece here"
+                    accessibilityLabel={t('Place the selected piece here')}
                     onPress={onBoardPress}
                     style={[StyleSheet.absoluteFill, Platform.OS === 'web' && ({ cursor: 'crosshair' } as object)]}
                   />
@@ -381,7 +383,7 @@ export default function PuzzleGame() {
             </>
           )}
           {party && table.w > 0 && (
-            <Celebration key={party.n} kind={party.kind} origin={party.origin} width={table.w} height={table.h} caption={party.caption} trigger={party.n} />
+            <Celebration key={party.n} kind={party.kind} origin={party.origin} width={table.w} height={table.h} caption={t(party.caption)} trigger={party.n} />
           )}
           {finished && (
             <View style={styles.resultsOverlay}>
@@ -393,7 +395,7 @@ export default function PuzzleGame() {
                 points={points}
                 stars={stars}
                 newBest={newBest}
-                headline={{ label: 'Time', value: fmtTime(seconds), color: colors.ink }}
+                headline={{ label: t('Time'), value: fmtTime(seconds), color: colors.ink }}
                 hideBreakdown
                 voiceFirst="jigsaw.done"
                 onAgain={restart}
@@ -407,13 +409,13 @@ export default function PuzzleGame() {
         <View style={[styles.controls, { paddingHorizontal: board ? s(16) : 10, gap: s(10) }]}>
           <View style={[styles.box, { paddingHorizontal: s(12), paddingVertical: s(6), borderRadius: s(14) }]}>
             <BoxIcon size={s(24)} />
-            <Text style={{ fontFamily: fonts.black, color: colors.ink, fontSize: s(14) }}>{inBox} in box</Text>
+            <Text style={{ fontFamily: fonts.black, color: colors.ink, fontSize: s(14) }}>{t('{n} in box', { n: inBox })}</Text>
           </View>
           <Text numberOfLines={2} style={[styles.message, { fontSize: s(13), color: message?.tone === 'miss' ? '#B7413A' : colors.inkSoft }]}>
-            {message?.text ?? (selected ? 'Now tap where that piece goes on the board.' : 'Drag a piece onto the board — or tap it, then tap its spot.')}
+            {t(message?.text ?? (selected ? 'Now tap where that piece goes on the board.' : 'Drag a piece onto the board — or tap it, then tap its spot.'))}
           </Text>
-          {!finished && <Button label="Peek" variant="soft" size={s(14)} onPress={doPeek} />}
-          {!finished && <Button label="Hint" variant="sun" size={s(14)} onPress={hint} />}
+          {!finished && <Button label={t('Peek')} variant="soft" size={s(14)} onPress={doPeek} />}
+          {!finished && <Button label={t('Hint')} variant="sun" size={s(14)} onPress={hint} />}
         </View>
       </View>
     </SafeAreaView>
@@ -609,6 +611,7 @@ function LoosePiece({
   lifted: boolean;
   handlers: React.MutableRefObject<Handlers>;
 }) {
+  const t = useT();
   const w = (piece.w + jig.margin * 2) * scale;
   const h = (piece.h + jig.margin * 2) * scale;
   const moved = useRef(false);
@@ -635,7 +638,7 @@ function LoosePiece({
     <Animated.View
       {...responder.panHandlers}
       accessibilityRole="button"
-      accessibilityLabel={`Jigsaw piece row ${piece.row + 1}, column ${piece.col + 1}`}
+      accessibilityLabel={t('Jigsaw piece row {row}, column {col}', { row: piece.row + 1, col: piece.col + 1 })}
       style={[
         { position: 'absolute', left: 0, top: 0, width: w, height: h, zIndex: raised ? 2 : 1 },
         GPU_LAYER,

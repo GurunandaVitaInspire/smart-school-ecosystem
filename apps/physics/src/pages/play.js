@@ -2,9 +2,10 @@
 import gsap from 'gsap';
 import { findLesson, credit } from '../data/lessons.js';
 import { challenges } from '../data/challenges.js';
-import { sfx, unlockAudio, soundOn, setSound, speak, stopSpeech, languageLabel, nextLanguage, vary } from '../engine/audio.js';
+import { sfx, unlockAudio, soundOn, setSound, speak, stopSpeech, languageLabel, vary } from '../engine/audio.js';
 import { RIGHT, WRONG, TIMEOUT } from '../data/feedback.js';
 import { icon } from './icons.js';
+import { setText, localise, switchLanguage } from '../i18n.js';
 
 const ROUND = 10, TIME = 15, LIVES = 3;
 const bestKey = (n) => `ssl.best.${n}`;
@@ -23,12 +24,13 @@ export async function renderPlay(app, slug) {
   <div class="play-page" style="--accent:${l.color}">
     <header class="site-head">
       <a class="brand" href="#/"><img src="favicon.svg" alt="" width="34" height="34"><span><b>Smart Physics Lab</b><small>${credit}</small></span></a>
-      <div class="play-head-actions"><button class="btn ghost sm lang" title="Narration language: English, తెలుగు or हिन्दी">${languageLabel()}</button><button class="btn ghost sm snd">${soundOn() ? '🔊' : '🔇'}</button><a class="btn ghost sm" href="#/lesson/${l.slug}">← Lesson ${l.no}</a></div>
+      <div class="play-head-actions"><button class="btn ghost sm lang" title="Narration language: English, తెలుగు or हिन्दी">${languageLabel()}</button><button class="btn ghost sm snd">${soundOn() ? '🔊' : '🔇'}</button><a class="btn ghost sm" href="#/lesson/${l.slug}" data-t>← Lesson ${l.no}</a></div>
     </header>
     <main class="play-stage"></main>
   </div>`;
+  localise(app);
   const stage = app.querySelector('.play-stage');
-  app.querySelector('.lang').onclick = (e) => { nextLanguage(); e.currentTarget.textContent = languageLabel(); };
+  app.querySelector('.lang').onclick = (e) => { switchLanguage(); e.currentTarget.textContent = languageLabel(); };
   app.querySelector('.snd').onclick = (e) => { setSound(!soundOn()); e.currentTarget.textContent = soundOn() ? '🔊' : '🔇'; };
 
   const intro = () => {
@@ -37,19 +39,20 @@ export async function renderPlay(app, slug) {
       <section class="pl-intro">
         <img class="pl-board" src="boards/lesson${l.no}.webp" alt="">
         <div class="pl-intro-card">
-          <div class="eyebrow">Lesson ${l.no} · Play & Learn</div>
-          <h1>Lab Rush</h1>
-          <p class="pl-sub">${l.title}</p>
+          <div class="eyebrow" data-t>Lesson ${l.no} · Play & Learn</div>
+          <h1 data-t>Lab Rush</h1>
+          <p class="pl-sub" data-t>${l.title}</p>
           <ul class="pl-rules">
-            <li><b>${ROUND}</b> questions, <b>${TIME} s</b> each</li>
-            <li><b>${LIVES}</b> lives — a wrong answer or time-out costs one</li>
-            <li>Answer fast for a <b>time bonus</b>, chain answers for a <b>streak multiplier</b></li>
+            <li data-t><b>${ROUND}</b> questions, <b>${TIME} s</b> each</li>
+            <li data-t><b>${LIVES}</b> lives — a wrong answer or time-out costs one</li>
+            <li data-t>Answer fast for a <b>time bonus</b>, chain answers for a <b>streak multiplier</b></li>
           </ul>
-          <div class="pl-best">Best score: <b>${getBest(l.no)}</b></div>
-          <button class="btn primary pl-go">▶ Start</button>
-          <p class="pl-keys">Tip: use keys 1–4 to answer.</p>
+          <div class="pl-best" data-t>Best score: <b>${getBest(l.no)}</b></div>
+          <button class="btn primary pl-go" data-t>▶ Start</button>
+          <p class="pl-keys" data-t>Tip: use keys 1–4 to answer.</p>
         </div>
       </section>`;
+    localise(stage);
     gsap.from(stage.querySelector('.pl-intro-card'), { y: 30, opacity: 0, duration: 0.5, ease: 'power3.out' });
     stage.querySelector('.pl-go').onclick = () => { unlockAudio(); sfx('whoosh'); game(); };
   };
@@ -67,7 +70,7 @@ export async function renderPlay(app, slug) {
           <div class="pl-lives"></div>
           <div class="pl-prog"><span class="pl-n"></span><div class="pl-bar"><i></i></div></div>
           <div class="pl-streak"></div>
-          <div class="pl-score"><small>Score</small><b>0</b></div>
+          <div class="pl-score"><small data-t>Score</small><b>0</b></div>
         </div>
         <div class="pl-card">
           <svg class="pl-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="bg"/><circle cx="22" cy="22" r="19" class="fg"/><text x="22" y="27" text-anchor="middle"></text></svg>
@@ -76,12 +79,13 @@ export async function renderPlay(app, slug) {
           <div class="pl-ex" hidden></div>
         </div>
       </section>`;
+    localise(stage);
     const $ = (s) => stage.querySelector(s);
     const ring = $('.pl-ring .fg'), ringT = $('.pl-ring text'), C = 2 * Math.PI * 19;
     ring.style.strokeDasharray = C;
     const hud = () => {
       $('.pl-lives').innerHTML = Array.from({ length: LIVES }, (_, k) => `<span class="${k < lives ? 'on' : ''}">♥</span>`).join('');
-      $('.pl-n').textContent = `Question ${Math.min(i + 1, ROUND)} / ${ROUND}`;
+      setText($('.pl-n'), `Question ${Math.min(i + 1, ROUND)} / ${ROUND}`);
       $('.pl-bar i').style.width = `${(i / ROUND) * 100}%`;
       $('.pl-streak').innerHTML = streak >= 2 ? `🔥 ×${Math.min(streak, 5)}` : '';
     };
@@ -92,8 +96,9 @@ export async function renderPlay(app, slug) {
       if (!alive) return;
       hud();
       const q = qs[i];
-      $('.pl-q').innerHTML = q.q;
-      $('.pl-opts').innerHTML = q.options.map((o, k) => `<button data-k="${k}"><span class="k">${k + 1}</span>${o}</button>`).join('');
+      setText($('.pl-q'), q.q);
+      $('.pl-opts').innerHTML = q.options.map((o, k) => `<button data-k="${k}"><span class="k">${k + 1}</span><span data-t>${o}</span></button>`).join('');
+      localise($('.pl-opts'));
       $('.pl-ex').hidden = true;
       gsap.fromTo($('.pl-card'), { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' });
       gsap.from($('.pl-opts').children, { y: 12, opacity: 0, duration: 0.3, stagger: 0.05, delay: 0.1 });
@@ -138,16 +143,17 @@ export async function renderPlay(app, slug) {
         const ex = $('.pl-ex'); ex.hidden = false;
         ex.className = `pl-ex ${ok ? 'ok' : 'no'}`;
         ex.innerHTML = `
-          <div class="pl-ex-head"><span class="pl-ex-badge">${ok ? '✓' : k < 0 ? '⏱' : '✗'}</span><b>${verdict}</b>
-            <button class="pl-say" type="button" title="Listen to the explanation" aria-label="Listen to the explanation"><span class="pl-say-eq"><i></i><i></i><i></i></span><span class="pl-say-t">Listen</span></button></div>
-          ${ok ? '' : `<div class="pl-ex-ans">Correct answer: <b>${ans}</b></div>`}
-          <div class="pl-ex-why"><small>Why?</small><p>${q.explain}</p></div>
-          <div class="pl-ex-foot"><span class="pl-ex-hint">Enter ↵ for next</span><button class="btn primary sm pl-next">${i + 1 < ROUND && lives > 0 ? 'Next ▸' : 'See result ▸'}</button></div>`;
+          <div class="pl-ex-head"><span class="pl-ex-badge">${ok ? '✓' : k < 0 ? '⏱' : '✗'}</span><b data-t>${verdict}</b>
+            <button class="pl-say" type="button" title="Listen to the explanation" aria-label="Listen to the explanation"><span class="pl-say-eq"><i></i><i></i><i></i></span><span class="pl-say-t" data-t>Listen</span></button></div>
+          ${ok ? '' : `<div class="pl-ex-ans"><span data-t>Correct answer:</span> <b data-t>${ans}</b></div>`}
+          <div class="pl-ex-why"><small data-t>Why?</small><p data-t>${q.explain}</p></div>
+          <div class="pl-ex-foot"><span class="pl-ex-hint" data-t>Enter ↵ for next</span><button class="btn primary sm pl-next" data-t>${i + 1 < ROUND && lives > 0 ? 'Next ▸' : 'See result ▸'}</button></div>`;
+        localise(ex);
         const say = ex.querySelector('.pl-say');
         const talk = (force) => speak(`${verdict} The answer is ${ans}. ${q.explain}`, {
           force, parts: [verdict, q.explain], // Telugu/Hindi clips: verdict, then "the answer is … + why"
-          onStart: () => { say.classList.add('on'); say.querySelector('.pl-say-t').textContent = 'Stop'; },
-          onEnd: () => { say.classList.remove('on'); say.querySelector('.pl-say-t').textContent = 'Listen'; },
+          onStart: () => { say.classList.add('on'); setText(say.querySelector('.pl-say-t'), 'Stop'); },
+          onEnd: () => { say.classList.remove('on'); setText(say.querySelector('.pl-say-t'), 'Listen'); },
         });
         say.onclick = () => { unlockAudio(); if (say.classList.contains('on')) stopSpeech(); else talk(true); };
         if (!talk(false)) say.classList.add('muted');
@@ -171,11 +177,12 @@ export async function renderPlay(app, slug) {
       stage.innerHTML = `
         <section class="pl-end"><div class="pl-end-card">
           <div class="stars">${[1, 2, 3].map((s) => `<span class="${s <= stars ? 'on' : ''}">★</span>`).join('')}</div>
-          <h2>${lives <= 0 ? 'Out of lives!' : 'Round complete!'}</h2>
-          <div class="pl-final">${score}</div>${isBest ? '<div class="pl-newbest">New best score!</div>' : `<div class="pl-bestline">Best: ${Math.max(prev, score)}</div>`}
-          <div class="pl-stats"><div><b>${right}/${ROUND}</b><span>correct</span></div><div><b>${Math.round(acc * 100)}%</b><span>accuracy</span></div><div><b>${best}</b><span>best streak</span></div></div>
-          <div class="fin-actions"><button class="primary pl-again">Play again</button><a class="btn ghost-dark" href="#/lesson/${l.slug}">${icon(l.icon, 18)} Do the experiments</a></div>
+          <h2 data-t>${lives <= 0 ? 'Out of lives!' : 'Round complete!'}</h2>
+          <div class="pl-final">${score}</div>${isBest ? '<div class="pl-newbest" data-t>New best score!</div>' : `<div class="pl-bestline" data-t>Best: ${Math.max(prev, score)}</div>`}
+          <div class="pl-stats"><div><b>${right}/${ROUND}</b><span data-t>correct</span></div><div><b>${Math.round(acc * 100)}%</b><span data-t>accuracy</span></div><div><b>${best}</b><span data-t>best streak</span></div></div>
+          <div class="fin-actions"><button class="primary pl-again" data-t>Play again</button><a class="btn ghost-dark" href="#/lesson/${l.slug}">${icon(l.icon, 18)} <span data-t>Do the experiments</span></a></div>
         </div></section>`;
+      localise(stage);
       gsap.from(stage.querySelectorAll('.pl-end .stars span'), { scale: 0, rotate: -40, duration: 0.5, stagger: 0.15, ease: 'back.out(2)' });
       sfx(stars >= 2 ? 'success' : 'step');
       stage.querySelector('.pl-again').onclick = () => game();

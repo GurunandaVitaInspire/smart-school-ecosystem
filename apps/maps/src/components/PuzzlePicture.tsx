@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import type { MapData, Region } from '../data/maps';
+import { useT, type T } from '../lib/text';
 import { colors, fonts } from '../theme';
 
 /** Bright, toy-like state colours (top face, extruded side), like a printed kids' map. */
@@ -47,7 +48,7 @@ function wrap(name: string, max = 10) {
 }
 
 /** Build the labelled, coloured map once per map data. */
-export function buildPicture(data: MapData): Picture {
+export function buildPicture(data: MapData, t: T = (en) => en): Picture {
   // greedy colouring so neighbouring states never share a colour
   const color: Record<string, number> = {};
   for (const r of [...data.regions].sort((a, b) => b.area - a.area)) {
@@ -63,7 +64,7 @@ export function buildPicture(data: MapData): Picture {
     const fs = Math.max(15, Math.min(28, Math.sqrt(r.area) * 0.12));
     const out = OUTSIDE[r.id];
     labels.push({
-      lines: wrap(r.name),
+      lines: wrap(t(r.name)),
       x: out ? out[0] : r.cx,
       y: out ? out[1] : r.cy,
       fs: out ? 15 : fs,
@@ -81,6 +82,7 @@ const hits = (a: Box, b: [number, number, number, number]) => b[0] < a.x + a.w &
  * only renders the few states it actually shows).
  */
 export const PictureContent = memo(function PictureContent({ pic, box, labels = true }: { pic: Picture; box?: Box; labels?: boolean }) {
+  const t = useT();
   const b = box ?? { x: 0, y: 0, w: pic.width, h: pic.height };
   const depth = 7;
   const visible = pic.states.filter((s) => hits(b, s.r.bbox));
@@ -105,10 +107,10 @@ export const PictureContent = memo(function PictureContent({ pic, box, labels = 
         <G>
           <Path d="M311.9 340 l3 6.2 6.8 1 -4.9 4.7 1.2 6.7 -6.1 -3.2 -6.1 3.2 1.2 -6.7 -4.9 -4.7 6.8 -1z" fill="#E53935" stroke="#fff" strokeWidth={1.4} />
           <SvgText x={326} y={360} fontSize={13} fontFamily={font} fill={ink} stroke="#fff" strokeWidth={3} strokeLinejoin="round">
-            New Delhi
+            {t('New Delhi')}
           </SvgText>
           <SvgText x={326} y={360} fontSize={13} fontFamily={font} fill={ink}>
-            New Delhi
+            {t('New Delhi')}
           </SvgText>
         </G>
       )}
@@ -124,13 +126,13 @@ export const PictureContent = memo(function PictureContent({ pic, box, labels = 
             <G key={i}>
               {l.leader && <Line x1={l.x} y1={l.y} x2={l.leader[0]} y2={l.leader[1]} stroke={ink} strokeWidth={1.3} strokeDasharray="3 3" />}
               {l.leader && <Circle cx={l.leader[0]} cy={l.leader[1]} r={2.6} fill={ink} />}
-              {l.lines.map((t, j) => (
+              {l.lines.map((line, j) => (
                 <G key={j}>
                   <SvgText x={l.x} y={top + j * lh} fontSize={l.fs} fontFamily={font} textAnchor="middle" fill="#fff" stroke="#fff" strokeWidth={l.fs * 0.28} strokeLinejoin="round">
-                    {t}
+                    {line}
                   </SvgText>
                   <SvgText x={l.x} y={top + j * lh} fontSize={l.fs} fontFamily={font} textAnchor="middle" fill={ink}>
-                    {t}
+                    {line}
                   </SvgText>
                 </G>
               ))}
@@ -138,17 +140,17 @@ export const PictureContent = memo(function PictureContent({ pic, box, labels = 
           );
         })}
       {/* sea names, title box and compass so ocean pieces have something on them too */}
-      {hits(b, [20, 845, 180, 930]) && <SeaName x={95} y={875} lines={['ARABIAN', 'SEA']} />}
-      {hits(b, [600, 745, 790, 820]) && <SeaName x={695} y={772} lines={['BAY OF', 'BENGAL']} />}
-      {hits(b, [450, 1075, 680, 1125]) && <SeaName x={565} y={1102} lines={['INDIAN OCEAN']} />}
+      {hits(b, [20, 845, 180, 930]) && <SeaName x={95} y={875} lines={t('ARABIAN SEA').split(' ')} />}
+      {hits(b, [600, 745, 790, 820]) && <SeaName x={695} y={772} lines={wrap(t('BAY OF BENGAL'), 8)} />}
+      {hits(b, [450, 1075, 680, 1125]) && <SeaName x={565} y={1102} lines={[t('INDIAN OCEAN')]} />}
       {hits(b, [640, 40, 970, 150]) && (
         <G>
           <Rect x={648} y={46} width={318} height={98} rx={18} fill="#FFFFFF" stroke={colors.primary} strokeWidth={4} />
           <SvgText x={807} y={102} fontSize={46} fontFamily={fonts.display} textAnchor="middle" fill={colors.primary}>
-            INDIA
+            {t('INDIA')}
           </SvgText>
           <SvgText x={807} y={128} fontSize={16} fontFamily={font} textAnchor="middle" fill={colors.inkSoft}>
-            States & Union Territories
+            {t('States & Union Territories')}
           </SvgText>
         </G>
       )}
@@ -158,7 +160,7 @@ export const PictureContent = memo(function PictureContent({ pic, box, labels = 
           <Path d="M905 206 l9 32 h-18z" fill={colors.coral} />
           <Path d="M905 270 l-9 -32 h18z" fill={colors.inkSoft} />
           <SvgText x={905} y={201} fontSize={14} fontFamily={font} textAnchor="middle" fill={ink}>
-            N
+            {t('N')}
           </SvgText>
         </G>
       )}

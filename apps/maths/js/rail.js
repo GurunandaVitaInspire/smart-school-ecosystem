@@ -12,6 +12,7 @@ function tint(hex, f) { // f < 0 darkens, f > 0 lightens
   return 'rgb(' + ch.map(c => Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f)).join(',') + ')';
 }
 const restAngle = i => -8 - ((i * 5 + 3) % 7);
+const glyphs = s => State.lang === 'hi' ? s.replace(/\p{M}/gu, '').length * 1.15 : s.length; // Hindi: vowel signs take no width of their own, letters are a little wider
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* graphic side: generated art in the game's colour, one of five print styles */
@@ -35,8 +36,8 @@ function deckArt(g, i, id) {
       ${pat}
       <circle cx="119" cy="270" r="74" fill="#FFFDF8" stroke="#1E1B3A" stroke-width="8"/>
       <text x="119" y="300" text-anchor="middle" font-size="84">${g.icon}</text>
-      <g transform="translate(119 585) rotate(-90)"><text text-anchor="middle" y="17" font-family="Fredoka, 'Noto Sans Telugu', sans-serif" font-weight="700" font-size="${title.length > 18 ? 50 : 60}" fill="#FFFDF8" stroke="#1E1B3A" stroke-width="10" paint-order="stroke" ${title.length > 12 ? 'textLength="480" lengthAdjust="spacingAndGlyphs"' : ''}>${title}</text></g>
-      <text x="119" y="818" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" letter-spacing="4" fill="#FFFDF8" stroke="#1E1B3A" stroke-width="6" paint-order="stroke">${g.ch ? 'CH' : 'REVIEW'}</text>
+      <g transform="translate(119 585) rotate(-90)"><text text-anchor="middle" y="17" font-family="Fredoka, 'Noto Sans Telugu', sans-serif" font-weight="700" font-size="${glyphs(title) > 18 ? 50 : 60}" fill="#FFFDF8" stroke="#1E1B3A" stroke-width="10" paint-order="stroke" ${glyphs(title) > 12 ? 'textLength="480" lengthAdjust="spacingAndGlyphs"' : ''}>${title}</text></g>
+      <text x="119" y="818" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" letter-spacing="${State.lang === 'hi' ? 0 : 4}" fill="#FFFDF8" stroke="#1E1B3A" stroke-width="6" paint-order="stroke">${State.lang === 'hi' ? t(g.ch ? 's_ch' : 'rail_review') : g.ch ? 'CH' : 'REVIEW'}</text>
       <text x="119" y="905" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="96" fill="#FFFDF8" stroke="#1E1B3A" stroke-width="10" paint-order="stroke">${num}</text>
       <rect width="238" height="1000" fill="url(#${id}v)"/>
       <rect class="d-shade" width="238" height="1000" fill="url(#${id}s)"/>
@@ -49,7 +50,7 @@ function deckArt(g, i, id) {
 
 /* grip side: gritty grip tape, bolts and a sticker with the formula */
 function gripArt(g, i, id) {
-  const f = g.learn.formula;
+  const f = gt(g, 'formula');
   return `<svg class="deck-svg" viewBox="0 0 238 1000" preserveAspectRatio="none" aria-hidden="true">
     <defs><clipPath id="${id}k"><path d="${DECK_D}"/></clipPath>
       <filter id="${id}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${i + 3}"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 .3 .6 1"/></feComponentTransfer></filter></defs>
@@ -61,10 +62,10 @@ function gripArt(g, i, id) {
       <g transform="translate(119 488) rotate(-90)">
         <rect x="-235" y="-62" width="470" height="124" rx="16" fill="#FFFDF8" stroke="#1E1B3A" stroke-width="5" transform="rotate(1.5)"/>
         <rect x="-80" y="-76" width="160" height="26" fill="#FFD873" opacity=".85" transform="rotate(-3)"/>
-        <text text-anchor="middle" y="14" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#1E1B3A" ${f.length > 18 ? 'textLength="430" lengthAdjust="spacingAndGlyphs"' : ''}>${f}</text>
+        <text text-anchor="middle" y="14" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#1E1B3A" ${glyphs(f) > 18 ? 'textLength="430" lengthAdjust="spacingAndGlyphs"' : ''}>${f}</text>
       </g>
       <text x="119" y="140" text-anchor="middle" font-size="62">${g.icon}</text>
-      <text x="119" y="925" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="58" fill="#FFD873">${g.ch ? 'Ch ' + g.ch : 'Review'}</text>
+      <text x="119" y="925" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="58" fill="#FFD873">${State.lang === 'hi' ? (g.ch ? t('s_ch') + ' ' + g.ch : t('rail_review')) : g.ch ? 'Ch ' + g.ch : 'Review'}</text>
     </g>
     <circle cx="119" cy="34" r="6" fill="#0d0c16"/>
   </svg>`;
@@ -169,7 +170,7 @@ function openDeck(games, i, deckEl, decks) {
         <h3>${g.icon} ${gt(g, 'chapter')}</h3>
         <p class="dd-stars">${st ? '⭐'.repeat(st) + ' <span>' + st + '/3</span>' : `<span class="chip sunny">${t('rail_new')}</span>`}</p>
         <p class="dd-big">💡 ${gt(g, 'big')}</p>
-        <div class="formula">${g.learn.formula}</div>
+        <div class="formula">${gt(g, 'formula')}</div>
         <p class="dd-real">${gt(g, 'real')}</p>
         <div class="dd-seg" role="group"><span class="seg-thumb"></span><button data-side="art" aria-pressed="true">${t('rail_art')}</button><button data-side="grip">${t('rail_formula')}</button></div>
         <div class="dd-acts"><a class="btn primary big" href="#/play/${g.id}">${t('lets_play')}</a></div>

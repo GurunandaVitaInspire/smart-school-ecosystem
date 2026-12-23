@@ -2,7 +2,7 @@
 /* ============ Math Trail app: screens, router, settings ============ */
 const app = $('#app');
 let introTorn = false;
-Games.forEach(g => g.te = TE_GAMES[g.id]);
+Games.forEach(g => { g.te = TE_GAMES[g.id]; g.hi = HI_GAMES[g.id]; });
 
 /* reveal-on-scroll for long pages (map, wall, notebook) */
 const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
@@ -105,7 +105,7 @@ function viewLevel(id) {
         <div class="behind-label">${g.icon}</div>
         <div class="stage-card"><div class="concept">
             <span class="chip">${t('big_idea')}</span><h2 style="margin-top:10px">${gt(g, 'big')}</h2>
-            <div class="formula">${g.learn.formula}</div>${gt(g, 'html')}
+            <div class="formula">${gt(g, 'formula')}</div>${gt(g, 'html')}
             <div class="reallife">${gt(g, 'real')}</div>
             <button class="btn primary big go">${t('lets_play')}</button></div>
           <div class="mascot">${bulbo('wow', 130)}</div></div>
@@ -129,8 +129,8 @@ function viewFormulas() {
   app.innerHTML = `<div class="map-head"><div><span class="chip sunny">${t('f_chip')}</span><h1>${t('f_h1')}</h1>
     <p class="sub">${t('f_p')}</p></div></div>
     <div class="wall">${Games.map((g, i) => `<div class="fcard" tabindex="0"><div class="inner">
-      <div class="side front paper" style="--r:${(i % 3 - 1) * 2}deg"><span class="pin"></span><div style="font-size:34px">${g.icon}</div><div class="ftitle">${gt(g, 'chapter')}</div><div class="fbig">${g.learn.formula}</div><a class="btn small" style="align-self:center" href="#/play/${g.id}" onclick="event.stopPropagation()">${t('f_play')}: ${gt(g, 'title')}</a></div>
-      <div class="side back paper"><span class="pin"></span><div class="ftitle">${t('f_example')}</div><div class="fbig" style="font-size:19px">${g.learn.back}</div></div></div></div>`).join('')}</div>`;
+      <div class="side front paper" style="--r:${(i % 3 - 1) * 2}deg"><span class="pin"></span><div style="font-size:34px">${g.icon}</div><div class="ftitle">${gt(g, 'chapter')}</div><div class="fbig">${gt(g, 'formula')}</div><a class="btn small" style="align-self:center" href="#/play/${g.id}" onclick="event.stopPropagation()">${t('f_play')}: ${gt(g, 'title')}</a></div>
+      <div class="side back paper"><span class="pin"></span><div class="ftitle">${t('f_example')}</div><div class="fbig" style="font-size:19px">${gt(g, 'back')}</div></div></div></div>`).join('')}</div>`;
   stagger($$('.map-head > *', app), 90);
   scrollReveal($$('.fcard', app));
   $$('.fcard', app).forEach(c => { tornClip($('.front', c), { amp: 8 }); c.onclick = () => { c.classList.toggle('flip'); Sound.click(); }; c.onkeydown = e => { if (e.key === 'Enter') c.click(); }; });
@@ -143,10 +143,10 @@ function viewNotebook(showAll) {
     <p class="sub">${t('n_p')}</p></div>
     <button class="btn small" id="toggleAll">${showAll ? t('n_hide') : t('n_showall')}</button></div>
     <div class="notebook">${list.length ? list.map(m => { const g = Games.find(x => x.id === m.game); return `<div class="note" data-id="${m.id}">
-      <div class="meta">${g?.icon || ''} ${g ? gt(g, 'title') : m.title} · ${new Date(m.at).toLocaleDateString(State.lang === 'te' ? 'te-IN' : 'en-IN')}</div>
-      ${m.q ? `<div class="nq">Q: ${m.q}</div>` : ''}
-      ${m.wrong ? `<div class="nw">✗ ${m.wrong}</div>` : ''}
-      <div class="nfix">✓ ${m.fix}</div>
+      <div class="meta">${g?.icon || ''} ${g ? gt(g, 'title') : m.title} · ${new Date(m.at).toLocaleDateString({ te: 'te-IN', hi: 'hi-IN' }[State.lang] || 'en-IN')}</div>
+      ${m.q ? `<div class="nq">Q: ${hiT(m.q)}</div>` : ''}
+      ${m.wrong ? `<div class="nw">✗ ${hiT(m.wrong)}</div>` : ''}
+      <div class="nfix">✓ ${hiT(m.fix)}</div>
       <div class="note-actions">${m.fixed ? `<span class="tag">${t('n_mastered')}</span>` : `<button class="btn small got">${t('n_got')}</button>`} ${Voice.ok ? `<button class="btn small ghost listen">${t('n_listen')}</button>` : ''} <a class="btn small" href="#/play/${m.game}">${t('n_practice')}</a></div></div>`; }).join('')
       : `<div class="empty">${bulbo('happy', 90)}<br>${t('n_empty')}</div>`}</div>`;
   stagger($$('.map-head > *', app), 90);

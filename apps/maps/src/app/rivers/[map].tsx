@@ -17,6 +17,7 @@ import { cheer, cheerVoice, shuffle } from '../../lib/game';
 import { saveBest, useRun } from '../../lib/progress';
 import { RIVERS, riverTier, scoreRiver, type River, type Stroke } from '../../lib/rivers';
 import { playSfx, say } from '../../lib/sound';
+import { useT } from '../../lib/text';
 import { colors, fonts, useLayoutMode } from '../../theme';
 
 type Result = { river: River; score: number; points: number; strokes: Stroke[]; message: string };
@@ -48,6 +49,7 @@ export default function RiversGame() {
   const [party, setParty] = useState<{ kind: CelebrationKind; origin: { x: number; y: number }; caption: string; n: number } | null>(null);
   const [newBest, setNewBest] = useState(false);
 
+  const t = useT();
   const run = useRun('Draw the rivers', 'Learn', questions.length, round);
 
   const river = questions[index];
@@ -166,7 +168,7 @@ export default function RiversGame() {
       s={s}
       board={board}
       scores={results.map((r) => r.score)}
-      names={results.map((r) => r.river.name)}
+      names={results.map((r) => t(r.river.name))}
       points={points}
       stars={stars}
       newBest={newBest}
@@ -179,22 +181,22 @@ export default function RiversGame() {
     <Card lip={board ? 8 : 6} style={[board ? { width: s(360), padding: s(22), gap: s(14) } : [gameStyles.sheet, { gap: 10 }], gameStyles.panel]}>
       <ScrollView style={gameStyles.panelScroll} contentContainerStyle={{ gap: board ? s(12) : 8 }} showsVerticalScrollIndicator={false}>
         <View style={{ gap: s(2) }}>
-          <Label size={s(11)}>{checked ? 'Result' : 'Draw this river'}</Label>
-          <Text style={[gameStyles.name, { fontSize: s(board ? 34 : 24), lineHeight: s(board ? 40 : 28) }]}>{river.name}</Text>
+          <Label size={s(11)}>{t(checked ? 'Result' : 'Draw this river')}</Label>
+          <Text style={[gameStyles.name, { fontSize: s(board ? 34 : 24), lineHeight: s(board ? 40 : 28) }]}>{t(river.name)}</Text>
           {!checked && (
             <Text style={[gameStyles.sub, { fontSize: s(14) }]}>
-              Start at the green dot and draw the river’s path with your finger or mouse.
+              {t('Start at the green dot and draw the river’s path with your finger or mouse.')}
             </Text>
           )}
         </View>
         {result && <RiverResult result={result} s={s} board={board} />}
       </ScrollView>
       {checked ? (
-        <Button label={index + 1 >= total ? 'See results' : 'Next river'} variant={riverTier(result!.score) === 'perfect' ? 'sun' : 'primary'} size={s(18)} onPress={next} />
+        <Button label={t(index + 1 >= total ? 'See results' : 'Next river')} variant={riverTier(result!.score) === 'perfect' ? 'sun' : 'primary'} size={s(18)} onPress={next} />
       ) : (
         <View style={{ flexDirection: 'row', gap: s(10) }}>
-          <Button label="Clear" variant="soft" size={s(15)} onPress={clear} disabled={!strokes.length} style={{ flex: 1 }} />
-          <Button label="Check my river" variant="primary" size={s(15)} onPress={check} disabled={!canCheck} style={{ flex: 2 }} />
+          <Button label={t('Clear')} variant="soft" size={s(15)} onPress={clear} disabled={!strokes.length} style={{ flex: 1 }} />
+          <Button label={t('Check my river')} variant="primary" size={s(15)} onPress={check} disabled={!canCheck} style={{ flex: 2 }} />
         </View>
       )}
     </Card>
@@ -206,8 +208,8 @@ export default function RiversGame() {
         <GameTopBar
           s={s}
           board={board}
-          title="India Rivers"
-          subtitle="Draw it"
+          title={t('India Rivers')}
+          subtitle={t('Draw it')}
           done={results.length}
           total={total}
           stars={stars}
@@ -228,7 +230,7 @@ export default function RiversGame() {
                       { position: 'absolute', left: frame.inset.left, top: frame.inset.top, width: view.w * frame.scale, height: view.h * frame.scale },
                       Platform.OS === 'web' && ({ cursor: checked ? 'default' : 'crosshair', touchAction: 'none', userSelect: 'none' } as object),
                     ]}
-                    accessibilityLabel={river ? `Draw the ${river.name} here` : 'Map'}
+                    accessibilityLabel={river ? t('Draw the {name} here', { name: t(river.name) }) : t('Map')}
                   >
                     <Svg width={view.w * frame.scale} height={view.h * frame.scale} viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} pointerEvents="none">
                       {/* rivers already done this round stay on the map */}
@@ -287,15 +289,15 @@ export default function RiversGame() {
             </View>
             {result && (
               <View style={[gameStyles.mapLegend, { padding: s(8), gap: s(12) }]} pointerEvents="none">
-                <Legend color={colors.primary} label="Your river" size={s(12)} dashed />
-                <Legend color={RIVER_BLUE} label={`The real ${river?.name ?? 'river'}`} size={s(12)} />
+                <Legend color={colors.primary} label={t('Your river')} size={s(12)} dashed />
+                <Legend color={RIVER_BLUE} label={t('The real {name}', { name: t(river?.name ?? 'river') })} size={s(12)} />
               </View>
             )}
           </View>
           {panel}
         </View>
         {party && frame.rootSize.w > 0 && (
-          <Celebration key={party.n} kind={party.kind} origin={party.origin} width={frame.rootSize.w} height={frame.rootSize.h} caption={party.caption} trigger={party.n} />
+          <Celebration key={party.n} kind={party.kind} origin={party.origin} width={frame.rootSize.w} height={frame.rootSize.h} caption={t(party.caption)} trigger={party.n} />
         )}
       </View>
     </SafeAreaView>
@@ -314,8 +316,9 @@ function Legend({ color, label, size, dashed }: { color: string; label: string; 
 const TIER_COLOR = { perfect: '#B07A00', great: '#13895A', good: '#2F6FC0', close: '#C15A1C', missed: '#C93A3A' };
 
 function RiverResult({ result, s, board }: { result: Result; s: (n: number) => number; board: boolean }) {
+  const t = useT();
   const tier = riverTier(result.score);
-  const flows = `The ${result.river.name} flows through ${result.river.states.join(' → ')}.`;
+  const flows = t('The {name} flows through {states}.', { name: t(result.river.name), states: result.river.states.map((x) => t(x)).join(' → ') });
   if (tier === 'close' || tier === 'missed') {
     return (
       <View style={[gameStyles.motivate, { padding: s(14), gap: s(8), borderRadius: s(18) }]}>
@@ -325,10 +328,10 @@ function RiverResult({ result, s, board }: { result: Result; s: (n: number) => n
           </Pulse>
           <View style={{ flex: 1 }}>
             <Text style={[gameStyles.pct, { fontSize: s(board ? 30 : 24), color: TIER_COLOR[tier] }]}>{result.score}%</Text>
-            <Text style={[gameStyles.motivateText, { fontSize: s(15) }]}>{result.message}</Text>
+            <Text style={[gameStyles.motivateText, { fontSize: s(15) }]}>{t(result.message)}</Text>
           </View>
         </View>
-        <Text style={[gameStyles.tip, { fontSize: s(13) }]}>Tip: {flows}</Text>
+        <Text style={[gameStyles.tip, { fontSize: s(13) }]}>{t('Tip: {tip}', { tip: flows })}</Text>
       </View>
     );
   }
@@ -338,10 +341,10 @@ function RiverResult({ result, s, board }: { result: Result; s: (n: number) => n
         <Text style={[gameStyles.pct, { fontSize: s(board ? 52 : 38), color: TIER_COLOR[tier] }]}>{result.score}%</Text>
         <View style={{ gap: 2 }}>
           <StarsRow count={starsFor(result.score)} size={s(board ? 26 : 20)} />
-          <Text style={{ fontFamily: fonts.display, fontSize: s(board ? 18 : 15), color: TIER_COLOR[tier] }}>{result.message}</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: s(board ? 18 : 15), color: TIER_COLOR[tier] }}>{t(result.message)}</Text>
         </View>
       </View>
-      <Text style={[gameStyles.sub, { fontSize: s(13) }]}>+{result.points} pts</Text>
+      <Text style={[gameStyles.sub, { fontSize: s(13) }]}>{t('+{n} pts', { n: result.points })}</Text>
       <Text style={[gameStyles.tip, { fontSize: s(13) }]}>{flows}</Text>
     </View>
   );

@@ -1,6 +1,6 @@
 # Bio Explorer — ZPHS Gurajanapalli
 
-Interactive biology for students (Telugu + English, with recorded Hindi voice), by V. V. Ramana Murthy, ZPHS Gurajanapalli.
+Interactive biology for students (Telugu, English and Hindi: text and recorded voice), by V. V. Ramana Murthy, ZPHS Gurajanapalli.
 
 **Design idea — "Life is a living landscape" (జీవం ఒక సజీవ భూగోళం):** the body drawn as geography on cream paper with black ink and one coral sun. Heart = the sun, lungs = twin trees, liver = red-earth hill, kidneys = twin lakes, blood = a red river. Fonts: Fraunces + Noto Serif Telugu (headings), Anek Telugu (text), Gurajada (hand notes). No emojis — hand-drawn ink icons and faces.
 

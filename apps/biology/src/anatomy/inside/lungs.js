@@ -4,7 +4,7 @@ import { svg, el, loop, flow, label, zoomTo } from './kit.js';
 import { sfx } from '../../shared/sound.js';
 
 const MARKUP = `
-<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inside the lungs">
+<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img">
   <defs>
     <radialGradient id="lgFill" cx=".45" cy=".35"><stop offset="0" stop-color="#ffc2cf" stop-opacity=".55"/><stop offset="1" stop-color="#e0607e" stop-opacity=".35"/></radialGradient>
     <linearGradient id="trach" x1="0" x2="1"><stop offset="0" stop-color="#c9d6e8"/><stop offset=".5" stop-color="#f4f8ff"/><stop offset="1" stop-color="#aebdd3"/></linearGradient>

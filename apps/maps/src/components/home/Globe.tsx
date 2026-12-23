@@ -3,6 +3,7 @@ import { Animated, Image, type ImageSourcePropType, PanResponder, StyleSheet, Te
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { IS_WEB } from '../../lib/cssAnim';
 import { haptic, SPRING } from '../../lib/feel';
+import { useT } from '../../lib/text';
 import { fonts } from '../../theme';
 import { Looping } from '../Looping';
 
@@ -31,6 +32,7 @@ const LOOK = { stiffness: 60, damping: 13, mass: 1, useNativeDriver: false };
  * it — flick it and it keeps turning, slowing down on its own like a real globe on a stand.
  */
 export const Globe = memo(function Globe({ size, earth, clouds, turn = 70, on = true, interactive = false }: Props) {
+  const t = useT();
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const glow = size * 1.36;
   const texH = size * 1.12; // a little taller than the ball, so it can tilt without showing edges
@@ -180,7 +182,7 @@ export const Globe = memo(function Globe({ size, earth, clouds, turn = 70, on = 
       </Animated.View>
       {interactive && (
         <View style={[styles.hint, { marginTop: size * 0.12, opacity: spun ? 0 : 1 }]} pointerEvents="none">
-          <Text style={[styles.hintText, { fontSize: Math.max(12, size * 0.06) }]}>Spin the Earth!</Text>
+          <Text style={[styles.hintText, { fontSize: Math.max(12, size * 0.06) }]}>{t('Spin the Earth!')}</Text>
         </View>
       )}
     </View>

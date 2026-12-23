@@ -218,7 +218,7 @@ async function boot() {
   } catch (err) {
     console.error(err);
     loaderEl.classList.remove('done');
-    $('.ld-t').textContent = lang === 'te' ? 'లోడ్ చేయడంలో సమస్య. పేజీని మళ్ళీ తెరవండి.' : 'Could not load. Please reload the page.';
+    $('.ld-t').textContent = L({ en: 'Could not load. Please reload the page.', te: 'లోడ్ చేయడంలో సమస్య. పేజీని మళ్ళీ తెరవండి.', hi: 'लोड नहीं हो सका। पेज को फिर से खोलिए।' });
     return;
   }
   ldArc.style.strokeDashoffset = 0;
@@ -360,7 +360,7 @@ function fillSheet(id) {
   $('#sLand').textContent = L(o.land)[0];
   $('#sName').textContent = L(o.name);
   $('#sTag').textContent = L(o.tag);
-  $('#sStats').innerHTML = o.stats.map((s) => `<div class="stat"><b>${s.v}</b><span>${L(s.u)}</span></div>`).join('');
+  $('#sStats').innerHTML = o.stats.map((s) => `<div class="stat"><b>${L(s.v)}</b><span>${L(s.u)}</span></div>`).join('');
   $('#sDesc').textContent = L(o.desc);
   factIdx = 0;
   paintFact();
@@ -462,8 +462,8 @@ function paintJourney(moving) {
   }).join('');
   $('#jSteps').innerHTML = steps;
   const id = ORDER[journey.idx];
-  $('#jText').textContent = moving || journey.idx < 0 ? (lang === 'te' ? 'రక్త కణంతో పాటు ప్రయాణిస్తున్నాం…' : 'Riding along with a red blood cell…') : L(ORGANS[id].journey);
-  $('#jNext').textContent = journey.idx >= ORDER.length - 1 ? (lang === 'te' ? 'ముగించు' : 'Finish') : t('next');
+  $('#jText').textContent = moving || journey.idx < 0 ? L({ en: 'Riding along with a red blood cell…', te: 'రక్త కణంతో పాటు ప్రయాణిస్తున్నాం…', hi: 'एक रेड ब्लड सेल के साथ सफ़र कर रहे हैं…' }) : L(ORGANS[id].journey);
+  $('#jNext').textContent = journey.idx >= ORDER.length - 1 ? L({ en: 'Finish', te: 'ముగించు', hi: 'समाप्त कीजिए' }) : t('next');
   $('#jNext').disabled = !!moving;
   if (id) document.documentElement.style.setProperty('--organ', ORGANS[id].color);
 }

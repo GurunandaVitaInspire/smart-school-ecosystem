@@ -1,6 +1,6 @@
 // Anatomy quiz (timed, with streaks) and the organ puzzle (drag organs into the body).
 import { gsap } from 'gsap';
-import { lang, both } from '../shared/i18n.js';
+import { lang, both, L } from '../shared/i18n.js';
 import { sfx, narrate, stopSpeak, prefetchClips } from '../shared/sound.js';
 import { listenBtn, sayBtn } from '../shared/voiceui.js';
 import { confetti, burst, shuffle, reduceMotion } from '../shared/fx.js';
@@ -67,7 +67,9 @@ export function openQuiz(box, t) {
     narrate(
       both((l) => {
         const ans = it.q[l][1][0];
-        const head = ok ? (l === 'te' ? 'సరైనది! ' : 'Correct! ') : l === 'te' ? `సరైన జవాబు ${ans}. ` : `The correct answer is ${ans}. `;
+        const head = ok
+          ? { en: 'Correct! ', te: 'సరైనది! ', hi: 'सही जवाब! ' }[l]
+          : { en: `The correct answer is ${ans}. `, te: `సరైన జవాబు ${ans}. `, hi: `सही जवाब है: ${ans}। ` }[l];
         return head + it.q.why[l];
       }, [ok ? 'common.correct' : 'bq.ans.' + QUIZ.indexOf(it.q), 'bq.why.' + QUIZ.indexOf(it.q)]),
       lang
@@ -113,7 +115,7 @@ export function openQuiz(box, t) {
           return `<button data-i="${i}" class="${cls}" ${done ? 'disabled' : ''}>${opts[i]}</button>`;
         })
         .join('')}</div>
-      ${done ? `<div class="g-fb ${ok ? 'good' : 'bad'}"><b>${st.timedOut ? t('timeUp') + ' ' : ''}${ok ? (lang === 'te' ? 'సరైనది' : 'Correct') : (lang === 'te' ? 'సరైన జవాబు' : 'Correct answer')}: ${opts[0]}</b><span class="why">${it.q.why[lang]}</span>${listenBtn()}</div>
+      ${done ? `<div class="g-fb ${ok ? 'good' : 'bad'}"><b>${st.timedOut ? t('timeUp') + ' ' : ''}${L(ok ? { en: 'Correct', te: 'సరైనది', hi: 'सही' } : { en: 'Correct answer', te: 'సరైన జవాబు', hi: 'सही जवाब' })}: ${opts[0]}</b><span class="why">${it.q.why[lang]}</span>${listenBtn()}</div>
       <div style="margin-top:12px;text-align:right"><button class="btn" id="gNext">${st.idx + 1 >= QN ? t('finish') : t('next')}</button></div>` : ''}`;
     if (!done && !reduceMotion) gsap.from(box.querySelectorAll('.g-opts button'), { y: 16, opacity: 0, stagger: 0.06, duration: 0.35, ease: 'power3.out' });
     box.querySelector('.g-opts').onclick = (e) => {
@@ -191,6 +193,7 @@ export function openPuzzle(box, t) {
   let timer = 0;
   let run = null;
   let missed = {}; // wrong drops per organ
+  const secs = (n) => n + (lang === 'hi' ? ' से' : 's');
   function start() {
     run = window.ssGame?.start('Organ Puzzle', 'Learn', Object.keys(SLOTS).length);
     missed = {};
@@ -202,13 +205,13 @@ export function openPuzzle(box, t) {
     clearInterval(timer);
     timer = setInterval(() => {
       const c = box.querySelector('#pzTime');
-      if (c) c.textContent = ((performance.now() - t0) / 1000).toFixed(0) + 's';
+      if (c) c.textContent = secs(((performance.now() - t0) / 1000).toFixed(0));
     }, 250);
   }
   function render() {
     const order = shuffle(Object.keys(SLOTS));
     box.innerHTML = `<h3>${t('pzTitle')}</h3><p class="muted" style="margin:4px 0 8px;font-size:15px">${t('pzDesc')} <span id="pzHow"></span></p>
-      <div class="g-hud"><span>${icon('timer')} <b id="pzTime">0s</b></span><span>${icon('check')} <b id="pzDone">${placed.size}</b>/4</span><span>${icon('close')} <b id="pzMiss">${mistakes}</b></span></div>
+      <div class="g-hud"><span>${icon('timer')} <b id="pzTime">${secs(0)}</b></span><span>${icon('check')} <b id="pzDone">${placed.size}</b>/4</span><span>${icon('close')} <b id="pzMiss">${mistakes}</b></span></div>
       <div class="pz-wrap">
         <svg class="pz-body" viewBox="0 0 300 560" id="pzBody">
           <circle cx="190" cy="120" r="90" fill="var(--sun)" opacity=".9"/>
@@ -263,7 +266,11 @@ export function openPuzzle(box, t) {
       mistakes++;
       missed[piece] = (missed[piece] || 0) + 1;
       sfx('bad');
-      narrate(both((l) => (l === 'te' ? `అక్కడ కాదు. ${ORGANS[piece].name.te} ఇంకో చోట ఉంటుంది. మళ్ళీ ప్రయత్నించండి.` : `Not there. The ${ORGANS[piece].name.en.toLowerCase()} lives somewhere else. Try again.`), ['miss.' + piece]), lang);
+      narrate(both((l) => ({
+        en: `Not there. The ${ORGANS[piece].name.en.toLowerCase()} lives somewhere else. Try again.`,
+        te: `అక్కడ కాదు. ${ORGANS[piece].name.te} ఇంకో చోట ఉంటుంది. మళ్ళీ ప్రయత్నించండి.`,
+        hi: `यहाँ नहीं। ${ORGANS[piece].name.hi} की जगह कहीं और है। फिर से कोशिश कीजिए।`,
+      })[l], ['miss.' + piece]), lang);
       const el = box.querySelector(`[data-slot="${slot}"]`);
       if (el && !reduceMotion) gsap.fromTo(el, { x: -6 }, { x: 0, duration: 0.45, ease: 'elastic.out(1,.3)' });
       box.querySelector('#pzMiss').textContent = mistakes;

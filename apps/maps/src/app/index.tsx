@@ -18,6 +18,7 @@ import type { DiagramMode } from '../lib/game';
 import { toggleMotion, useMotion, useMotionPreference } from '../lib/motion';
 import { getBestAny } from '../lib/progress';
 import { playSfx, say, stopVoice } from '../lib/sound';
+import { useT } from '../lib/text';
 import { colors, fonts, useLayoutMode } from '../theme';
 
 const NATIVE = Platform.OS !== 'web';
@@ -55,6 +56,7 @@ const FEATURES = ['100% free', 'Open source', 'No sign-up', 'No ads', 'Works on 
 const starsFor = (best: number | null) => (best === null ? 0 : best >= 90 ? 3 : best >= 70 ? 2 : best >= 45 ? 1 : 0);
 
 export default function Home() {
+  const t = useT();
   const { mode: layout, s, width, height } = useLayoutMode();
   const board = layout === 'board';
   const [bests, setBests] = useState<Record<string, number | null>>({});
@@ -83,14 +85,14 @@ export default function Home() {
   const [ropesH, setRopesH] = useState(0);
   const items: HangingItem[] = QUESTS.map((q) => ({
     key: q.key,
-    title: q.title,
-    subtitle: q.subtitle,
+    title: t(q.title),
+    subtitle: t(q.subtitle),
     art: <GameArt kind={q.art} />,
     tint: q.tint,
     clip: q.clip,
     clipDark: q.clipDark,
     stars: starsFor(bests[q.bestKey] ?? null),
-    note: bests[q.bestKey] != null ? `Best ${bests[q.bestKey]}%` : undefined,
+    note: bests[q.bestKey] != null ? t('Best {n}%', { n: bests[q.bestKey]! }) : undefined,
   }));
 
   const guideVoice = (v: string) => (v === 'on' ? 'setup.jigsaw.guideOn' : 'setup.jigsaw.guideOff');
@@ -122,17 +124,17 @@ export default function Home() {
     fn(v);
   };
   const styleGroup: ChoiceGroup = {
-    label: 'Map style',
+    label: t('Map style'),
     options: [
-      { label: 'Outline', value: 'outline' },
-      { label: 'Inline', value: 'inline' },
+      { label: t('Outline'), value: 'outline' },
+      { label: t('Inline'), value: 'inline' },
     ],
     value: mode,
     onChange: tapSet((v) => {
       setMode(v as DiagramMode);
       say(`setup.${quest.key}.${v}`); // Telugu has these for India only
     }),
-    help:
+    help: t(
       quest.game === 'quiz'
         ? quest.map === 'world'
           ? mode === 'outline'
@@ -142,13 +144,14 @@ export default function Home() {
             ? 'Only India’s border and the blinking state are shown.'
             : 'All state borders are shown — easier for beginners.'
         : MAP_META[quest.map].modeHelp[mode],
+    ),
   };
   const countGroup: ChoiceGroup = {
-    label: 'Questions',
+    label: t('Questions'),
     options: [
       { label: '10', value: '10' },
       { label: '20', value: '20' },
-      { label: 'All', value: '0' },
+      { label: t('All'), value: '0' },
     ],
     value: count,
     onChange: tapSet(setCount),
@@ -157,36 +160,36 @@ export default function Home() {
     quest.game === 'puzzle'
       ? [
           {
-            label: 'Pieces',
+            label: t('Pieces'),
             options: [
-              { label: '12 · Easy', value: '12' },
-              { label: '20 · Medium', value: '20' },
-              { label: '30 · Hard', value: '30' },
+              { label: t('12 · Easy'), value: '12' },
+              { label: t('20 · Medium'), value: '20' },
+              { label: t('30 · Hard'), value: '30' },
             ],
             value: pieces,
             onChange: tapSet(setPieces),
           },
           {
-            label: 'Picture guide',
+            label: t('Picture guide'),
             options: [
-              { label: 'On', value: 'on' },
-              { label: 'Off', value: 'off' },
+              { label: t('On'), value: 'on' },
+              { label: t('Off'), value: 'off' },
             ],
             value: guide,
             onChange: tapSet((v) => {
               setGuide(v as 'on' | 'off');
               say(guideVoice(v));
             }),
-            help: guide === 'on' ? 'A faint copy of the map on the board shows where pieces go.' : 'An empty board — use the state names on each piece.',
+            help: t(guide === 'on' ? 'A faint copy of the map on the board shows where pieces go.' : 'An empty board — use the state names on each piece.'),
           },
         ]
       : quest.game === 'rivers'
         ? [
             {
-              label: 'Rivers',
+              label: t('Rivers'),
               options: [
                 { label: '10', value: '10' },
-                { label: 'All 20', value: '0' },
+                { label: t('All 20'), value: '0' },
               ],
               value: count === '0' ? '0' : '10',
               onChange: tapSet(setCount),
@@ -196,8 +199,8 @@ export default function Home() {
         ? [
             styleGroup,
             {
-              label: 'Region',
-              options: [{ label: 'Whole world', value: '' }, ...(MAP_META.world.groups ?? []).map((g) => ({ label: g, value: g }))],
+              label: t('Region'),
+              options: [{ label: t('Whole world'), value: '' }, ...(MAP_META.world.groups ?? []).map((g) => ({ label: t(g), value: g }))],
               value: group,
               onChange: tapSet(setGroup),
             },
@@ -219,9 +222,9 @@ export default function Home() {
               <FadeIn delay={520}>
                 <View style={[board ? styles.subRow : styles.subCol, { gap: s(board ? 18 : 10) }]}>
                   <Text style={[styles.sub, { fontSize: s(board ? 17 : 15) }]}>
-                    6 free games: drag, spot, build and draw your way across India and the world.
+                    {t('6 free games: drag, spot, build and draw your way across India and the world.')}
                   </Text>
-                  <Button label="Start playing" variant="primary" size={s(board ? 16 : 17)} onPress={() => openQuest(QUESTS[0].key)} />
+                  <Button label={t('Start playing')} variant="primary" size={s(board ? 16 : 17)} onPress={() => openQuest(QUESTS[0].key)} />
                 </View>
               </FadeIn>
             </View>
@@ -267,8 +270,8 @@ export default function Home() {
               <View style={{ flex: 1, justifyContent: 'flex-end', paddingVertical: s(22), gap: s(16) }}>
                 <Ticker s={s} />
                 <Text style={[styles.footer, { fontSize: s(12), paddingHorizontal: s(20) }]}>
-                  Map data: Natural Earth (public domain) · India states & districts: udit-001/india-maps-data{'\n'}
-                  Sounds & music: Kenney and TinyWorlds (CC0) · Earth: NASA · Sea, clouds & balloon: CC0 · Made with care by {AUTHOR} · {SCHOOL}
+                  {t('Map data: Natural Earth (public domain) · India states & districts: udit-001/india-maps-data')}{'\n'}
+                  {t('Sounds & music: Kenney and TinyWorlds (CC0) · Earth: NASA · Sea, clouds & balloon: CC0 · Made with care by')} {AUTHOR} · {SCHOOL}
                 </Text>
               </View>
             </RealSea>
@@ -281,19 +284,19 @@ export default function Home() {
             setOpen(null);
             stopVoice();
           }}
-          title={quest.title}
-          subtitle={quest.subtitle}
+          title={t(quest.title)}
+          subtitle={t(quest.subtitle)}
           art={<GameArt kind={quest.art} />}
           tint={quest.tint}
           groups={groups}
           note={
             quest.game === 'puzzle'
-              ? 'Pieces come out of the box a few at a time. Drag them onto the board, or tap a piece and then tap its spot.'
+              ? t('Pieces come out of the box a few at a time. Drag them onto the board, or tap a piece and then tap its spot.')
               : quest.game === 'rivers'
-                ? 'Start at the green dot and draw the river with your finger or mouse. Faint state borders help you find your way.'
+                ? t('Start at the green dot and draw the river with your finger or mouse. Faint state borders help you find your way.')
                 : undefined
           }
-          playLabel={`Play ${quest.title}`}
+          playLabel={t('Play {game}', { game: t(quest.title) })}
           onPlay={play}
           board={board}
           s={s}
@@ -306,24 +309,25 @@ export default function Home() {
 // ---- pieces of the landing page ----------------------------------------------------
 
 function NavBar({ s, board }: { s: (n: number) => number; board: boolean }) {
+  const t = useT();
   const motionPref = useMotionPreference();
   const byline = `${AUTHOR} · ${SCHOOL}`;
   return (
     <View style={{ paddingHorizontal: s(20), paddingTop: s(14), gap: s(4) }}>
       <View style={[styles.nav, { gap: s(board ? 10 : 6) }]}>
         <View style={[styles.logo, { width: s(46), height: s(46), borderRadius: s(13) }]}>
-          <Image source={require('../../assets/brand/logo.png')} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel="Open Map Lab logo" />
+          <Image source={require('../../assets/brand/logo.png')} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={t('Open Map Lab logo')} />
         </View>
         <View style={{ flex: 1 }}>
           {/* phones: two short lines beside the logo leave room for the four buttons */}
-          <Text style={[styles.brand, board ? { fontSize: s(22) } : { fontSize: s(18), lineHeight: s(21) }]}>Open Map Lab</Text>
+          <Text style={[styles.brand, board ? { fontSize: s(22) } : { fontSize: s(18), lineHeight: s(21) }]}>{t('Open Map Lab')}</Text>
           {board && (
             <Text style={[styles.byline, { fontSize: s(12) }]} numberOfLines={1}>
               {byline}
             </Text>
           )}
         </View>
-        <IconButton accessibilityLabel={motionPref ? 'Pause motion' : 'Play motion'} size={s(42)} onPress={toggleMotion}>
+        <IconButton accessibilityLabel={t(motionPref ? 'Pause motion' : 'Play motion')} size={s(42)} onPress={toggleMotion}>
           <MotionIcon size={s(20)} on={motionPref} />
         </IconButton>
         <SoundButtons s={s} />
@@ -378,14 +382,16 @@ function FadeIn({ delay, children }: { delay: number; children: React.ReactNode 
   return <Animated.View style={{ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }}>{children}</Animated.View>;
 }
 
-const WORDS = ['YOUR', 'MAP', 'ADVENTURE', 'STARTS', 'NOW!'];
-const GOLD = 'ADVENTURE';
+const HEADLINE = 'YOUR MAP ADVENTURE STARTS NOW!'; // five words in every language
+const GOLD = 2; // ADVENTURE
 
 /**
  * Game-title headline: white letters with a navy outline and 3D depth, "ADVENTURE" in metallic
  * gold with a glint that sweeps across it. Words pop up one after another with a little bounce.
  */
 function Headline({ s, board, width }: { s: (n: number) => number; board: boolean; width: number }) {
+  const t = useT();
+  const WORDS = t(HEADLINE).split(' ');
   const motion = useMotion();
   // one line on big screens, two on phones
   const LINES = board ? [WORDS] : [WORDS.slice(0, 3), WORDS.slice(3)];
@@ -407,11 +413,12 @@ function Headline({ s, board, width }: { s: (n: number) => number; board: boolea
   const size = board ? Math.min(s(64), (width - 80) / 20.5) : Math.min(36, width / 12.5);
   let i = 0;
   return (
-    <View accessibilityRole="header" accessibilityLabel="Your map adventure starts now!" style={{ alignItems: 'center' }}>
+    <View accessibilityRole="header" accessibilityLabel={WORDS.join(' ')} style={{ alignItems: 'center' }}>
       {LINES.map((line, li) => (
         <View key={li} style={{ flexDirection: 'row', gap: size * 0.2, marginTop: li ? -size * 0.12 : 0 }}>
           {line.map((w) => {
-            const v = vals[i++];
+            const n = i++;
+            const v = vals[n];
             return (
               <Animated.View
                 key={w}
@@ -423,7 +430,7 @@ function Headline({ s, board, width }: { s: (n: number) => number; board: boolea
                   ],
                 }}
               >
-                <TitleWord text={w} size={size} gold={w === GOLD} shine={motion} />
+                <TitleWord text={w} size={size} gold={n === GOLD} shine={motion} />
               </Animated.View>
             );
           })}
@@ -435,6 +442,7 @@ function Headline({ s, board, width }: { s: (n: number) => number; board: boolea
 
 /** Endless ticker of features, sliding left (static when motion is paused). GPU-driven on web. */
 function Ticker({ s }: { s: (n: number) => number }) {
+  const t = useT();
   const motion = useMotion();
   const [w, setW] = useState(0);
   const row = (key: string) => (
@@ -442,13 +450,13 @@ function Ticker({ s }: { s: (n: number) => number }) {
       {FEATURES.map((f) => (
         <View key={f} style={[styles.tick, { paddingHorizontal: s(14), paddingVertical: s(7) }]}>
           <StarIcon size={s(14)} color="#FFFFFF" edge="#CDE9F8" />
-          <Text style={[styles.tickText, { fontSize: s(13) }]}>{f}</Text>
+          <Text style={[styles.tickText, { fontSize: s(13) }]}>{t(f)}</Text>
         </View>
       ))}
     </View>
   );
   return (
-    <View style={{ overflow: 'hidden' }} accessibilityLabel={FEATURES.join(', ')}>
+    <View style={{ overflow: 'hidden' }} accessibilityLabel={FEATURES.map((f) => t(f)).join(', ')}>
       <Looping
         on={motion && w > 0}
         style={{ flexDirection: 'row' }}

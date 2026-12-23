@@ -17,6 +17,7 @@ import { buildQuestions, cheer, cheerVoice, measurePlacement, placementTip, poin
 import { saveBest, useRun } from '../../lib/progress';
 import { GPU_LAYER, LIFT_SHADOW, SPRING, haptic, makeLean, tiltDeg } from '../../lib/feel';
 import { playSfx, say } from '../../lib/sound';
+import { useT } from '../../lib/text';
 import { colors, fonts, rate, useLayoutMode } from '../../theme';
 
 type Answer = {
@@ -25,7 +26,8 @@ type Answer = {
   points: number;
   bonus: number;
   message: string;
-  tip: string;
+  /** drop offset, when it was poor enough to need a tip */
+  off?: [number, number];
 };
 
 /** Screen pixels of jitter forgiven when scoring a drop. */
@@ -46,17 +48,19 @@ export default function Play() {
 }
 
 function MapLoading() {
+  const t = useT();
   return (
     <SafeAreaView style={styles.safe}>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 }}>
         <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={{ fontFamily: fonts.bodyBold, color: colors.inkSoft, fontSize: 15 }}>Unrolling the map…</Text>
+        <Text style={{ fontFamily: fonts.bodyBold, color: colors.inkSoft, fontSize: 15 }}>{t('Unrolling the map…')}</Text>
       </View>
     </SafeAreaView>
   );
 }
 
 function PlayGame({ map }: { map: MapDefinition }) {
+  const t = useT();
   const params = useLocalSearchParams<{ map: string; mode?: string; group?: string; count?: string }>();
   const mode: DiagramMode = params.mode === 'inline' && map.supportsInline ? 'inline' : 'outline';
   const group = params.group || undefined;
@@ -256,7 +260,7 @@ function PlayGame({ map }: { map: MapDefinition }) {
         points: pts.total,
         bonus: pts.bonus,
         message,
-        tip: placement && acc < 80 ? placementTip(map, region, dx, dy) : '',
+        off: placement && acc < 80 ? [dx, dy] : undefined,
       },
     ]);
     say(
@@ -372,8 +376,8 @@ function PlayGame({ map }: { map: MapDefinition }) {
     <GameTopBar
       s={s}
       board={board}
-      title={`${map.id === 'india' ? 'Drag the State' : 'World Explorer'}${group ? ` · ${group}` : ''}`}
-      subtitle={mode === 'inline' ? 'Inline' : 'Outline'}
+      title={`${t(map.id === 'india' ? 'Drag the State' : 'World Explorer')}${group ? ` · ${t(group)}` : ''}`}
+      subtitle={t(mode === 'inline' ? 'Inline' : 'Outline')}
       done={answers.length}
       total={total}
       stars={stars}
@@ -387,7 +391,7 @@ function PlayGame({ map }: { map: MapDefinition }) {
       s={s}
       board={board}
       scores={answers.map((a) => a.placement?.accuracy ?? 0)}
-      names={answers.map((a) => a.region.name)}
+      names={answers.map((a) => t(a.region.name))}
       points={points}
       stars={stars}
       newBest={newBest}
@@ -400,13 +404,13 @@ function PlayGame({ map }: { map: MapDefinition }) {
       <ScrollView style={styles.panelScroll} contentContainerStyle={{ gap: board ? s(16) : 12 }} showsVerticalScrollIndicator={false}>
       <View style={board ? { gap: s(16) } : { flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={board ? { gap: s(2) } : { flex: 1, gap: 2 }}>
-          <Label size={s(11)}>{needsFix ? 'Now place it correctly' : reviewing ? 'Result' : `Find & place this ${map.unit}`}</Label>
+          <Label size={s(11)}>{t(needsFix ? 'Now place it correctly' : reviewing ? 'Result' : `Find & place this ${map.unit}`)}</Label>
           <Text style={[styles.name, { fontSize: s(board ? 38 : 26), lineHeight: s(board ? 44 : 30) }]} numberOfLines={2}>
-            {current.name}
+            {t(current.name)}
           </Text>
           {!reviewing && (
             <Text style={[styles.sub, { fontSize: s(14) }]}>
-              {dragging ? 'Drop it where you think it is!' : 'Drag the shape onto the map'}
+              {t(dragging ? 'Drop it where you think it is!' : 'Drag the shape onto the map')}
             </Text>
           )}
         </View>
@@ -423,7 +427,7 @@ function PlayGame({ map }: { map: MapDefinition }) {
             Platform.OS === 'web' &&
               ({ cursor: reviewing && !needsFix ? 'default' : dragging ? 'grabbing' : 'grab', touchAction: 'none', userSelect: 'none' } as object),
           ]}
-          accessibilityLabel={`Shape of ${current.name}. Drag it onto the map.`}
+          accessibilityLabel={t('Shape of {name}. Drag it onto the map.', { name: t(current.name) })}
         >
           {/* the piece gently bobs to invite a drag (GPU loop) */}
           <Looping
@@ -444,25 +448,25 @@ function PlayGame({ map }: { map: MapDefinition }) {
       {answer && <ResultBlock answer={answer} s={s} board={board} streak={streak} map={map} mode={mode} />}
       {needsFix && (
         <View style={[styles.fix, { padding: s(12), borderRadius: s(16), gap: s(4) }]}>
-          <Text style={[styles.fixTitle, { fontSize: s(15) }]}>Now drag {current.name} into the glowing spot</Text>
-          <Text style={[styles.sub, { fontSize: s(13) }]}>Placing it yourself helps you remember it. No points, just practice!</Text>
+          <Text style={[styles.fixTitle, { fontSize: s(15) }]}>{t('Now drag {name} into the glowing spot', { name: t(current.name) })}</Text>
+          <Text style={[styles.sub, { fontSize: s(13) }]}>{t('Placing it yourself helps you remember it. No points, just practice!')}</Text>
         </View>
       )}
       {reviewing && fixed && (
-        <Text style={[styles.fixDone, { fontSize: s(14) }]}>Great, now you know where {current.name} is!</Text>
+        <Text style={[styles.fixDone, { fontSize: s(14) }]}>{t('Great, now you know where {name} is!', { name: t(current.name) })}</Text>
       )}
       </ScrollView>
 
       {needsFix ? null : reviewing ? (
         <Button
-          label={index + 1 >= total ? 'See results' : 'Next'}
+          label={t(index + 1 >= total ? 'See results' : 'Next')}
           variant={answer?.placement && answer.placement.accuracy >= 100 ? 'sun' : 'primary'}
           size={s(18)}
           onPress={next}
         />
       ) : (
         <View style={{ flexDirection: 'row', justifyContent: board ? 'flex-start' : 'flex-end' }}>
-          <Button label="Skip" variant="soft" size={s(14)} onPress={skip} />
+          <Button label={t('Skip')} variant="soft" size={s(14)} onPress={skip} />
         </View>
       )}
     </Card>
@@ -514,8 +518,8 @@ function PlayGame({ map }: { map: MapDefinition }) {
             </View>
             {reviewing && answer?.placement && attempt && (
               <View style={[styles.mapLegend, { padding: s(8), gap: s(12) }]} pointerEvents="none">
-                <LegendLine color={colors.primary} label="Your drop" size={s(12)} dashed />
-                <LegendLine color={colors.mint} label="Real place" size={s(12)} />
+                <LegendLine color={colors.primary} label={t('Your drop')} size={s(12)} dashed />
+                <LegendLine color={colors.mint} label={t('Real place')} size={s(12)} />
               </View>
             )}
           </View>
@@ -560,7 +564,7 @@ function PlayGame({ map }: { map: MapDefinition }) {
         )}
 
         {party && overlay.w > 0 && (
-          <Celebration key={party.n} kind={party.kind} origin={party.origin} width={overlay.w} height={overlay.h} caption={party.caption} trigger={party.n} />
+          <Celebration key={party.n} kind={party.kind} origin={party.origin} width={overlay.w} height={overlay.h} caption={t(party.caption)} trigger={party.n} />
         )}
       </View>
     </SafeAreaView>
@@ -568,11 +572,13 @@ function PlayGame({ map }: { map: MapDefinition }) {
 }
 
 function ResultBlock({ answer, s, board, streak, map, mode }: { answer: Answer; s: (n: number) => number; board: boolean; streak: number; map: MapDefinition; mode: DiagramMode }) {
+  const t = useT();
   const p = answer.placement;
   const r = rate(p?.accuracy ?? 0);
   const low = !p || p.accuracy < 50;
-  const districts = mode === 'inline' && answer.region.districts?.length ? ` · ${answer.region.districts.length} districts` : '';
-  const distance = p ? (p.km < 10 ? 'Right on the spot' : `Off by ~${String(p.km).replace(/\B(?=(\d{3})+$)/g, ',')} km`) : '';
+  const districts = mode === 'inline' && answer.region.districts?.length ? ` · ${t('{n} districts', { n: answer.region.districts.length })}` : '';
+  const distance = p ? (p.km < 10 ? t('Right on the spot') : t('Off by ~{km} km', { km: String(p.km).replace(/\B(?=(\d{3})+$)/g, ',') })) : '';
+  const tip = answer.off && <Text style={[styles.tip, { fontSize: s(13) }]}>{t('Tip: {tip}', { tip: placementTip(map, answer.region, ...answer.off, t) })}</Text>;
 
   if (low) {
     // Motivating, calm feedback for a miss: no red alarm, a clear next step.
@@ -588,10 +594,10 @@ function ResultBlock({ answer, s, board, streak, map, mode }: { answer: Answer; 
                 {p.accuracy}% <Text style={{ fontSize: s(14), fontFamily: fonts.bodyBold }}>{distance}</Text>
               </Text>
             )}
-            <Text style={[styles.motivateText, { fontSize: s(15) }]}>{answer.message}</Text>
+            <Text style={[styles.motivateText, { fontSize: s(15) }]}>{t(answer.message)}</Text>
           </View>
         </View>
-        {answer.tip ? <Text style={[styles.tip, { fontSize: s(13) }]}>Tip: {answer.tip}</Text> : null}
+        {tip}
       </View>
     );
   }
@@ -602,7 +608,7 @@ function ResultBlock({ answer, s, board, streak, map, mode }: { answer: Answer; 
         <Text style={[styles.pct, { fontSize: s(board ? 52 : 38), color: r.color }]}>{p!.accuracy}%</Text>
         <View style={{ gap: 2 }}>
           <StarsRow count={r.stars} size={s(board ? 26 : 20)} />
-          <Text style={[styles.rating, { fontSize: s(board ? 18 : 15), color: r.color }]}>{answer.message}</Text>
+          <Text style={[styles.rating, { fontSize: s(board ? 18 : 15), color: r.color }]}>{t(answer.message)}</Text>
         </View>
       </View>
       <Text style={[styles.sub, { fontSize: s(14) }]}>
@@ -611,18 +617,18 @@ function ResultBlock({ answer, s, board, streak, map, mode }: { answer: Answer; 
       </Text>
       <View style={{ flexDirection: 'row', gap: s(8), flexWrap: 'wrap' }}>
         <Pill style={{ backgroundColor: colors.primarySoft, borderColor: colors.primarySoft, borderBottomColor: '#D5CBFF' }}>
-          <Text style={[styles.pillText, { fontSize: s(13), color: colors.primaryDark }]}>+{answer.points - answer.bonus} pts</Text>
+          <Text style={[styles.pillText, { fontSize: s(13), color: colors.primaryDark }]}>{t('+{n} pts', { n: answer.points - answer.bonus })}</Text>
         </Pill>
         {answer.bonus > 0 && (
           <Pill style={{ backgroundColor: '#FFF4EC', borderColor: '#FFD2B8', borderBottomColor: '#FFB48A' }}>
             <FlameIcon size={s(15)} />
             <Text style={[styles.pillText, { fontSize: s(13), color: '#C4561A' }]}>
-              {streak} streak +{answer.bonus}
+              {t('{n} streak +{bonus}', { n: streak, bonus: answer.bonus })}
             </Text>
           </Pill>
         )}
       </View>
-      {answer.tip ? <Text style={[styles.tip, { fontSize: s(13) }]}>Tip: {answer.tip}</Text> : null}
+      {tip}
     </View>
   );
 }

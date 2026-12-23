@@ -189,6 +189,8 @@ async function loadVoice(l) {
 function keep(u) {
   if ('caches' in window) caches.open(RECORDED[u.slice(0, 2)].cache).then((c) => c.match(u).then((hit) => hit || c.add(u))).catch(() => {});
 }
+/** Chosen language: en, te or hi. */
+export function language() { return lang; }
 /** Short label for the language button: EN, తె, हि. */
 export function languageLabel() { return RECORDED[lang].label; }
 /** The language button steps through English, Telugu and Hindi. */

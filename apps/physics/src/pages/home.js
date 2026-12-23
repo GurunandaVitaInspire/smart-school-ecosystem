@@ -3,6 +3,8 @@ import './home.css';
 import { lessons, credit, allExperiments } from '../data/lessons.js';
 import { loadProgress } from '../progress.js';
 import { icon } from './icons.js';
+import { languageLabel } from '../engine/audio.js';
+import { setText, localise, switchLanguage } from '../i18n.js';
 
 const SUBJECT = { chemistry: { label: 'Chemistry', color: '#22a55a' }, physics: { label: 'Physics', color: '#2f62e0' } };
 const pad = (n) => String(n).padStart(2, '0');
@@ -21,7 +23,7 @@ export async function renderHome(app) {
     return `<button class="dial-tick" data-i="${i}" style="--x:${(Math.cos(a) * 41).toFixed(2)}%;--y:${(Math.sin(a) * 41).toFixed(2)}%" aria-label="Lesson ${l.no}: ${l.title}">${l.no}</button>`;
   }).join('');
 
-  const titles = allExperiments.map((e) => `<span><i style="background:${SUBJECT[e.lesson.subject].color}"></i>${e.title}</span>`).join('');
+  const titles = allExperiments.map((e) => `<span><i style="background:${SUBJECT[e.lesson.subject].color}"></i><b data-t>${e.title}</b></span>`).join('');
 
   const cards = allExperiments.map((e, i) => {
     const s = SUBJECT[e.lesson.subject];
@@ -29,10 +31,10 @@ export async function renderHome(app) {
     return `<a class="xcard" href="#/lab/${e.id}" style="--c:${e.lesson.color}">
       <div class="xc-art"><img src="thumbs/${e.id}.webp" alt="${e.title} — 3D lab" loading="lazy" width="640" height="400"><span class="xc-num">${pad(i + 1)}</span></div>
       <div class="xc-body">
-        <div class="xc-meta"><span class="xc-dot" style="background:${s.color}"></span>Lesson ${e.lesson.no} · ${e.activity}</div>
-        <h3>${e.title}</h3>
-        <p>${e.short}</p>
-        <div class="xc-foot"><span class="xc-stars">${[1, 2, 3].map((k) => `<b class="${k <= st ? 'on' : ''}">★</b>`).join('')}</span><span class="xc-go">Enter lab →</span></div>
+        <div class="xc-meta"><span class="xc-dot" style="background:${s.color}"></span><span data-t>Lesson ${e.lesson.no} · ${e.activity}</span></div>
+        <h3 data-t>${e.title}</h3>
+        <p data-t>${e.short}</p>
+        <div class="xc-foot"><span class="xc-stars">${[1, 2, 3].map((k) => `<b class="${k <= st ? 'on' : ''}">★</b>`).join('')}</span><span class="xc-go" data-t>Enter lab →</span></div>
       </div>
     </a>`;
   }).join('');
@@ -42,25 +44,25 @@ export async function renderHome(app) {
     <header class="h-nav">
       <a class="h-logo" href="#/"><img src="favicon.svg" alt="" width="30" height="30"><span>Smart Physics Lab<small>${credit}</small></span></a>
       <nav class="h-pill">
-        <a href="#reel">↪ Experiments</a><a href="#lessons">↪ Lessons</a><a href="#how">↪ How it works</a>
+        <a href="#reel" data-t>↪ Experiments</a><a href="#lessons" data-t>↪ Lessons</a><a href="#how" data-t>↪ How it works</a>
       </nav>
-      <a class="h-cta" href="#/lab/zinc-hcl">Start a lab</a>
+      <div class="play-head-actions"><button class="h-cta lang" title="Language: English, తెలుగు or हिन्दी">${languageLabel()}</button><a class="h-cta" href="#/lab/zinc-hcl" data-t>Start a lab</a></div>
     </header>
 
     <section class="h-hero" id="top">
-      <div class="h-badge">🧪 ${credit} · Class X Physical Science</div>
-      <h1 class="h-title"><span>Do real science</span><span>right in your browser</span></h1>
+      <div class="h-badge">🧪 ${credit} · <span data-t>Class X Physical Science</span></div>
+      <h1 class="h-title"><span data-t>Do real science</span><span data-t>right in your browser</span></h1>
 
       <div class="console-wrap">
         <div class="console" role="group" aria-label="Lab console: pick a lesson">
-          <div class="c-brand"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.8-2.5L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>SMART LAB</b><small>CLASS X · MODEL SSL-22</small></div>
+          <div class="c-brand"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.8-2.5L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>SMART LAB</b><small data-t>CLASS X · MODEL SSL-22</small></div>
 
           <div class="c-left">
             <div class="dial-dish">
               ${ticks}
               <div class="dial-knob" tabindex="0" aria-label="Turn to choose a lesson"><div class="knob-grip"></div><div class="knob-mark"></div></div>
             </div>
-            <span class="c-cap">LESSON</span>
+            <span class="c-cap" data-t>LESSON</span>
           </div>
 
           <div class="c-mid">
@@ -70,8 +72,8 @@ export async function renderHome(app) {
               <div class="lcd-bar"><i></i></div>
             </div>
             <div class="c-pills">
-              <div><a class="pill-btn" data-go="lab" href="#/">Enter</a><span>Labs</span></div>
-              <div><a class="pill-btn" data-go="play" href="#/">Play</a><span>Game</span></div>
+              <div><a class="pill-btn" data-go="lab" href="#/" data-t>Enter</a><span data-t>Labs</span></div>
+              <div><a class="pill-btn" data-go="play" href="#/" data-t>Play</a><span data-t>Game</span></div>
             </div>
           </div>
 
@@ -81,7 +83,7 @@ export async function renderHome(app) {
               <button class="dome b" data-act="phys" aria-label="Next physics lesson"><span>P</span></button>
               <button class="dome y" data-act="play" aria-label="Play and Learn game"><span>G</span></button>
               <button class="dome r" data-act="rand" aria-label="Surprise me: random experiment"><span>?</span></button>
-              <em class="lbl lt">PHYS</em><em class="lbl ll">CHEM</em><em class="lbl lr">RAND</em><em class="lbl lb">PLAY</em>
+              <em class="lbl lt" data-t>PHYS</em><em class="lbl ll" data-t>CHEM</em><em class="lbl lr" data-t>RAND</em><em class="lbl lb" data-t>PLAY</em>
             </div>
           </div>
         </div>
@@ -89,10 +91,10 @@ export async function renderHome(app) {
       </div>
 
       <ul class="h-legend">
-        <li><i style="background:#22a55a"></i>Chemistry</li>
-        <li><i style="background:#2f62e0"></i>Physics</li>
-        <li><i style="background:#f0b400"></i>Play &amp; Learn</li>
-        <li><i style="background:#e0353b"></i>Surprise me</li>
+        <li><i style="background:#22a55a"></i><span data-t>Chemistry</span></li>
+        <li><i style="background:#2f62e0"></i><span data-t>Physics</span></li>
+        <li><i style="background:#f0b400"></i><span data-t>Play &amp; Learn</span></li>
+        <li><i style="background:#e0353b"></i><span data-t>Surprise me</span></li>
       </ul>
 
       <div class="cursor c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 2l17 8-7.5 2L9 20z"/></svg><span>Priya · 10A</span></div>
@@ -100,23 +102,23 @@ export async function renderHome(app) {
     </section>
 
     <section class="h-stats">
-      <div><b data-count="${total}">0</b><span>hands-on experiments</span></div>
-      <div><b data-count="${lessons.length}">0</b><span>NCERT lessons</span></div>
-      <div><b data-count="148">0</b><span>quiz &amp; game questions</span></div>
-      <div><b data-count="100" data-suffix="%">0</b><span>in the browser — nothing to install</span></div>
+      <div><b data-count="${total}">0</b><span data-t>hands-on experiments</span></div>
+      <div><b data-count="${lessons.length}">0</b><span data-t>NCERT lessons</span></div>
+      <div><b data-count="148">0</b><span data-t>quiz &amp; game questions</span></div>
+      <div><b data-count="100" data-suffix="%">0</b><span data-t>in the browser — nothing to install</span></div>
     </section>
 
     <section class="h-lessons" id="lessons">
-      <div class="sec-top"><div class="h-kicker">Eight lessons</div><h2>Choose where to begin</h2><p>${done ? `You have finished <b>${done}</b> of ${total} experiments and earned <b>${stars}</b> ★.` : 'Every lesson has its digital lab and a Lab Rush game.'}</p></div>
+      <div class="sec-top"><div class="h-kicker" data-t>Eight lessons</div><h2 data-t>Choose where to begin</h2><p data-t>${done ? `You have finished <b>${done}</b> of ${total} experiments and earned <b>${stars}</b> ★.` : 'Every lesson has its digital lab and a Lab Rush game.'}</p></div>
       <div class="lgrid">
         ${lessons.map((l) => {
           const n = l.experiments.length, d = l.experiments.filter((e) => prog[e.id]).length;
           return `<a class="lcard" href="#/lesson/${l.slug}" style="--c:${l.color}">
             <div class="lc-img"><img src="boards/lesson${l.no}.webp" alt="Chalkboard summary of ${l.title}" loading="lazy" width="960" height="540"></div>
-            <div class="lc-row"><span class="lc-ico">${icon(l.icon, 20)}</span><span class="lc-sub">${SUBJECT[l.subject].label} · Lesson ${l.no}</span></div>
-            <h3>${l.title}</h3>
-            <ul>${l.experiments.map((e) => `<li>${e.title}</li>`).join('')}</ul>
-            <div class="lc-end"><span>${n} lab${n > 1 ? 's' : ''} + game</span><span class="lc-meter"><i style="width:${(d / n) * 100}%"></i></span></div>
+            <div class="lc-row"><span class="lc-ico">${icon(l.icon, 20)}</span><span class="lc-sub" data-t>${SUBJECT[l.subject].label} · Lesson ${l.no}</span></div>
+            <h3 data-t>${l.title}</h3>
+            <ul>${l.experiments.map((e) => `<li data-t>${e.title}</li>`).join('')}</ul>
+            <div class="lc-end"><span data-t>${n} lab${n > 1 ? 's' : ''} + game</span><span class="lc-meter"><i style="width:${(d / n) * 100}%"></i></span></div>
           </a>`;
         }).join('')}
       </div>
@@ -128,31 +130,34 @@ export async function renderHome(app) {
     <section class="reel" id="reel">
       <div class="reel-sticky">
         <div class="reel-head">
-          <div><div class="h-kicker">The full lab</div><h2>${total} experiments.<br>One scroll.</h2></div>
+          <div><div class="h-kicker" data-t>The full lab</div><h2 data-t>${total} experiments.<br>One scroll.</h2></div>
           <div class="reel-count"><b class="rc-now">01</b><span>/ ${pad(total)}</span><div class="rc-bar"><i></i></div><small class="rc-lesson"></small></div>
         </div>
-        <div class="reel-track">${cards}<a class="xcard xend" href="#lessons"><div class="xe-in"><b>${total}</b><span>experiments<br>ready to run</span><em>Browse by lesson ↑</em></div></a></div>
+        <div class="reel-track">${cards}<a class="xcard xend" href="#lessons"><div class="xe-in"><b>${total}</b><span data-t>experiments<br>ready to run</span><em data-t>Browse by lesson ↑</em></div></a></div>
       </div>
     </section>
 
 
     <section class="h-how" id="how">
-      <div class="sec-top"><div class="h-kicker">How a lab works</div><h2>Not a video. You do it.</h2></div>
+      <div class="sec-top"><div class="h-kicker" data-t>How a lab works</div><h2 data-t>Not a video. You do it.</h2></div>
       <div class="how-grid">
-        <div><b>01</b><h4>Set up the bench</h4><p>Real apparatus in 3D — glassware, burners, optical benches, meters. Look around, zoom in.</p></div>
-        <div><b>02</b><h4>Predict first</h4><p>Guess what will happen before you see it. Then pour, heat, slide or switch it on yourself.</p></div>
-        <div><b>03</b><h4>Record like a scientist</h4><p>Your lab notebook fills in observations, readings, tables and graphs as you work.</p></div>
-        <div><b>04</b><h4>Win the stars</h4><p>Finish with the equation, a conclusion and a 3-question challenge — then race in Lab Rush.</p></div>
+        <div><b>01</b><h4 data-t>Set up the bench</h4><p data-t>Real apparatus in 3D — glassware, burners, optical benches, meters. Look around, zoom in.</p></div>
+        <div><b>02</b><h4 data-t>Predict first</h4><p data-t>Guess what will happen before you see it. Then pour, heat, slide or switch it on yourself.</p></div>
+        <div><b>03</b><h4 data-t>Record like a scientist</h4><p data-t>Your lab notebook fills in observations, readings, tables and graphs as you work.</p></div>
+        <div><b>04</b><h4 data-t>Win the stars</h4><p data-t>Finish with the equation, a conclusion and a 3-question challenge — then race in Lab Rush.</p></div>
       </div>
     </section>
 
-    <footer class="h-foot"><span>Smart Physics Lab · ${credit}</span><span>Always do real experiments under your teacher’s supervision.</span></footer>
+    <footer class="h-foot"><span>Smart Physics Lab · ${credit}</span><span data-t>Always do real experiments under your teacher’s supervision.</span></footer>
   </div>`;
 
+  localise(app);
   const root = app.querySelector('.h-page');
   const $ = (s) => root.querySelector(s);
   const offs = [];
   const on = (el, ev, fn, opt) => { el.addEventListener(ev, fn, opt); offs.push(() => el.removeEventListener(ev, fn, opt)); };
+
+  on($('.lang'), 'click', (e) => { switchLanguage().then(layout); e.currentTarget.textContent = languageLabel(); });
 
   /* ------------------------------------------------------------ console */
   let idx = 0;
@@ -168,9 +173,9 @@ export async function renderHome(app) {
     const l = lessons[idx];
     knob.style.transform = `rotate(${knobAngle}deg)`;
     root.querySelectorAll('.dial-tick').forEach((t, k) => t.classList.toggle('on', k === idx));
-    $('.lcd-sub').textContent = `${SUBJECT[l.subject].label.toUpperCase()} · L${pad(l.no)}`;
-    $('.lcd-n').textContent = `${l.experiments.length} LAB${l.experiments.length > 1 ? 'S' : ''}`;
-    $('.lcd-title').textContent = l.title;
+    setText($('.lcd-sub'), `${SUBJECT[l.subject].label.toUpperCase()} · L${pad(l.no)}`);
+    setText($('.lcd-n'), `${l.experiments.length} LAB${l.experiments.length > 1 ? 'S' : ''}`);
+    setText($('.lcd-title'), l.title);
     $('.lcd-bar i').style.width = `${((idx + 1) / n) * 100}%`;
     $('.lcd').style.setProperty('--c', l.color);
     root.querySelector('[data-go="lab"]').href = `#/lesson/${l.slug}`;
@@ -277,7 +282,7 @@ export async function renderHome(app) {
     $('.rc-now').textContent = pad(i + 1);
     $('.rc-bar i').style.width = `${((i + 1) / total) * 100}%`;
     const e = allExperiments[i];
-    $('.rc-lesson').textContent = `Lesson ${e.lesson.no} · ${e.lesson.title}`;
+    setText($('.rc-lesson'), `Lesson ${e.lesson.no} · ${e.lesson.title}`);
     xcards.forEach((c, k) => c.classList.toggle('near', Math.abs(k - i) <= 1));
   };
   let ticking = false;

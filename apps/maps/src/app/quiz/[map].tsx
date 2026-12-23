@@ -15,6 +15,7 @@ import { getView, useMap, type MapDefinition, type Region } from '../../data/map
 import { buildQuestions, hintVoice, quizOptions, quizScore, regionWhere, shuffle, whereVoice, type DiagramMode } from '../../lib/game';
 import { creditFor, saveBest, useRun } from '../../lib/progress';
 import { playSfx, say } from '../../lib/sound';
+import { useT } from '../../lib/text';
 import { colors, fonts, rate, useLayoutMode } from '../../theme';
 
 /** One question: the blinking state, its four options, and what the student has tried so far. */
@@ -32,6 +33,7 @@ const EUREKA: [string, string][] = [
 
 /** "Name the State" (India) and "Name the Country" (world): loads the map, then plays. */
 export default function Quiz() {
+  const t = useT();
   const params = useLocalSearchParams<{ map: string }>();
   const map = useMap(params.map);
   if (!map) {
@@ -39,7 +41,7 @@ export default function Quiz() {
       <SafeAreaView style={gameStyles.safe}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 }}>
           <ActivityIndicator size="large" color={colors.primary} />
-          <Text style={{ fontFamily: fonts.bodyBold, color: colors.inkSoft, fontSize: 15 }}>Unrolling the map…</Text>
+          <Text style={{ fontFamily: fonts.bodyBold, color: colors.inkSoft, fontSize: 15 }}>{t('Unrolling the map…')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -48,6 +50,7 @@ export default function Quiz() {
 }
 
 function QuizGame({ map }: { map: MapDefinition }) {
+  const t = useT();
   const params = useLocalSearchParams<{ mode?: string; count?: string; group?: string }>();
   const mode: DiagramMode = params.mode === 'inline' ? 'inline' : 'outline';
   const count = Number(params.count ?? 10) || 0;
@@ -166,8 +169,8 @@ function QuizGame({ map }: { map: MapDefinition }) {
   const hint =
     q && !solved && wrong.length >= 1
       ? wrong.length > 1 && hintRegion
-        ? `Hint: it shares a border with ${hintRegion.name}.`
-        : `Hint: it is ${regionWhere(map, q.region)}.`
+        ? t('Hint: it shares a border with {name}.', { name: t(hintRegion.name) })
+        : t('Hint: it is {place}.', { place: regionWhere(map, q.region, t) })
       : '';
 
   const panel = finished ? (
@@ -175,7 +178,7 @@ function QuizGame({ map }: { map: MapDefinition }) {
       s={s}
       board={board}
       scores={results.map((r) => r.score)}
-      names={results.map((r) => r.region.name)}
+      names={results.map((r) => t(r.region.name))}
       points={points}
       stars={stars}
       newBest={newBest}
@@ -186,9 +189,9 @@ function QuizGame({ map }: { map: MapDefinition }) {
     <Card lip={board ? 8 : 6} style={[board ? { width: s(380), padding: s(22), gap: s(14) } : [gameStyles.sheet, { gap: 10 }], gameStyles.panel]}>
       <ScrollView style={gameStyles.panelScroll} contentContainerStyle={{ gap: board ? s(14) : 10 }} showsVerticalScrollIndicator={false}>
         <View style={{ gap: s(2) }}>
-          <Label size={s(11)}>{solved ? 'Correct!' : `Name the blinking ${unit}`}</Label>
+          <Label size={s(11)}>{t(solved ? 'Correct!' : `Name the blinking ${unit}`)}</Label>
           <Text style={[gameStyles.name, { fontSize: s(board ? 30 : 22), lineHeight: s(board ? 36 : 27) }]}>
-            {solved ? q.region.name : `Which ${unit} is this?`}
+            {t(solved ? q.region.name : `Which ${unit} is this?`)}
           </Text>
         </View>
 
@@ -196,7 +199,7 @@ function QuizGame({ map }: { map: MapDefinition }) {
           {q.options.map((o) => (
             <OptionButton
               key={o.id}
-              label={o.name}
+              label={t(o.name)}
               s={s}
               board={board}
               state={o.id === q.region.id && solved ? 'right' : wrong.includes(o.id) ? 'wrong' : solved ? 'idle-done' : 'idle'}
@@ -211,7 +214,7 @@ function QuizGame({ map }: { map: MapDefinition }) {
               <FocusIcon size={s(28)} />
             </Pulse>
             <Text style={[gameStyles.motivateText, { fontSize: s(14), flex: 1 }]}>
-              Not that one — you can do it! {hint}
+              {t('Not that one — you can do it! {hint}', { hint })}
             </Text>
           </View>
         ) : null}
@@ -219,7 +222,7 @@ function QuizGame({ map }: { map: MapDefinition }) {
         {result && <QuizResult result={result} map={map} s={s} board={board} streak={streak} />}
       </ScrollView>
 
-      {solved && <Button label={index + 1 >= total ? 'See results' : 'Next'} variant={result?.tries === 1 ? 'sun' : 'primary'} size={s(18)} onPress={next} />}
+      {solved && <Button label={t(index + 1 >= total ? 'See results' : 'Next')} variant={result?.tries === 1 ? 'sun' : 'primary'} size={s(18)} onPress={next} />}
     </Card>
   ) : null;
 
@@ -229,8 +232,8 @@ function QuizGame({ map }: { map: MapDefinition }) {
         <GameTopBar
           s={s}
           board={board}
-          title={`${map.id === 'world' ? 'Name the Country' : 'Name the State'}${group ? ` · ${group}` : ''}`}
-          subtitle={mode === 'inline' ? 'Inline' : 'Outline'}
+          title={`${t(map.id === 'world' ? 'Name the Country' : 'Name the State')}${group ? ` · ${t(group)}` : ''}`}
+          subtitle={t(mode === 'inline' ? 'Inline' : 'Outline')}
           done={results.length}
           total={total}
           stars={stars}
@@ -257,7 +260,7 @@ function QuizGame({ map }: { map: MapDefinition }) {
           {panel}
         </View>
         {party && frame.rootSize.w > 0 && (
-          <Celebration key={party.n} kind={party.kind} origin={party.origin} width={frame.rootSize.w} height={frame.rootSize.h} caption={party.caption} trigger={party.n} />
+          <Celebration key={party.n} kind={party.kind} origin={party.origin} width={frame.rootSize.w} height={frame.rootSize.h} caption={t(party.caption)} trigger={party.n} />
         )}
       </View>
     </SafeAreaView>
@@ -322,28 +325,30 @@ function OptionButton({ label, state, onPress, s, board }: { label: string; stat
 }
 
 function QuizResult({ result, map, s, board, streak }: { result: Result; map: MapDefinition; s: (n: number) => number; board: boolean; streak: number }) {
+  const t = useT();
   const r = rate(result.score);
-  const neighbours = (result.region.neighbors ?? []).map((id) => map.data.regions.find((x) => x.id === id)?.name).filter(Boolean);
+  const neighbours = (result.region.neighbors ?? []).map((id) => t(map.data.regions.find((x) => x.id === id)?.name ?? '')).filter(Boolean);
   const line =
     result.tries === 1 ? 'First try — perfect!' : result.tries === 2 ? 'Second try — well done!' : 'You found it — keep practising!';
   return (
     <View style={{ gap: s(6) }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(10) }}>
         <StarsRow count={r.stars} size={s(board ? 28 : 22)} />
-        <Text style={{ fontFamily: fonts.display, fontSize: s(board ? 18 : 15), color: r.color, flex: 1 }}>{line}</Text>
+        <Text style={{ fontFamily: fonts.display, fontSize: s(board ? 18 : 15), color: r.color, flex: 1 }}>{t(line)}</Text>
       </View>
       <Text style={[gameStyles.sub, { fontSize: s(13) }]}>
-        +{result.points} pts{result.points > result.score ? ` (includes ${streak}-in-a-row streak bonus)` : ''}
+        {t('+{n} pts', { n: result.points })}
+        {result.points > result.score ? t(' (includes {n}-in-a-row streak bonus)', { n: streak }) : ''}
       </Text>
       {neighbours.length > 0 && (
         <Text style={[gameStyles.tip, { fontSize: s(13) }]}>
-          Neighbours: {neighbours.join(', ')}
+          {t('Neighbours: {names}', { names: neighbours.join(', ') })}
         </Text>
       )}
       <Text style={[gameStyles.tip, { fontSize: s(13) }]}>
         {map.id === 'world'
-          ? `A country in ${result.region.group ?? 'the world'}`
-          : `${result.region.group === 'Union Territory' ? 'Union territory' : 'State'}${result.region.districts?.length ? ` · ${result.region.districts.length} districts` : ''}`}
+          ? t(`A country in ${result.region.group ?? 'the world'}`)
+          : `${t(result.region.group === 'Union Territory' ? 'Union territory' : 'State')}${result.region.districts?.length ? ` · ${t('{n} districts', { n: result.region.districts.length })}` : ''}`}
       </Text>
     </View>
   );

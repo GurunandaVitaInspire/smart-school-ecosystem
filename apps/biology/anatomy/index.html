@@ -14,14 +14,14 @@
     <div class="bg-sun" id="bgSun"></div>
     <svg class="bg-land" id="bgLand" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
   </div>
-  <canvas id="c" aria-label="3D human body. Tap an organ to explore it."></canvas>
+  <canvas id="c" aria-label="3D human body. Tap an organ to explore it." data-i18n-aria="aCanvas"></canvas>
   <div id="labels" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="icon-btn" href="../#worlds" aria-label="Home" data-ico="home"></a>
+    <a class="icon-btn" href="../#worlds" aria-label="Home" data-i18n-aria="aHome" data-ico="home"></a>
     <h1 class="ttl"><span data-i18n="title">The living land</span><small>V. V. Ramana Murthy · ZPHS Gurajanapalli</small></h1>
     <div class="tb-right" id="tbRight">
-      <button class="icon-btn" id="soundBtn" aria-label="Sound"></button>
+      <button class="icon-btn" id="soundBtn" aria-label="Sound" data-i18n-aria="aSound"></button>
       <button class="icon-btn lang-btn" id="langBtn">English</button>
     </div>
   </header>
@@ -38,7 +38,7 @@
   </aside>
 
   <section class="sheet" id="sheet" aria-live="polite">
-    <button class="sheet-grab" id="sheetGrab" aria-label="Expand"></button>
+    <button class="sheet-grab" id="sheetGrab" aria-label="Expand" data-i18n-aria="aExpand"></button>
     <div class="sheet-head">
       <span class="sheet-ico" id="sIco"></span>
       <div class="sheet-names">
@@ -46,7 +46,7 @@
         <h2 id="sName"></h2>
         <p id="sTag"></p>
       </div>
-      <button class="sheet-x" id="sClose" aria-label="Back to body" data-ico="close"></button>
+      <button class="sheet-x" id="sClose" aria-label="Back to body" data-i18n-aria="aBack" data-ico="close"></button>
     </div>
     <div class="sheet-actions">
       <button class="btn go-inside" id="insideBtn"><span data-ico="inside"></span><span data-i18n="inside">Go inside</span></button>
@@ -72,7 +72,7 @@
     </div>
   </div>
 
-  <nav class="dock" id="dock" aria-label="Organs"></nav>
+  <nav class="dock" id="dock" aria-label="Organs" data-i18n-aria="aOrgans"></nav>
 
   <!-- The four lands chooser -->
   <section class="lands" id="lands" hidden>
@@ -100,7 +100,7 @@
     </div>
   </section>
 
-  <div class="modal" id="gameModal"><div class="modal-card game-card" role="dialog" aria-modal="true"><button class="modal-x" aria-label="Close" data-ico="close"></button><div id="gameBox"></div></div></div>
+  <div class="modal" id="gameModal"><div class="modal-card game-card" role="dialog" aria-modal="true"><button class="modal-x" aria-label="Close" data-i18n-aria="aClose" data-ico="close"></button><div id="gameBox"></div></div></div>
 
   <div class="loader" id="loader">
     <svg class="ld-art" viewBox="0 0 200 160" aria-hidden="true">

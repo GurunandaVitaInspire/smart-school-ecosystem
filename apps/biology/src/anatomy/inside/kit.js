@@ -1,7 +1,7 @@
 // Shared helpers for the inside-the-organ scenes.
 import { gsap } from 'gsap';
 import { PARTS } from '../data.js';
-import { L, lang } from '../../shared/i18n.js';
+import { L, both, lang } from '../../shared/i18n.js';
 import { sfx, narrate } from '../../shared/sound.js';
 import { getProgress, markSeen } from '../../shared/xp.js';
 import { reduceMotion } from '../../shared/fx.js';
@@ -103,7 +103,7 @@ export function createKit(organ, { card, chips, onPart, t }) {
     current = id;
     if (!silent) sfx('pop');
     // read the part's name and job aloud when a student taps it
-    if (!silent && id) narrate({ en: PARTS[organ][id].en.join('. '), te: PARTS[organ][id].te.join('. '), clips: [`part.${organ}.${id}`] }, lang);
+    if (!silent && id) narrate(both((l) => PARTS[organ][id][l].join('. '), [`part.${organ}.${id}`]), lang);
     if (root) {
       root.classList.toggle('dimmed', !!id);
       root.querySelectorAll('[data-part]').forEach((n) => n.classList.toggle('hi', n.dataset.part === id));

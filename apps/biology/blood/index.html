@@ -15,17 +15,17 @@
 
   <header class="top">
     <div class="top-row">
-      <a class="icon-btn" href="../#worlds" aria-label="Home" data-ico="home"></a>
+      <a class="icon-btn" href="../#worlds" aria-label="Home" data-i18n-aria="aHome" data-ico="home"></a>
       <a class="brand" href="#home">
         <svg class="drop" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 1C15 1 2 17 2 25a13 13 0 0 0 26 0C28 17 15 1 15 1Z" fill="var(--sun)"/><path d="M8 26a7 7 0 0 0 6 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
         <span class="brand-name"><b data-i18n="appTitle">Blood Group Adventure</b><small>V. V. Ramana Murthy · ZPHS Gurajanapalli</small></span>
       </a>
       <div class="top-actions" id="topActions">
-        <button class="icon-btn" id="soundBtn" aria-label="Sound"></button>
+        <button class="icon-btn" id="soundBtn" aria-label="Sound" data-i18n-aria="aSound"></button>
         <button class="icon-btn lang-btn" id="langBtn">English</button>
       </div>
     </div>
-    <nav class="nav" id="nav" aria-label="Sections">
+    <nav class="nav" id="nav" aria-label="Sections" data-i18n-aria="aSections">
       <button data-view="home" data-i18n="navHome">Home</button>
       <button data-view="learn" data-i18n="navLearn">3D Lab</button>
       <button data-view="donate" data-i18n="navDonate">Who Gives?</button>
@@ -64,7 +64,7 @@
       <div class="grid-2">
         <div>
           <div class="stage" id="labStage">
-            <canvas id="labCanvas" aria-label="3D red blood cell"></canvas>
+            <canvas id="labCanvas" aria-label="3D red blood cell" data-i18n-aria="aCell"></canvas>
             <div class="badge" id="labBadge">A+</div>
             <div class="mix-banner" id="mixBanner" hidden></div>
             <div class="hint" data-i18n="dragHint">Drag to spin</div>
@@ -122,7 +122,7 @@
             <button id="modeGive" aria-pressed="true" data-i18n="modeGive">Can give to ➜</button>
             <button id="modeRecv" aria-pressed="false" data-i18n="modeRecv">Can receive from ⬅</button>
           </div>
-          <svg class="wheel" id="wheel" viewBox="0 0 440 440" role="img" aria-label="Blood donation wheel"></svg>
+          <svg class="wheel" id="wheel" viewBox="0 0 440 440" role="img" aria-label="Blood donation wheel" data-i18n-aria="aWheel"></svg>
         </div>
         <div class="panel">
           <div id="donResult"></div>

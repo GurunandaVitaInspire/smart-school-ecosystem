@@ -1,13 +1,23 @@
 // Procedural canvas textures — no external image assets, so the lab works offline.
 import * as THREE from 'three';
+import { t as tr, FONT } from '../i18n.js';
+import { language } from './audio.js';
 
 const cache = new Map();
 
 export function canvasTexture(w, h, draw, { key, repeat, srgb = true, aniso = 8 } = {}) {
+  if (key) key += `|${language()}`; // printed text is in the language the lab was opened in
   if (key && cache.has(key)) return cache.get(key);
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
+  const fillText = g.fillText.bind(g);
+  g.fillText = (s, x, y) => {
+    const text = tr(s);
+    if (text === String(s)) { fillText(s, x, y); return; }
+    if (!g.font.includes('Devanagari')) g.font += `, ${FONT}`;
+    fillText(text, x, y, w * 0.94); // squeezed to fit if it is longer than the English
+  };
   draw(g, w, h);
   const t = new THREE.CanvasTexture(c);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;

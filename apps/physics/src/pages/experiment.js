@@ -3,6 +3,7 @@ import { findExperiment, nextExperiment, credit } from '../data/lessons.js';
 import { Lab, LabAborted } from '../engine/Lab.js';
 import { LabUI } from '../engine/ui.js';
 import { stopSpeech } from '../engine/audio.js';
+import { localise } from '../i18n.js';
 
 const modules = import.meta.glob('../experiments/*.js');
 
@@ -18,7 +19,7 @@ export async function renderExperiment(app, id) {
     <div class="lt-credit-bar">${credit}</div>
     <header class="lab-top">
       <a class="lt-back" href="#/lesson/${meta.lesson.slug}" title="Back to lesson">←</a>
-      <div class="lt-title"><small class="lt-credit">${credit}</small><small>Lesson ${meta.lesson.no} · ${meta.activity}</small><b>${meta.title}</b></div>
+      <div class="lt-title"><small class="lt-credit">${credit}</small><small><span data-t>Lesson ${meta.lesson.no} · ${meta.activity}</span></small><b data-t>${meta.title}</b></div>
       <span class="step-pill"></span>
       <div class="lab-actions">
         <button data-act="voice" title="Voice narration">🗣️</button>
@@ -28,13 +29,15 @@ export async function renderExperiment(app, id) {
         <button data-act="record" class="rec-toggle" title="Lab record">📒</button>
       </div>
     </header>
-    <main class="lab-main"><div class="viewport"><div class="loading"><div class="spin"></div>Setting up the bench…</div></div><aside class="record"></aside></main>
+    <main class="lab-main"><div class="viewport"><div class="loading"><div class="spin"></div><span data-t>Setting up the bench…</span></div></div><aside class="record"></aside></main>
   </div>`;
+  localise(app);
   const root = app.querySelector('.labpage');
 
   const loader = modules[`../experiments/${id}.js`];
   if (!loader) {
-    root.querySelector('.viewport').innerHTML = `<div class="soon"><h2>This lab is being set up</h2><p>${meta.aim}</p><a class="btn primary" href="#/lesson/${meta.lesson.slug}">Back to lesson</a></div>`;
+    root.querySelector('.viewport').innerHTML = `<div class="soon"><h2 data-t>This lab is being set up</h2><p data-t>${meta.aim}</p><a class="btn primary" href="#/lesson/${meta.lesson.slug}" data-t>Back to lesson</a></div>`;
+    localise(root);
     return () => {};
   }
   const mod = await loader();

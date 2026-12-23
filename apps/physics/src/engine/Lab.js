@@ -11,6 +11,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import gsap from 'gsap';
 import { quality, wood, plastic, metal } from './materials.js';
+import { t as tr, setText } from '../i18n.js';
 import { epoxyTexture, epoxyRoughness, tileTexture, floorTexture, canvasTexture } from './textures.js';
 
 // Dev/QA switches: ?test drives a virtual clock (window.__labTest.advance), ?auto simulates the student.
@@ -272,10 +273,10 @@ export class Lab {
   /** A floating HTML label attached to an object. */
   tag(obj, text, { offset = [0, 0.05, 0], cls = '' } = {}) {
     const el = document.createElement('div');
-    el.className = 'lab-tag ' + cls; el.innerHTML = text;
+    el.className = 'lab-tag ' + cls; setText(el, text);
     const o = new CSS2DObject(el); o.position.set(...offset);
     obj.add(o);
-    o.setText = (t) => { el.innerHTML = t; };
+    o.setText = (t) => setText(el, t);
     o.el = el;
     return o;
   }
@@ -706,7 +707,7 @@ export class Lab {
       }
       if (hit && hit.userData.pickLabel) {
         const r = el.getBoundingClientRect();
-        this.tooltip.textContent = hit.userData.pickLabel;
+        this.tooltip.textContent = tr(hit.userData.pickLabel);
         this.tooltip.style.transform = `translate(${e.clientX - r.left + 14}px, ${e.clientY - r.top + 10}px)`;
         this.tooltip.classList.add('show');
       } else this.tooltip.classList.remove('show');

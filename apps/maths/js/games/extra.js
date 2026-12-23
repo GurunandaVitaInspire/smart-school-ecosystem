@@ -195,7 +195,7 @@ addGame({
       if (state === 'tangent') pts = [F]; else if (state === 'secant') { const hl = Math.sqrt(R0 * R0 - (dist * sc) ** 2); pts = [[F[0] - hl * dir[0], F[1] - hl * dir[1]], [F[0] + hl * dir[0], F[1] + hl * dir[1]]]; }
       $('.hits', svg).innerHTML = pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${state === 'tangent' ? '#16A06A' : '#FFB627'}" stroke="#1E1B3A" stroke-width="2.5"/>`).join('');
       $('.ruler', svg).setAttribute('stroke', state === 'tangent' ? '#16A06A' : '#FF5A5F');
-      read.innerHTML = `<span class="tag">O to ruler: <b>${dist.toFixed(2)} cm</b></span><span class="tag">radius: <b>${rr} cm</b></span><span class="tag">${state === 'tangent' ? '✅ Tangent: touches at 1 point' : state === 'secant' ? '✂️ Secant: cuts at 2 points' : '🚫 Misses the circle'}</span>`;
+      read.innerHTML = hiT(`<span class="tag">O to ruler: <b>${dist.toFixed(2)} cm</b></span><span class="tag">radius: <b>${rr} cm</b></span><span class="tag">${state === 'tangent' ? '✅ Tangent: touches at 1 point' : state === 'secant' ? '✂️ Secant: cuts at 2 points' : '🚫 Misses the circle'}</span>`);
       lock.disabled = state !== 'tangent';
       return F;
     };

@@ -281,11 +281,11 @@ addGame({
       lockChoices(wrap, lab); if (!o.ok) b.classList.add('wrong');
       const liq = $('.liq', svg); let level = 0;
       for (let i = 0; i < pours; i++) {
-        $('.cnt', svg).textContent = pours > 1 ? `Pour ${i + 1}…` : 'Pouring…'; Sound.whoosh();
+        $('.cnt', svg).textContent = hiT(pours > 1 ? `Pour ${i + 1}…` : 'Pouring…'); Sound.whoosh();
         const from = level, to = level + fillFrac; await tween(900, t => { const L = (from + (to - from) * t) * cylH; liq.setAttribute('y', G - L); liq.setAttribute('height', L); });
         level = to; await wait(200);
       }
-      $('.cnt', svg).textContent = kind === 'cone' ? 'Full after 3! 🎉' : `Filled ${right === '⅔' ? '⅔' : '⅓ of the cylinder'}`;
+      $('.cnt', svg).textContent = hiT(kind === 'cone' ? 'Full after 3! 🎉' : `Filled ${right === '⅔' ? '⅔' : '⅓ of the cylinder'}`);
       api.finish(!!o.ok, { question: q, wrong: o.why, explain });
     });
   }

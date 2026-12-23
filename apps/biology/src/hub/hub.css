@@ -101,7 +101,7 @@
   margin: 18px 0 20px;
   font-variation-settings: 'opsz' 144;
 }
-html[lang='te'] .hero-title {
+html:is([lang='te'], [lang='hi']) .hero-title {
   font-size: clamp(40px, 6vw, 86px);
   line-height: 1.3;
   font-weight: 600;
@@ -285,7 +285,7 @@ html[lang='en'] .hero-hint {
   font-weight: 500;
   transition: opacity 0.4s;
 }
-html[lang='te'] .world-spine {
+html:is([lang='te'], [lang='hi']) .world-spine {
   font-family: var(--display-te);
   font-size: 24px;
 }
@@ -322,7 +322,7 @@ html[lang='te'] .world-spine {
   text-transform: uppercase;
   color: var(--c);
 }
-html[lang='te'] .world-kind {
+html:is([lang='te'], [lang='hi']) .world-kind {
   text-transform: none;
   letter-spacing: 0;
   font-size: 15px;

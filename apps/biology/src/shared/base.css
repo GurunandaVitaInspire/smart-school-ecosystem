@@ -52,7 +52,7 @@ body {
   line-height: 1.55;
   font-variation-settings: 'wdth' 100;
 }
-html[lang='te'] body {
+html:is([lang='te'], [lang='hi']) body {
   line-height: 1.65;
 }
 button {
@@ -75,9 +75,9 @@ h3 {
   letter-spacing: -0.015em;
   font-optical-sizing: auto;
 }
-html[lang='te'] h1,
-html[lang='te'] h2,
-html[lang='te'] h3 {
+html:is([lang='te'], [lang='hi']) h1,
+html:is([lang='te'], [lang='hi']) h2,
+html:is([lang='te'], [lang='hi']) h3 {
   font-family: var(--display-te);
   letter-spacing: 0;
   line-height: 1.35;
@@ -89,6 +89,21 @@ em,
 }
 html[lang='te'] em {
   font-style: normal;
+}
+/* Hindi: the phone's own Devanagari font (no extra download); letter spacing and slant break its joined top line */
+html[lang='hi'] {
+  --display: 'Fraunces Variable', 'Noto Sans Devanagari', 'Nirmala UI', 'Noto Serif Telugu Variable', sans-serif;
+  --display-te: var(--display);
+  --font: 'Anek Telugu Variable', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+  --hand: var(--font);
+}
+html[lang='hi'] * {
+  letter-spacing: 0 !important;
+  font-style: normal !important;
+}
+/* these names hide their overflow, so a tight line would cut the matras */
+html[lang='hi'] :is(.mark-name, .brand-name) b {
+  line-height: 1.5;
 }
 :focus-visible {
   outline: 2.5px solid var(--sun);

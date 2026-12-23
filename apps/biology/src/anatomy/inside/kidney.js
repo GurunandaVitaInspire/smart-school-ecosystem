@@ -6,7 +6,7 @@ import { sfx } from '../../shared/sound.js';
 import { confetti } from '../../shared/fx.js';
 
 const MARKUP = `
-<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inside the kidney">
+<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img">
   <defs>
     <linearGradient id="kCx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e07a84"/><stop offset="1" stop-color="#9c3346"/></linearGradient>
     <pattern id="kStripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(0)"><rect width="8" height="8" fill="#8e2a3c"/><rect width="3" height="8" fill="#b5475a"/></pattern>
@@ -87,6 +87,7 @@ export default function mountKidney(stage, kit, ctx) {
   const lab = root.querySelector('#labels');
   const dLab = root.querySelector('#dLabels');
   function paintLabels() {
+    root.querySelector('#pee').textContent = L({ en: 'full!', hi: 'भर गया!' });
     lab.innerHTML = '';
     label(lab, { x: 420, y: 80, tx: 470, ty: 30, text: kit.name('cortex'), size: 20 });
     label(lab, { x: 420, y: 300, tx: 540, ty: 440, text: kit.name('medulla'), size: 18, anchor: 'end' });
@@ -161,8 +162,8 @@ export default function mountKidney(stage, kit, ctx) {
     btnZoom.textContent = zoomed ? ctx.t('zoomOut') : ctx.t('zoomIn') + ' · ' + kit.name('nephron');
     emptyBtn.textContent = ctx.t('emptyIt');
     legend.innerHTML = zoomed
-      ? L({ en: '<span class="leg"><i style="background:#5fd2ff"></i>water</span><span class="leg"><i style="background:#fff"></i>sugar</span><span class="leg"><i style="background:#ffd36e"></i>waste (urea)</span>', te: '<span class="leg"><i style="background:#5fd2ff"></i>నీరు</span><span class="leg"><i style="background:#fff"></i>చక్కెర</span><span class="leg"><i style="background:#ffd36e"></i>వ్యర్థం (యూరియా)</span>' })
-      : L({ en: '<span class="leg"><i style="background:#ff4d64"></i>blood in</span><span class="leg"><i style="background:#ffe680"></i>waste out</span><span class="leg"><i style="background:#6f8dff"></i>clean blood</span>', te: '<span class="leg"><i style="background:#ff4d64"></i>లోపలికి రక్తం</span><span class="leg"><i style="background:#ffe680"></i>వ్యర్థం</span><span class="leg"><i style="background:#6f8dff"></i>శుభ్రమైన రక్తం</span>' });
+      ? L({ en: '<span class="leg"><i style="background:#5fd2ff"></i>water</span><span class="leg"><i style="background:#fff"></i>sugar</span><span class="leg"><i style="background:#ffd36e"></i>waste (urea)</span>', te: '<span class="leg"><i style="background:#5fd2ff"></i>నీరు</span><span class="leg"><i style="background:#fff"></i>చక్కెర</span><span class="leg"><i style="background:#ffd36e"></i>వ్యర్థం (యూరియా)</span>', hi: '<span class="leg"><i style="background:#5fd2ff"></i>पानी</span><span class="leg"><i style="background:#fff"></i>शक्कर</span><span class="leg"><i style="background:#ffd36e"></i>गंदगी (यूरिया)</span>' })
+      : L({ en: '<span class="leg"><i style="background:#ff4d64"></i>blood in</span><span class="leg"><i style="background:#ffe680"></i>waste out</span><span class="leg"><i style="background:#6f8dff"></i>clean blood</span>', te: '<span class="leg"><i style="background:#ff4d64"></i>లోపలికి రక్తం</span><span class="leg"><i style="background:#ffe680"></i>వ్యర్థం</span><span class="leg"><i style="background:#6f8dff"></i>శుభ్రమైన రక్తం</span>', hi: '<span class="leg"><i style="background:#ff4d64"></i>अंदर आता खून</span><span class="leg"><i style="background:#ffe680"></i>बाहर जाती गंदगी</span><span class="leg"><i style="background:#6f8dff"></i>साफ़ खून</span>' });
   };
   async function setZoom(on) {
     zoomed = on;

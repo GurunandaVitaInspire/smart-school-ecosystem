@@ -3,7 +3,8 @@
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-function h(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+/* builds an element from HTML; in Hindi mode its game text is translated here (js/hindi.js) */
+function h(html) { const t = document.createElement('template'); t.innerHTML = hiT(html).trim(); return t.content.firstElementChild; }
 const R = {
   int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
   pick: a => a[Math.floor(Math.random() * a.length)],
@@ -61,8 +62,9 @@ function typeInto(el, html) {
   clearInterval(el._ty); el.classList.remove('typing'); void el.offsetWidth;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.innerHTML = html; return; }
   el.innerHTML = html; const full = el.innerHTML, text = el.textContent; el.classList.add('typing');
+  const words = State.lang === 'hi' && text.match(/\S+\s*/g); // Hindi types word by word: cutting inside a word breaks its matras
   let i = 0; el.textContent = '';
-  el._ty = setInterval(() => { i += 2; if (i >= text.length) { clearInterval(el._ty); el.innerHTML = full; el.classList.remove('typing'); } else el.textContent = text.slice(0, i); }, 18);
+  el._ty = setInterval(() => { i += words ? 1 : 2; if (i >= (words || text).length) { clearInterval(el._ty); el.innerHTML = full; el.classList.remove('typing'); } else el.textContent = words ? words.slice(0, i).join('') : text.slice(0, i); }, words ? 60 : 18);
 }
 
 /* ---------- sound (Web Audio, no files) ---------- */
@@ -243,8 +245,8 @@ function playLevel(g, root) {
     const api = {
       round: sess.round,
       stage: $('.stage', body), controls: $('.controls', body), promptEl: $('.prompt', body),
-      say(t) { typeInto($('.bubble', body), t); const ids = teClips(t); intro ? intro.push(...ids) : Voice.play(ids); },
-      prompt(t) { $('.prompt', body).innerHTML = `<span class="q">${t}</span>`; },
+      say(t) { typeInto($('.bubble', body), hiT(t)); const ids = teClips(t); intro ? intro.push(...ids) : Voice.play(ids); },
+      prompt(t) { $('.prompt', body).innerHTML = `<span class="q">${hiT(t)}</span>`; },
       hint(t, ms = 4200) { const old = $('.inline-hint', api.stage); old && old.remove(); const n = h(`<div class="inline-hint">💡 ${t}</div>`); api.stage.appendChild(n); setTimeout(() => n.remove(), ms); },
       /* a slip inside the round: logged to notebook, round no longer "perfect" */
       mistake(question, wrongNote, fix) {
@@ -304,7 +306,7 @@ function playLevel(g, root) {
       <h1>${sc} / ${max} ${t('res_points')}</h1>
       <div class="bigstars">${[0, 1, 2].map(i => `<span>⭐</span>`).join('')}</div>
       <p style="font-size:20px;font-weight:700">${msg}</p>
-      ${sess.mistakes.length ? `<div class="mini-mistakes"><h3>${t('res_learned')}</h3>${sess.mistakes.map(m => `<div class="whybox" style="background:#fff">${m.q ? `<div>${m.q}</div>` : ''}<div style="font-weight:600">${m.fix}</div></div>`).join('')}</div>` : `<p class="hand" style="font-size:28px">${t('res_zero')}</p>`}
+      ${sess.mistakes.length ? `<div class="mini-mistakes"><h3>${t('res_learned')}</h3>${sess.mistakes.map(m => `<div class="whybox" style="background:#fff">${m.q ? `<div>${hiT(m.q)}</div>` : ''}<div style="font-weight:600">${hiT(m.fix)}</div></div>`).join('')}</div>` : `<p class="hand" style="font-size:28px">${t('res_zero')}</p>`}
       <div class="res-actions">
         <button class="btn" id="again">${t('res_again')}</button>
         ${next ? `<a class="btn primary" href="#/play/${next.id}">${t('res_next')}: ${next.icon} ${gt(next, 'title')} ➜</a>` : ''}

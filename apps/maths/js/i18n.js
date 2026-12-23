@@ -1,7 +1,7 @@
 'use strict';
-/* ============ Math Trail i18n: English + Telugu (+ Hindi voice: only the notes below; all other text falls back to English) ============
+/* ============ Math Trail i18n: English + Telugu + Hindi ============
    UI text, game titles, chapters, concept cards and coach lines are translated.
-   Step-by-step maths explanations stay in English on screen; their Telugu voice is in voice-te.js. */
+   Step-by-step maths explanations: English on screen in Telugu mode (their voice is in voice-te.js), Hindi in Hindi mode (js/hindi.js). */
 
 const STR = {
   en: {
@@ -85,7 +85,44 @@ const STR = {
     s_note: 'ఈ జాబితా 2025-26కి CBSE ఉపయోగించే హేతుబద్ధీకరించిన NCERT పాఠ్యపుస్తకాన్ని అనుసరిస్తుంది (నిర్మాణాలు అధ్యాయం తొలగించబడింది). AP, తెలంగాణ వంటి రాష్ట్ర బోర్డులు అధ్యాయాల పేర్లు లేదా క్రమాన్ని వేరుగా ఇవ్వవచ్చు.'
   },
   hi: {
-    lang_changed: 'भाषा: हिंदी', in_game: 'अगली screen से भाषा बदल जाएगी।', en_note: 'ℹ️ आवाज़ हिंदी में है, screen पर लिखा हुआ अभी English में है।'
+    nav_journey: 'सफ़र', nav_formulas: 'Formula की दीवार', nav_notebook: 'गलतियों की कॉपी',
+    home_chip: 'शुरुआत से ➜ कक्षा 10 तक',
+    home_h1: 'Maths बस नियम नहीं।<br>यह तो एक <span class="hl">road trip है।</span>',
+    home_lead: 'Number line पर मेंढक कुदाइए, parabola की तोप चलाइए, telescope से tower नापिए और seesaw को balance करके mean निकालिए। आपके guide Bulbo के साथ हर गलती एक <b>“अरे वाह!”</b> बन जाती है।',
+    stat_stops: 'stops पूरे', stat_stars: 'stars मिले', stat_mastered: 'गलतियाँ सुधारीं',
+    btn_start: 'सफ़र शुरू कीजिए', btn_continue: 'सफ़र जारी रखिए', btn_jump: 'सीधे चलिए',
+    step1_h: '🎭 परदा खींचिए', step1_p: 'हर stop एक <b>बड़े idea</b> से शुरू होता है, किसी show की तरह। एक formula, एक तस्वीर और असली ज़िंदगी का एक उदाहरण।',
+    step2_h: '🎮 खेलकर समझिए', step2_p: 'Boring MCQs नहीं। खींचिए, निशाना लगाइए, काटिए, डालिए और balance कीजिए। हिसाब लगाने से पहले maths को चलते हुए <b>देखिए</b>।',
+    step3_h: '📓 गलतियों से सीखिए', step3_p: 'जवाब <b>क्यों</b> गलत है, यह आपको बोलकर समझाया जाता है। फिर वह गलतियों की कॉपी में आ जाता है, ताकि exam से पहले दोहरा सकें।',
+    tear_h: 'Maths को नए अंदाज़ में देखने के लिए तैयार हैं?', tear_p: 'मुड़ा हुआ कोना पकड़कर फाड़िए ➜ (या कहीं भी click कीजिए)',
+    map_chip: 'आपका सफ़र', map_h1: 'Math Trail 🗺️', map_p: 'Basecamp से शुरू करके कक्षा 10 की चोटी तक पहुँचिए। हर pin एक खेल है। सभी {n} खेलों में ⭐⭐⭐ पाइए!',
+    map_continue: '▶ जारी रखिए', basecamp: '🏕️ BASECAMP · बुनियाद', summit: '🏔️ कक्षा 10 की चोटी', next_stop: 'अगला!',
+    back_map: '← मैप', stage_basics: 'Basecamp', stage_c10: 'कक्षा 10', big_idea: '💡 बड़ा idea', lets_play: 'चलिए, खेलें ▶',
+    curtain_p: 'परदा खोलने के लिए हाथ को ⟵ खींचिए<br>(या बस tap कीजिए)', pull: '⟵ खींचिए', skip: 'सीधे खेल पर चलिए ⏭',
+    f_chip: 'Revision का कोना', f_h1: 'Formula की दीवार 📌', f_p: 'छोटा सा उदाहरण देखने के लिए किसी भी card पर tap कीजिए। आखिरी समय के revision के लिए बढ़िया।', f_play: 'खेलिए', f_example: 'छोटा सा उदाहरण',
+    n_chip: 'गलतियों से सीखिए', n_h1: 'मेरी गलतियों की कॉपी 📓', n_p: 'हर गलती में एक सबक छुपा होता है। सही तरीका पढ़िए, और समझ आ जाए तो tick कर दीजिए।',
+    n_showall: 'सुधारी हुई भी दिखाइए', n_hide: 'सुधारी हुई छुपाइए', n_got: '✓ अब समझ आ गया', n_practice: '🎮 फिर से अभ्यास', n_mastered: '✅ सीख लिया', n_listen: '🔊 सुनिए',
+    n_empty: 'अभी यहाँ कुछ नहीं है! बेझिझक खेलिए, गलतियाँ भी कीजिए 😄', n_xp: 'गलती दोहराने के लिए +2 XP! 🧠',
+    fb_good: ['शानदार! 🎉', 'एकदम सही! 🙌', 'वाह, क्या सोच है! 🧠', 'सटीक निशाना! 🎯'],
+    fb_bad: ['अच्छा! तो trick यह है 💡', 'बहुत करीब! देखते हैं क्यों 🔍', 'अच्छी कोशिश। यह देखिए 👀'],
+    fb_next: 'अगला सवाल ➜', fb_score: 'मेरा score देखिए 🏁', fb_replay: '🔊 फिर से सुनिए',
+    fb_saved: '📓 आपकी <b>गलतियों की कॉपी</b> में save हो गया, बाद में दोहरा लीजिए।',
+    fb_half: '<b>+5 XP</b>: एक चूक के बाद आपने कर दिखाया। अगली बार बिना गलती के कोशिश कीजिए!', fb_full: '<b>+10 XP</b>',
+    res_points: 'नंबर', res_msgs: ['हर expert भी कभी beginner ही था। एक बार और कोशिश कीजिए!', 'अच्छी शुरुआत है, रास्ता खुल रहा है!', 'क्या बढ़िया खेल! 3 stars के लिए एक बार और?', 'एक भी गलती नहीं! आप तो कमाल हैं। 🏆'],
+    res_learned: '📓 आपने अपनी गलतियों से क्या सीखा', res_zero: 'इस बार एक भी गलती नहीं! 🌟', res_again: '↻ फिर से खेलिए', res_next: 'अगला stop', res_map: '🗺️ Map पर वापस',
+    music_on: 'Music चालू 🎵', music_off: 'Music बंद', sfx_on: 'Sound effects चालू 🔊', sfx_off: 'Sound effects बंद',
+    voice_on: 'आवाज़ में समझाना चालू 🗣️', voice_off: 'आवाज़ में समझाना बंद',
+    lang_changed: 'भाषा: हिंदी', in_game: 'अगली screen से भाषा बदल जाएगी।', en_note: '',
+    t_music: 'Background music', t_sfx: 'Sound effects', t_voice: 'आवाज़ में समझाना',
+    rail_eyebrow: 'पाठों की rack · {n} खेल', rail_h: 'सारे पाठ यहीं पलटकर देखिए।',
+    rail_caption: 'किसी पाठ को सामने लाने के लिए rail पर mouse घुमाइए। Formula देखने के लिए उस पर click कीजिए।',
+    rail_open: 'खोलिए', rail_new: 'नया', rail_close: 'बंद कीजिए', rail_art: 'चित्र', rail_formula: 'Formula', rail_review: 'दोहराई', rail_game: 'खेल',
+    nav_syllabus: 'Syllabus', s_chip: 'CBSE / NCERT · कक्षा 10 · 2025-26', s_h1: 'कक्षा 10 Maths Syllabus 📚',
+    s_p: 'NCERT के सभी 14 पाठ, 7 units में (80 नंबर theory + 20 internal assessment)। हर पाठ का अपना खेल है।',
+    s_cov: 'खेलों में कितना syllabus आता है', s_full: 'खेल में खेलते हैं', s_part: 'समझाते समय सिखाते हैं', s_none: 'जल्द आएगा',
+    s_unit: 'Unit', s_marks: 'नंबर', s_ch: 'पाठ', s_class: 'कक्षा',
+    s_review_h: 'बुनियाद की दोहराई (कक्षा 6–8)', s_review_p: 'ये कक्षा 10 के exam में नहीं आते, पर कक्षा 10 इन्हीं पर टिकी है। पहले यहाँ तैयारी कीजिए।',
+    s_note: 'यह list 2025-26 के लिए CBSE की rationalised NCERT किताब के हिसाब से है (Constructions वाला पाठ हटा दिया गया है)। AP और तेलंगाना जैसे राज्य boards में पाठों के नाम या क्रम अलग हो सकते हैं।'
   }
 };
 
@@ -97,14 +134,16 @@ function t(k, vars) {
 }
 /* game field in current language: gt(g,'title') / gt(g,'big') ... */
 function gt(g, f) {
-  if (State.lang === 'te' && g.te && g.te[f]) return g.te[f];
+  const own = g[State.lang]; // g.te / g.hi, set in app.js
+  if (own && own[f]) return own[f];
   return f in g ? g[f] : g.learn[f];
 }
 function applyStaticI18n() {
   $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
   $$('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); el.setAttribute('aria-label', el.title); });
-  document.documentElement.lang = State.lang === 'te' ? 'te' : 'en';
+  document.documentElement.lang = STR[State.lang] ? State.lang : 'en';
   document.body.classList.toggle('lang-te', State.lang === 'te');
+  document.body.classList.toggle('lang-hi', State.lang === 'hi');
 }
 
 /* Telugu content for each game (title, chapter, concept card, coach line) */
@@ -160,4 +199,60 @@ const TE_GAMES = {
   prob: { title: 'సంభావ్యత ప్రయోగశాల', chapter: 'సంభావ్యత', big: 'అవకాశం = అనుకూల ÷ మొత్తం',
     html: '<p>సంభావ్యత ఏదైనా జరిగే అవకాశాన్ని <b>0</b> (అసాధ్యం) నుండి <b>1</b> (ఖచ్చితం) వరకు కొలుస్తుంది. సమాన అవకాశం గల ఫలితాలకు: కావలసిన వాటిని లెక్కించి, మొత్తంతో భాగించండి.</p><p>ప్రయోగాన్ని చాలాసార్లు చేస్తే <b>ప్రయోగాత్మక</b> సంభావ్యత <b>సైద్ధాంతిక</b> సంభావ్యతకు దగ్గరవుతుంది. <b>P(E కాదు) = 1 − P(E)</b>.</p>',
     real: '🌧️ “70% వర్షం అవకాశం” అంటే P(వర్షం) = 0.7, కాబట్టి గొడుగు తీసుకెళ్ళండి!', coach: 'సంభావ్యతను ఊహించండి, తర్వాత వందల సార్లు ప్రయోగం చేద్దాం!' }
+};
+
+/* Hindi content for each game. Maths terms are the English words the recorded Hindi voice says.
+   formula / back only where they hold words. Coach lines are in js/hindi.js; chapter and topic come from js/syllabus.js. */
+const HI_GAMES = {
+  frog: { title: 'Integer मेंढक', chapter: 'पूर्णांक', big: 'जोड़ना = छलाँग लगाना', formula: '+ → दाईं ओर   ·   − → बाईं ओर',
+    html: '<p>Number line पर हर integer कमल का एक पत्ता है। <b>Positive जोड़ने</b> पर आप <b>दाईं ओर</b> जाते हैं। <b>Negative जोड़ने</b> पर <b>बाईं ओर</b>।</p><p>और एक मज़ेदार बात: <b>negative को घटाना, जोड़ने के बराबर है</b>। दो minus मेंढक को उल्टा घुमा देते हैं: <b>5 − (−3) = 5 + 3</b>।</p>',
+    real: '🌡️ −4°C का तापमान 6° बढ़ा: दाईं ओर 6 छलाँग → 2°C.' },
+  pizza: { title: 'Pizza Fractions', chapter: 'भिन्न', big: 'Pizza वही, काटने का तरीका अलग', back: '3/4 = 6/8 = 9/12<br>Simplify: HCF से भाग दीजिए',
+    html: '<p>Fraction का मतलब है <b>आपके हिस्से ÷ कुल बराबर हिस्से</b>। हर slice को आधा काट दें, तो slices दोगुने हो जाते हैं, लेकिन pizza उतना ही रहता है!</p><p>इसीलिए <b>1/2 = 2/4 = 4/8</b>। ऊपर और नीचे, दोनों को <b>एक ही</b> संख्या से गुणा (या भाग) कीजिए, value नहीं बदलती।</p>',
+    real: '🍕 8 में से 2 slices खाना = pizza का 1/4 खाना।' },
+  balance: { title: 'तराज़ू बराबर कीजिए', chapter: 'रैखिक समीकरण (एक चर)', big: 'Equation एक बराबर तुला हुआ तराज़ू है', formula: 'दोनों तरफ़ एक जैसा काम',
+    html: '<p><b>=</b> के निशान का मतलब है, दोनों तरफ़ का वज़न बराबर है। हर रहस्यमय थैले <b>x</b> में एक जैसा वज़न छुपा है।</p><p>x निकालने के लिए <b>दोनों तरफ़ से बराबर</b> चीज़ें हटाइए, जब तक एक थैला अकेला न रह जाए। सिर्फ़ एक तरफ़ कुछ किया, तो तराज़ू झुक जाएगा और equation टूट जाएगी!</p>',
+    real: '🛒 3 एक जैसे packets + 2 kg = 11 kg → दोनों तरफ़ से 2 kg हटाइए → 3 packets = 9 kg → x = 3 kg.' },
+  factor: { title: 'Factor Tree का जंगल', chapter: 'वास्तविक संख्याएँ', big: 'हर संख्या का अपना prime “DNA” होता है', back: 'HCF × LCM = a × b<br>सम (even) → 2 · अंकों का जोड़ ÷3 → 3 · आखिर में 0/5 → 5',
+    html: '<p><b>Fundamental Theorem of Arithmetic:</b> हर composite संख्या को primes के गुणा के रूप में ठीक <b>एक ही</b> तरीके से लिखा जा सकता है (क्रम को छोड़कर)। यह उस संख्या की अपनी उँगली की छाप है।</p><p>Prime से तब तक तोड़ते रहिए, जब तक हर पत्ती prime न हो जाए। फिर <b>HCF</b> = common primes की <i>सबसे छोटी</i> powers का गुणा; <b>LCM</b> = <i>सबसे बड़ी</i> powers का गुणा। और <b>HCF × LCM = a × b</b>।</p>',
+    real: '🔐 Online security (RSA) इसी पर टिकी है कि बहुत बड़ी संख्याओं को primes में तोड़ना कितना मुश्किल है!' },
+  zeros: { title: 'Zero की खोज', chapter: 'बहुपद', big: 'Graph जहाँ x-axis को छूता है, वहीं zeros हैं',
+    html: '<p>p(x) का <b>zero</b>, x की वह value है जिससे p(x) = 0 हो जाए। Graph पर यह वह जगह है, जहाँ curve <b>x-axis को पार करता है</b>।</p><p>ax² + bx + c के लिए (जब a = 1) ऐसी दो संख्याएँ ढूँढिए, जिनका <b>गुणा c</b> और <b>जोड़ b</b> हो। फिर x² + bx + c = (x − α)(x − β)।</p>',
+    real: '🏀 Ball की ऊँचाई, समय का एक quadratic है। उसके zeros बताते हैं कि ball कब ज़मीन से उठी और कब वापस गिरी।' },
+  lines: { title: 'जहाँ Lines मिलती हैं', chapter: 'दो चर वाले रैखिक समीकरण युग्म', big: 'दो equations = दो lines', formula: 'a₁/a₂ ≠ b₁/b₂ → एक ही point पर मिलेंगी', back: 'Substitution · Elimination<br>जवाब वापस रखकर जाँचिए',
+    html: '<p>x और y की हर linear equation एक <b>सीधी line</b> बनाती है। दोनों को हल करने का मतलब है वह point ढूँढना, जो <b>दोनों</b> lines पर हो, यानी जहाँ वे मिलती हैं।</p><p>• एक बार मिलें → <b>एक ही solution</b><br>• Parallel (a₁/a₂ = b₁/b₂ ≠ c₁/c₂) → <b>कोई solution नहीं</b><br>• एक ही line → <b>अनगिनत solutions</b></p>',
+    real: '🎟️ 2 बड़ों + 1 बच्चे के tickets = ₹250 और 1 बड़े + 2 बच्चों के = ₹200: lines जहाँ मिलती हैं, वहीं दोनों की कीमत है।' },
+  cannon: { title: 'Parabola तोप', chapter: 'द्विघात समीकरण', big: 'Roots = जहाँ से उड़ान शुरू और जहाँ खत्म', back: 'D = b² − 4ac<br>D>0 दो · D=0 एक · D<0 कोई नहीं',
+    html: '<p>Ball का रास्ता एक <b>parabola</b> है। ax² + bx + c = 0 के roots वे points हैं, जहाँ यह रास्ता ज़मीन (y = 0) से मिलता है।</p><p>इन्हें <b>factorise करके</b> (बीच वाला term तोड़कर) या <b>quadratic formula</b> से निकालिए। <b>Discriminant D = b² − 4ac</b> पूरी कहानी बताता है: D &gt; 0 → दो roots, D = 0 → एक (बस छूता है), D &lt; 0 → ज़मीन तक पहुँचता ही नहीं।</p>',
+    real: '⛲ फव्वारे, basketball के shots और पुल, सब parabola के रास्ते पर चलते हैं।' },
+  stairs: { title: 'AP की सीढ़ियाँ', chapter: 'समांतर श्रेढ़ियाँ', big: 'हर सीढ़ी पर एक जैसी छलाँग',
+    html: '<p><b>AP</b> हर बार एक जैसी मात्रा <b>d</b> से बढ़ता है। पहली सीढ़ी से सीढ़ी n तक सिर्फ़ <b>n − 1</b> छलाँगें लगती हैं, इसलिए aₙ = a + (n − 1)d।</p><p>Total के लिए Gauss की trick: पहली और आखिरी, दूसरी और आखिर से दूसरी के जोड़े बनाइए… हर जोड़े का total एक जैसा आता है! इसलिए <b>Sₙ = n/2 × (पहला + आखिरी)</b>।</p>',
+    real: '💰 पहले हफ़्ते ₹50, फिर हर हफ़्ते ₹10 ज़्यादा बचाइए: 20वाँ हफ़्ता → 50 + 19×10 = ₹240.' },
+  treasure: { title: 'खज़ाने का नक्शा', chapter: 'निर्देशांक ज्यामिति', big: 'हर जगह का एक पता होता है (x, y)',
+    html: '<p>दो points के बीच की <b>दूरी</b>, grid पर Pythagoras ही है: दाईं ओर चलिए, ऊपर चलिए, और सीधा रास्ता hypotenuse है।</p><p><b>Midpoint</b> = coordinates का average: ((x₁+x₂)/2, (y₁+y₂)/2)।<br><b>Section formula</b> (ratio m : n): ((mx₂ + nx₁)/(m+n), (my₂ + ny₁)/(m+n))।</p>',
+    real: '📱 GPS apps, coordinates से ही आपके और आसपास की हर दुकान के बीच की दूरी निकालते हैं।' },
+  shadow: { title: 'परछाई का जासूस', chapter: 'त्रिभुज', big: 'आकार वही, size अलग', back: 'मेल खाती sides के ratios बराबर होते हैं<br>DE ∥ BC ⇒ AD/DB = AE/EC',
+    html: '<p>एक ही समय पर सूरज की किरणें हर चीज़ पर <b>एक ही angle</b> से पड़ती हैं। इसलिए डंडी और उसकी परछाई का triangle, tower और उसकी परछाई के triangle के <b>similar</b> होता है: वही angles, और sides proportional।</p><p><b>Basic Proportionality Theorem (Thales):</b> triangle की एक side के parallel खींची गई line, बाकी दो sides को <b>एक ही ratio</b> में बाँटती है: AD/DB = AE/EC।</p>',
+    real: '🏛️ Thales ने Egypt के pyramid की ऊँचाई सिर्फ़ एक डंडी और परछाइयों से नाप ली थी!' },
+  trig: { title: 'Trig Telescope', chapter: 'त्रिकोणमिति के कुछ अनुप्रयोग', big: 'Angle + एक दूरी = कोई भी ऊँचाई',
+    html: '<p>Right triangle में <b>SOH-CAH-TOA</b>: sin θ = Opp/Hyp, cos θ = Adj/Hyp, tan θ = Opp/Adj।</p><p>Tower से जितनी दूर खड़े हैं, वह पता हो और <b>angle of elevation</b> नाप लें, तो: <b>ऊँचाई = दूरी × tan θ</b>।<br>याद रखिए: tan 30° = 1/√3 ≈ 0.577, tan 45° = 1, tan 60° = √3 ≈ 1.732।</p>',
+    real: '🛩️ Pilots, surveyors और engineers पहाड़ों और इमारतों की ऊँचाई इसी तरह नापते हैं।' },
+  sector: { title: 'Pie का टुकड़ा', chapter: 'वृत्तों से संबंधित क्षेत्रफल', big: 'हर slice पूरे circle का एक fraction है',
+    html: '<p>पूरा घुमाव <b>360°</b> का होता है। θ angle वाला slice (sector), पूरे circle का बस <b>θ/360</b> हिस्सा है।</p><p>इसलिए: <b>Area</b> = (θ/360) × πr² और <b>Arc length</b> = (θ/360) × 2πr। इन्हें आपस में मत मिलाइए: area square units में होता है, length नहीं!</p>',
+    real: '⏰ घड़ी की मिनट वाली सुई 15 मिनट में जितना area घूमती है = 90° का sector.' },
+  pour: { title: 'Pour Lab', chapter: 'पृष्ठीय क्षेत्रफल और आयतन', big: 'Shapes के बीच secret ratios छुपे हैं',
+    html: '<p><b>एक ही radius और height</b> वाला एक cylinder और एक cone लीजिए। Cone से cylinder में पानी डालिए: भरने में ठीक <b>3</b> cones लगते हैं! ⅓ वहीं से आता है।</p><p>Archimedes ने खोजा कि sphere, अपने चारों ओर ठीक से बैठने वाले cylinder का <b>⅔</b> हिस्सा भरता है। उन्हें इस पर इतना गर्व था कि वे इसे अपनी कब्र पर खुदवाना चाहते थे!</p>',
+    real: '🍦 Ice cream के cone में, उतने ही चौड़े और ऊँचे cup का सिर्फ़ ⅓ आता है।' },
+  seesaw: { title: 'Mean Seesaw', chapter: 'सांख्यिकी', big: 'Mean ही balance point है', back: 'Mean = Σfx / Σf<br>Median = बीच वाला · Mode = सबसे ज़्यादा बार आने वाला',
+    html: '<p>हर data value को seesaw पर एक block की तरह रखिए। <b>Mean</b> ठीक वही जगह है, जहाँ pivot रखने से seesaw balance होता है। बाईं और दाईं तरफ़ का ज़ोर बराबर हो जाता है।</p><p>इसीलिए <b>Σ(x − x̄) = 0</b>: mean से नीचे की दूरियाँ, ऊपर की दूरियों को काट देती हैं। बहुत बड़ी या छोटी values दूर बैठती हैं, इसलिए mean को काफ़ी खींच लेती हैं!</p>',
+    real: '🏏 Batsman का average: कुल runs ÷ innings की गिनती।' },
+  ratios: { title: 'Ratio Lab', chapter: 'त्रिकोणमिति का परिचय', big: 'हर right triangle में तीन ratios छुपे होते हैं',
+    html: '<p>Right triangle के angle θ के लिए: <b>opposite</b> side θ के सामने होती है, <b>adjacent</b> side θ को छूती है, और <b>hypotenuse</b> right angle के सामने होती है (सबसे लंबी वही है)।</p><p><b>sin θ</b> = Opposite/Hypotenuse, <b>cos θ</b> = Adjacent/Hypotenuse, <b>tan θ</b> = Opposite/Adjacent। इनके उल्टे हैं cosec, sec और cot। और हमेशा: <b>sin²θ + cos²θ = 1</b>।</p>',
+    real: '♿ Ramps, छत की ढलान और सीढ़ियाँ, सब tan θ से ही design होती हैं।' },
+  tangent: { title: 'Tangent Touch', chapter: 'वृत्त', big: 'Tangent, circle को ठीक एक ही point पर छूती है', back: 'PT² = OP² − r²<br>P से tangents: PA = PB',
+    html: '<p>कोई line circle को छुए बिना निकल सकती है, उसे दो points पर काट सकती है (<b>secant</b>), या ठीक <b>एक</b> point पर छू सकती है: वही <b>tangent</b> है।</p><p>जहाँ tangent छूती है, वहाँ <b>radius, tangent पर perpendicular</b> होती है (90°)। और बाहर के एक point से खींची गई दो tangents की <b>लंबाई बराबर</b> होती है: PA = PB।</p>',
+    real: '🚲 पहिया सड़क को सिर्फ़ एक point पर छूता है: यानी सड़क, पहिए की tangent है!' },
+  prob: { title: 'Probability Lab', chapter: 'प्रायिकता', big: 'Chance = favourable ÷ total', back: '0 ≤ P(E) ≤ 1<br>P(E) + P(E नहीं) = 1',
+    html: '<p>Probability बताती है कि कुछ होने का chance कितना है, <b>0</b> (हो ही नहीं सकता) से <b>1</b> (पक्का होगा) तक। जब हर outcome का chance बराबर हो: जो चाहिए उन्हें गिनिए, और कुल outcomes से भाग दीजिए।</p><p>Experiment को बहुत बार कीजिए, तो <b>experimental</b> probability, <b>theoretical</b> probability के पास आती जाती है। इसे law of large numbers कहते हैं। और हाँ: <b>P(E नहीं) = 1 − P(E)</b>।</p>',
+    real: '🌧️ “बारिश का 70% chance” मतलब P(बारिश) = 0.7, तो छाता साथ ले जाइए!' }
 };

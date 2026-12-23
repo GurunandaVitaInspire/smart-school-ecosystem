@@ -1,5 +1,6 @@
 import { getView, inView, type MapDefinition, type Region } from '../data/maps';
 import stateDirections from '../data/state-directions.json';
+import type { T } from './text';
 
 export type DiagramMode = 'outline' | 'inline';
 
@@ -126,11 +127,11 @@ function compass(dx: number, dy: number): string {
 }
 
 /** A short, location-based tip, e.g. "Kerala is in the south-west of India. You were too far north." */
-export function placementTip(map: MapDefinition, r: Region, dx: number, dy: number): string {
-  const place = regionWhere(map, r);
-  const where = place && `${r.name} is ${place}.`;
+export function placementTip(map: MapDefinition, r: Region, dx: number, dy: number, t: T): string {
+  const place = regionWhere(map, r, t);
+  const where = place && t('{name} is {place}.', { name: t(r.name), place });
   const off = compass(dx, dy);
-  return off ? `${where} You were too far ${off}.` : where;
+  return off ? `${where} ${t(`You were too far ${off}.`)}` : where;
 }
 
 /** Stars and points for one answer. Streaks of strong answers add a bonus. */
@@ -142,11 +143,11 @@ export function pointsFor(accuracy: number, streak: number) {
 // ---- "Name it" quiz ------------------------------------------------------------
 
 /** Where a region sits, e.g. "in the south-west of India" (India) or "in Asia" (world). */
-export function regionWhere(map: MapDefinition, r: Region): string {
-  if (map.id !== 'india') return r.group ? `in ${r.group}` : '';
+export function regionWhere(map: MapDefinition, r: Region, t: T): string {
+  if (map.id !== 'india') return r.group ? t(`in ${r.group}`) : '';
   // from a table, not the map: the north-east and the Andamans pull the map's middle too far east
   const d = (stateDirections as Record<string, string>)[r.id];
-  return d === 'central' ? 'in central India' : `in the ${d} of India`;
+  return t(d === 'central' ? 'in central India' : `in the ${d} of India`);
 }
 
 /**

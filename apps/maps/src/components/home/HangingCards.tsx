@@ -5,6 +5,7 @@ import { IS_WEB } from '../../lib/cssAnim';
 import { haptic } from '../../lib/feel';
 import { useMotion } from '../../lib/motion';
 import { playSfx } from '../../lib/sound';
+import { useT } from '../../lib/text';
 import { colors, fonts } from '../../theme';
 import { StarIcon } from '../icons';
 import { Looping } from '../Looping';
@@ -53,6 +54,7 @@ type Props = {
  * it moves, and when you let go it springs back and bounces until it settles.
  */
 export function HangingCards({ items, onPick, board, s, maxCardW, ratio, artRatio = 0.78, sag: sagProp, delayBase = 0, showSwipe = true }: Props) {
+  const t = useT();
   const [width, setWidth] = useState(0);
   const gap = board ? s(26) : 16;
   const pad = board ? s(30) : 20;
@@ -329,7 +331,7 @@ export function HangingCards({ items, onPick, board, s, maxCardW, ratio, artRati
         {grabBand}
         {cards}
       </ScrollView>
-      {showSwipe && <Text style={styles.swipe}>Swipe for more games →</Text>}
+      {showSwipe && <Text style={styles.swipe}>{t('Swipe for more games →')}</Text>}
     </View>
   );
 }

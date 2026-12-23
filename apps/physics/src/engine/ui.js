@@ -1,11 +1,13 @@
 // Experiment HUD: instruction banner, lab record notebook, readouts, controls, predictions, finish + quiz.
 import gsap from 'gsap';
-import { sfx, speak, stopSpeech, setSound, soundOn, setVoice, voiceOn, unlockAudio, languageLabel, nextLanguage, vary } from './audio.js';
+import { sfx, speak, stopSpeech, setSound, soundOn, setVoice, voiceOn, unlockAudio, languageLabel, vary } from './audio.js';
 import { RIGHT, WRONG, GOOD_GUESS, BAD_GUESS } from '../data/feedback.js';
 import { saveProgress } from '../progress.js';
 import { AUTO } from './Lab.js';
+import { t, setText, localise, switchLanguage, FONT } from '../i18n.js';
 
-const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) { e.innerHTML = html; localise(e); } return e; };
+const words = (s) => t(s).split(' ').map((w) => `<span class="w"><span>${w}</span></span>`).join(' ');
 
 export class LabUI {
   /**
@@ -27,7 +29,7 @@ export class LabUI {
   _build() {
     const m = this.meta;
     const vp = this.viewport;
-    this.banner = h('div', 'banner', `<div class="banner-num">1</div><div class="banner-body"><div class="banner-text">Get ready…</div><div class="banner-sub"></div></div>`);
+    this.banner = h('div', 'banner', `<div class="banner-num">1</div><div class="banner-body"><div class="banner-text" data-t>Get ready…</div><div class="banner-sub"></div></div>`);
     vp.appendChild(this.banner);
     this.readouts = h('div', 'readouts'); vp.appendChild(this.readouts);
     this.dock = h('div', 'dock'); vp.appendChild(this.dock);
@@ -42,19 +44,20 @@ export class LabUI {
       else { const c = this.lab.camera, t = this.lab.controls.target; const k = a === 'in' ? 0.8 : 1.25; const p = c.position.clone().sub(t).multiplyScalar(k).add(t); this.lab.focus({ pos: p, target: t.clone() }, 0.5).catch(() => {}); }
     });
     vp.appendChild(cam);
-    const hint = h('div', 'navhint', '<b>Drag</b> to look around · <b>Scroll/pinch</b> to zoom · <b>Tap</b> glowing apparatus');
+    const hint = h('div', 'navhint', '<span data-t><b>Drag</b> to look around · <b>Scroll/pinch</b> to zoom · <b>Tap</b> glowing apparatus</span>');
     vp.appendChild(hint); setTimeout(() => hint.classList.add('fade'), 9000);
 
     // Lab record notebook
     const rec = this.root.querySelector('.record');
     rec.innerHTML = `
-      <div class="rec-head"><span class="rec-icon">📒</span><div><div class="rec-title">Lab record</div><div class="rec-sub">${m.activity} · ${m.title}</div></div></div>
-      <div class="rec-sec"><div class="rec-label">Aim</div><p class="rec-aim">${m.aim}</p></div>
-      ${m.materials?.length ? `<div class="rec-sec"><div class="rec-label">You need</div><div class="chips">${m.materials.map((x) => `<span class="chip">${x}</span>`).join('')}</div></div>` : ''}
-      <div class="rec-sec"><div class="rec-label">Procedure</div><ol class="steps"></ol></div>
-      <div class="rec-sec rec-data" hidden><div class="rec-label">Readings</div><div class="data-slot"></div></div>
-      <div class="rec-sec"><div class="rec-label">What I observed</div><ul class="obs"><li class="obs-empty">Your observations will appear here as you work.</li></ul></div>
-      <div class="rec-sec rec-result" hidden><div class="rec-label">Conclusion</div><div class="result-slot"></div></div>`;
+      <div class="rec-head"><span class="rec-icon">📒</span><div><div class="rec-title" data-t>Lab record</div><div class="rec-sub" data-t>${m.activity} · ${m.title}</div></div></div>
+      <div class="rec-sec"><div class="rec-label" data-t>Aim</div><p class="rec-aim" data-t>${m.aim}</p></div>
+      ${m.materials?.length ? `<div class="rec-sec"><div class="rec-label" data-t>You need</div><div class="chips">${m.materials.map((x) => `<span class="chip" data-t>${x}</span>`).join('')}</div></div>` : ''}
+      <div class="rec-sec"><div class="rec-label" data-t>Procedure</div><ol class="steps"></ol></div>
+      <div class="rec-sec rec-data" hidden><div class="rec-label" data-t>Readings</div><div class="data-slot"></div></div>
+      <div class="rec-sec"><div class="rec-label" data-t>What I observed</div><ul class="obs"><li class="obs-empty" data-t>Your observations will appear here as you work.</li></ul></div>
+      <div class="rec-sec rec-result" hidden><div class="rec-label" data-t>Conclusion</div><div class="result-slot"></div></div>`;
+    localise(rec);
     this.stepsOl = rec.querySelector('.steps');
     this.obsUl = rec.querySelector('.obs');
     this.dataSec = rec.querySelector('.rec-data'); this.dataSlot = rec.querySelector('.data-slot');
@@ -67,7 +70,7 @@ export class LabUI {
     const langBtn = tb.querySelector('[data-act="lang"]');
     const sync = () => { voiceBtn.classList.toggle('off', !voiceOn()); soundBtn.classList.toggle('off', !soundOn()); langBtn.textContent = languageLabel(); };
     voiceBtn.onclick = () => { setVoice(!voiceOn()); sync(); };
-    langBtn.onclick = () => { nextLanguage(); sync(); };
+    langBtn.onclick = () => { switchLanguage().then(() => this._relabel()); sync(); };
     soundBtn.onclick = () => { setSound(!soundOn()); sync(); };
     tb.querySelector('[data-act="reset"]').onclick = () => this.hooks.onReset?.();
     tb.querySelector('[data-act="record"]').onclick = () => this.root.classList.toggle('show-record');
@@ -75,14 +78,21 @@ export class LabUI {
     this.stepPill = this.root.querySelector('.step-pill');
   }
 
+  /** After a language change: the text localise() cannot reach (title split into words, graphs, 3D labels not on screen). */
+  _relabel() {
+    const h1 = this.viewport.querySelector('.intro h1'); if (h1) h1.innerHTML = words(this.meta.title);
+    this._graphs?.forEach((draw) => draw());
+    this.lab?.scene.traverse((o) => { if (o.isCSS2DObject && o.element._en) setText(o.element, o.element._en, true); });
+  }
+
   /* --------------------------------------------------------- steps */
   setSteps(labels) {
     this.labels = labels;
     this.stepsOl.innerHTML = '';
-    this.stepEls = labels.map((l, i) => { const li = h('li', 'step', `<span class="dot">${i + 1}</span><span>${l}</span>`); this.stepsOl.appendChild(li); return li; });
+    this.stepEls = labels.map((l, i) => { const li = h('li', 'step', `<span class="dot">${i + 1}</span><span data-t>${l}</span>`); this.stepsOl.appendChild(li); return li; });
     this._pill();
   }
-  _pill() { if (this.stepPill) this.stepPill.textContent = this.labels ? `Step ${Math.max(1, Math.min(this.current + 1, this.labels.length))} / ${this.labels.length}` : ''; }
+  _pill() { if (this.stepPill) setText(this.stepPill, this.labels ? `Step ${Math.max(1, Math.min(this.current + 1, this.labels.length))} / ${this.labels.length}` : ''); }
 
   /** Begin step i (0-based) with an instruction. Earlier steps are ticked. */
   step(i, text, { sub = '', say } = {}) {
@@ -97,9 +107,9 @@ export class LabUI {
   instruct(text, { sub = '', num, say } = {}) {
     const b = this.banner;
     if (num !== undefined) b.querySelector('.banner-num').textContent = num;
-    const t = b.querySelector('.banner-text'), s = b.querySelector('.banner-sub');
+    const el = b.querySelector('.banner-text'), s = b.querySelector('.banner-sub');
     gsap.fromTo(b, { y: -8, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
-    t.innerHTML = text; s.innerHTML = sub; s.style.display = sub ? '' : 'none';
+    setText(el, text); setText(s, sub); s.style.display = sub ? '' : 'none';
     speak(say ?? text);
   }
   completeAll() { this.stepEls.forEach((el) => { el.classList.add('done'); el.classList.remove('now'); }); this.current = this.labels?.length ?? 0; }
@@ -107,12 +117,12 @@ export class LabUI {
   /* -------------------------------------------------- observations */
   observe(text, { icon = '👁️', highlight = false } = {}) {
     this.obsUl.querySelector('.obs-empty')?.remove();
-    const li = h('li', 'ob' + (highlight ? ' key' : ''), `<span class="ob-i">${icon}</span><span>${text}</span>`);
+    const li = h('li', 'ob' + (highlight ? ' key' : ''), `<span class="ob-i">${icon}</span><span data-t>${text}</span>`);
     this.obsUl.appendChild(li);
     gsap.from(li, { x: 20, opacity: 0, duration: 0.5, ease: 'power3.out' });
     li.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
     this.obsCount++;
-    const chip = h('div', 'obs-flash', `<span>${icon}</span> ${text}`);
+    const chip = h('div', 'obs-flash', `<span>${icon}</span> <span data-t>${text}</span>`);
     this.viewport.appendChild(chip);
     gsap.timeline({ onComplete: () => chip.remove() }).from(chip, { y: 20, opacity: 0, duration: 0.4, ease: 'back.out(1.6)' }).to(chip, { opacity: 0, y: -10, duration: 0.5, delay: 3.2 });
     sfx('glass');
@@ -122,7 +132,7 @@ export class LabUI {
   toast(text, type = 'info', ms = 2600) {
     if (type === 'warn') { sfx('wrong'); this.mistakes++; }
     if (this._toast) { this._toastTl?.kill(); this._toast.remove(); }
-    const t = this._toast = h('div', 'toast ' + type, text); this.toasts.appendChild(t);
+    const t = this._toast = setText(h('div', 'toast ' + type), text); this.toasts.appendChild(t);
     this._toastTl = gsap.timeline({ onComplete: () => { t.remove(); if (this._toast === t) this._toast = null; } })
       .from(t, { y: 10, opacity: 0, duration: 0.25 }).to(t, { opacity: 0, duration: 0.35, delay: ms / 1000 });
   }
@@ -131,9 +141,9 @@ export class LabUI {
   readout(key, label, value, { unit = '', color } = {}) {
     this._ro ||= {};
     let el = this._ro[key];
-    if (!el) { el = this._ro[key] = h('div', 'ro', `<span class="ro-l"></span><span class="ro-v"></span>`); this.readouts.appendChild(el); }
-    el.querySelector('.ro-l').textContent = label;
-    el.querySelector('.ro-v').innerHTML = `${value}<small>${unit}</small>`;
+    if (!el) { el = this._ro[key] = h('div', 'ro', `<span class="ro-l"></span><span class="ro-v"><span></span><small></small></span>`); this.readouts.appendChild(el); }
+    setText(el.querySelector('.ro-l'), label);
+    setText(el.querySelector('.ro-v > span'), value); setText(el.querySelector('small'), unit);
     if (color) el.style.setProperty('--c', color);
     return el;
   }
@@ -151,24 +161,24 @@ export class LabUI {
     this.dock.classList.add('show');
     let el;
     if (c.type === 'slider') {
-      el = h('label', 'ctl ctl-slider', `<span class="ctl-l">${c.label}</span><input type="range" min="${c.min}" max="${c.max}" step="${c.step ?? 1}" value="${c.value ?? c.min}"><output></output>`);
+      el = h('label', 'ctl ctl-slider', `<span class="ctl-l" data-t>${c.label}</span><input type="range" min="${c.min}" max="${c.max}" step="${c.step ?? 1}" value="${c.value ?? c.min}"><output></output>`);
       const inp = el.querySelector('input'), out = el.querySelector('output');
       const fmt = (v) => (c.format ? c.format(v) : `${v}${c.unit ?? ''}`);
-      out.textContent = fmt(+inp.value);
-      inp.addEventListener('input', () => { out.textContent = fmt(+inp.value); c.onInput?.(+inp.value); });
+      setText(out, fmt(+inp.value));
+      inp.addEventListener('input', () => { setText(out, fmt(+inp.value)); c.onInput?.(+inp.value); });
       inp.addEventListener('change', () => c.onChange?.(+inp.value));
-      el.set = (v) => { inp.value = v; out.textContent = fmt(+inp.value); };
+      el.set = (v) => { inp.value = v; setText(out, fmt(+inp.value)); };
       Object.defineProperty(el, 'value', { get: () => +inp.value });
       el.input = inp;
     } else if (c.type === 'button') {
-      el = h('button', 'ctl ctl-btn' + (c.primary ? ' primary' : ''), c.label);
+      el = h('button', 'ctl ctl-btn' + (c.primary ? ' primary' : ''), `<span data-t>${c.label}</span>`);
       el.onclick = () => { sfx('click'); c.onClick?.(); };
     } else if (c.type === 'toggle') {
-      el = h('button', 'ctl ctl-toggle' + (c.value ? ' on' : ''), `<span class="sw"></span>${c.label}`);
+      el = h('button', 'ctl ctl-toggle' + (c.value ? ' on' : ''), `<span class="sw"></span><span data-t>${c.label}</span>`);
       el.onclick = () => { el.classList.toggle('on'); sfx('switch'); c.onChange?.(el.classList.contains('on')); };
       el.set = (v) => el.classList.toggle('on', !!v);
     } else if (c.type === 'segmented') {
-      el = h('div', 'ctl ctl-seg', `${c.label ? `<span class="ctl-l">${c.label}</span>` : ''}<div class="seg">${c.options.map((o) => `<button data-v="${o.value}" class="${o.value === c.value ? 'on' : ''}">${o.label}</button>`).join('')}</div>`);
+      el = h('div', 'ctl ctl-seg', `${c.label ? `<span class="ctl-l" data-t>${c.label}</span>` : ''}<div class="seg">${c.options.map((o) => `<button data-v="${o.value}" class="${o.value === c.value ? 'on' : ''}" data-t>${o.label}</button>`).join('')}</div>`);
       el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); sfx('click'); c.onChange?.(isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v); });
       el.set = (v) => el.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.v == v));
     }
@@ -182,7 +192,7 @@ export class LabUI {
    */
   holdButton(label = 'Hold') {
     this._hold?.remove();
-    const el = h('button', 'hold-btn', `<span class="hb-ring"></span><span class="hb-label">${label}</span><span class="hb-sub">tap or hold</span>`);
+    const el = h('button', 'hold-btn', `<span class="hb-ring"></span><span class="hb-label" data-t>${label}</span><span class="hb-sub" data-t>tap or hold</span>`);
     this.viewport.appendChild(el);
     gsap.from(el, { y: 30, opacity: 0, duration: 0.35, ease: 'back.out(1.6)' });
     const api = {
@@ -218,13 +228,13 @@ export class LabUI {
   /* ------------------------------------------------------- tables */
   table(headers, { title } = {}) {
     this.dataSec.hidden = false;
-    const wrap = h('div', 'tbl-wrap', `${title ? `<div class="tbl-title">${title}</div>` : ''}<table class="tbl"><thead><tr>${headers.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody></tbody></table>`);
+    const wrap = h('div', 'tbl-wrap', `${title ? `<div class="tbl-title" data-t>${title}</div>` : ''}<table class="tbl"><thead><tr>${headers.map((x) => `<th data-t>${x}</th>`).join('')}</tr></thead><tbody></tbody></table>`);
     this.dataSlot.appendChild(wrap);
     const tb = wrap.querySelector('tbody');
     return {
       el: wrap,
-      addRow(cells) { const tr = h('tr', '', cells.map((c) => `<td>${c}</td>`).join('')); tb.appendChild(tr); gsap.from(tr, { backgroundColor: '#fde68a', duration: 1.2 }); tr.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); return tr; },
-      setRow(i, cells) { const tr = tb.children[i]; if (tr) tr.innerHTML = cells.map((c) => `<td>${c}</td>`).join(''); },
+      addRow(cells) { const tr = h('tr', '', cells.map((c) => `<td data-t>${c}</td>`).join('')); tb.appendChild(tr); gsap.from(tr, { backgroundColor: '#fde68a', duration: 1.2 }); tr.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); return tr; },
+      setRow(i, cells) { const tr = tb.children[i]; if (tr) { tr.innerHTML = cells.map((c) => `<td data-t>${c}</td>`).join(''); localise(tr); } },
       clear() { tb.innerHTML = ''; },
       get rows() { return tb.children.length; },
     };
@@ -233,7 +243,7 @@ export class LabUI {
   /** Simple line/scatter graph in the record. */
   graph({ xLabel = 'x', yLabel = 'y', xMax = 1, yMax = 1, title, line = true } = {}) {
     this.dataSec.hidden = false;
-    const wrap = h('div', 'graph-wrap', `${title ? `<div class="tbl-title">${title}</div>` : ''}<canvas width="560" height="380"></canvas>`);
+    const wrap = h('div', 'graph-wrap', `${title ? `<div class="tbl-title" data-t>${title}</div>` : ''}<canvas width="560" height="380"></canvas>`);
     this.dataSlot.appendChild(wrap);
     const cv = wrap.querySelector('canvas'), g = cv.getContext('2d');
     const pts = []; const P = { l: 64, r: 18, t: 16, b: 52 };
@@ -244,9 +254,9 @@ export class LabUI {
       g.strokeStyle = '#e2e8f0'; g.lineWidth = 1;
       for (let i = 0; i <= 10; i++) { g.beginPath(); g.moveTo(X((xMax * i) / 10), Y(0)); g.lineTo(X((xMax * i) / 10), Y(yMax)); g.stroke(); g.beginPath(); g.moveTo(X(0), Y((yMax * i) / 10)); g.lineTo(X(xMax), Y((yMax * i) / 10)); g.stroke(); }
       g.strokeStyle = '#0f172a'; g.lineWidth = 2; g.beginPath(); g.moveTo(X(0), Y(yMax)); g.lineTo(X(0), Y(0)); g.lineTo(X(xMax), Y(0)); g.stroke();
-      g.fillStyle = '#334155'; g.font = '600 18px Inter, sans-serif'; g.textAlign = 'center';
-      g.fillText(xLabel, (W + P.l) / 2, H - 12);
-      g.save(); g.translate(18, (H - P.b) / 2); g.rotate(-Math.PI / 2); g.fillText(yLabel, 0, 0); g.restore();
+      g.fillStyle = '#334155'; g.font = `600 18px Inter, ${FONT}, sans-serif`; g.textAlign = 'center';
+      g.fillText(t(xLabel), (W + P.l) / 2, H - 12);
+      g.save(); g.translate(18, (H - P.b) / 2); g.rotate(-Math.PI / 2); g.fillText(t(yLabel), 0, 0); g.restore();
       g.font = '500 14px Inter, sans-serif';
       for (let i = 0; i <= 5; i++) { g.fillText(+(xMax * i / 5).toFixed(2), X((xMax * i) / 5), Y(0) + 20); g.textAlign = 'right'; g.fillText(+(yMax * i / 5).toFixed(2), X(0) - 8, Y((yMax * i) / 5) + 5); g.textAlign = 'center'; }
       if (line && pts.length > 1) {
@@ -256,7 +266,7 @@ export class LabUI {
       }
       for (const p of pts) { g.fillStyle = '#e11d48'; g.beginPath(); g.arc(X(p[0]), Y(p[1]), 6, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); }
     };
-    draw();
+    draw(); (this._graphs ||= []).push(draw);
     return { add(x, y) { pts.push([x, y]); draw(); }, clear() { pts.length = 0; draw(); }, points: pts, canvas: cv };
   }
 
@@ -267,7 +277,7 @@ export class LabUI {
    */
   predict({ q, options, answer, explain = '' }) {
     return new Promise((res) => {
-      const ov = h('div', 'predict', `<div class="pc-card"><div class="pc-tag">🤔 Predict first</div><div class="pc-q">${q}</div><div class="pc-opts">${options.map((o, i) => `<button data-i="${i}">${o}</button>`).join('')}</div><div class="pc-ex" hidden></div></div>`);
+      const ov = h('div', 'predict', `<div class="pc-card"><div class="pc-tag" data-t>🤔 Predict first</div><div class="pc-q" data-t>${q}</div><div class="pc-opts">${options.map((o, i) => `<button data-i="${i}" data-t>${o}</button>`).join('')}</div><div class="pc-ex" hidden></div></div>`);
       this.viewport.appendChild(ov);
       speak(q);
       gsap.from(ov.querySelector('.pc-card'), { y: 30, opacity: 0, duration: 0.5, ease: 'power3.out' });
@@ -282,7 +292,7 @@ export class LabUI {
         sfx(ok ? 'success' : 'wrong');
         const ex = ov.querySelector('.pc-ex'); ex.hidden = false;
         const head = vary(ok ? GOOD_GUESS : BAD_GUESS), why = ok ? explain : '';
-        ex.innerHTML = `<b>${head}</b> ${why}<button class="pc-go">Continue ▸</button>`;
+        ex.innerHTML = `<b data-t>${head}</b> ${why && `<span data-t>${why}</span>`}<button class="pc-go" data-t>Continue ▸</button>`; localise(ex);
         speak(`${head} ${why}`, { parts: [head, why].filter(Boolean), optional: true });
         ex.querySelector('.pc-go').onclick = () => { gsap.to(ov, { opacity: 0, duration: 0.3, onComplete: () => ov.remove() }); res({ correct: ok, choice: i }); };
       });
@@ -293,7 +303,7 @@ export class LabUI {
   ready() {
     if (this._ready) return this._ready;
     const loading = this.viewport.querySelector('.loading');
-    if (loading) loading.lastChild.textContent = 'Preparing the 3D lab…';
+    if (loading) setText(loading.lastElementChild, 'Preparing the 3D lab…');
     return (this._ready = Promise.resolve(this.lab?.warm?.()).then(() => { loading?.remove(); return this.intro(this.lab); }));
   }
 
@@ -303,11 +313,11 @@ export class LabUI {
     const m = this.meta;
     return new Promise((res) => {
       const ov = h('div', 'intro', `
-        <div class="intro-title"><div class="intro-tag">${m.activity}</div><h1>${m.title.split(' ').map((w) => `<span class="w"><span>${w}</span></span>`).join(' ')}</h1></div>
+        <div class="intro-title"><div class="intro-tag"><span data-t>${m.activity}</span></div><h1>${words(m.title)}</h1></div>
         <div class="intro-card">
-          <div class="ic-row"><div class="ic-label">Aim</div><p>${m.aim}</p></div>
-          ${m.safety ? `<div class="ic-safe">🥽 ${m.safety}</div>` : ''}
-          <button class="ic-start">▶ Start experiment</button>
+          <div class="ic-row"><div class="ic-label" data-t>Aim</div><p data-t>${m.aim}</p></div>
+          ${m.safety ? `<div class="ic-safe">🥽 <span data-t>${m.safety}</span></div>` : ''}
+          <button class="ic-start" data-t>▶ Start experiment</button>
         </div>`);
       this.viewport.appendChild(ov);
       const tl = gsap.timeline();
@@ -337,14 +347,14 @@ export class LabUI {
     this.completeAll(); this._pill();
     this.instruct('Experiment complete! Review your record, then take the challenge.', { num: '✓' });
     this.resultSec.hidden = false;
-    this.resultSlot.innerHTML = `${equation ? `<div class="eq">${equation}</div>` : ''}<p>${conclusion}</p>`;
+    this.resultSlot.innerHTML = `${equation ? `<div class="eq" data-t>${equation}</div>` : ''}<p data-t>${conclusion}</p>`; localise(this.resultSlot);
     sfx('success');
     return new Promise((res) => {
       const ov = h('div', 'finish', `<div class="fin-card">
-        <div class="fin-badge">🏅</div><h2>Well done, scientist!</h2>
-        ${equation ? `<div class="eq big">${equation}</div>` : ''}
-        <p class="fin-c">${conclusion}</p>
-        <div class="fin-actions">${quiz.length ? '<button class="primary fin-quiz">Take the 3-question challenge ▸</button>' : ''}<button class="fin-close">Look around the bench</button></div></div>`);
+        <div class="fin-badge">🏅</div><h2 data-t>Well done, scientist!</h2>
+        ${equation ? `<div class="eq big" data-t>${equation}</div>` : ''}
+        <p class="fin-c" data-t>${conclusion}</p>
+        <div class="fin-actions">${quiz.length ? '<button class="primary fin-quiz" data-t>Take the 3-question challenge ▸</button>' : ''}<button class="fin-close" data-t>Look around the bench</button></div></div>`);
       this.viewport.appendChild(ov);
       gsap.from(ov.querySelector('.fin-card'), { scale: 0.9, opacity: 0, duration: 0.5, ease: 'back.out(1.5)' });
       ov.querySelector('.fin-close').onclick = () => { ov.remove(); this._finishedBar(quiz, res); };
@@ -366,9 +376,10 @@ export class LabUI {
       const ov = h('div', 'quiz'); this.viewport.appendChild(ov);
       const show = () => {
         const q = quiz[i];
-        ov.innerHTML = `<div class="qz-card"><div class="qz-top"><span>Challenge</span><span>${i + 1} / ${quiz.length}</span></div>
+        ov.innerHTML = `<div class="qz-card"><div class="qz-top"><span data-t>Challenge</span><span>${i + 1} / ${quiz.length}</span></div>
           <div class="qz-bar"><i style="width:${(i / quiz.length) * 100}%"></i></div>
-          <div class="qz-q">${q.q}</div><div class="qz-opts">${q.options.map((o, k) => `<button data-k="${k}"><span class="qz-l">${'ABCD'[k]}</span>${o}</button>`).join('')}</div><div class="qz-ex" hidden></div></div>`;
+          <div class="qz-q" data-t>${q.q}</div><div class="qz-opts">${q.options.map((o, k) => `<button data-k="${k}"><span class="qz-l">${'ABCD'[k]}</span><span data-t>${o}</span></button>`).join('')}</div><div class="qz-ex" hidden></div></div>`;
+        localise(ov);
         gsap.from(ov.querySelector('.qz-card'), { x: 30, opacity: 0, duration: 0.4, ease: 'power3.out' });
         speak(q.q);
         ov.querySelector('.qz-opts').onclick = (e) => {
@@ -381,7 +392,7 @@ export class LabUI {
           const ex = ov.querySelector('.qz-ex'); ex.hidden = false;
           const head = vary(ok ? RIGHT : WRONG);
           speak(`${head} ${q.explain || ''}`, { parts: [head, q.explain].filter(Boolean), optional: true });
-          ex.innerHTML = `<b>${head}</b> ${q.explain || ''}<button class="primary qz-next">${i + 1 < quiz.length ? 'Next ▸' : 'See my result ▸'}</button>`;
+          ex.innerHTML = `<b data-t>${head}</b> ${q.explain ? `<span data-t>${q.explain}</span>` : ''}<button class="primary qz-next" data-t>${i + 1 < quiz.length ? 'Next ▸' : 'See my result ▸'}</button>`; localise(ex);
           ex.querySelector('.qz-next').onclick = () => { delete ov.dataset.lock; i++; i < quiz.length ? show() : done(); };
         };
       };
@@ -392,8 +403,9 @@ export class LabUI {
         const verdict = stars === 3 ? 'Perfect! You really understood this experiment.' : stars === 2 ? 'Good work! Re-read your lab record to get all three stars.' : 'Keep going — try the experiment again and watch closely.';
         speak(verdict, { optional: true });
         ov.innerHTML = `<div class="qz-card qz-done"><div class="stars">${[1, 2, 3].map((s) => `<span class="${s <= stars ? 'on' : ''}">★</span>`).join('')}</div>
-          <h2>${score} / ${quiz.length} correct</h2><p>${verdict}</p>
-          <div class="fin-actions">${this.hooks.next ? `<button class="primary qz-nextexp">Next experiment ▸</button>` : ''}<button class="qz-again">Do it again</button><button class="qz-back">Back to lesson</button></div></div>`;
+          <h2 data-t>${score} / ${quiz.length} correct</h2><p data-t>${verdict}</p>
+          <div class="fin-actions">${this.hooks.next ? `<button class="primary qz-nextexp" data-t>Next experiment ▸</button>` : ''}<button class="qz-again" data-t>Do it again</button><button class="qz-back" data-t>Back to lesson</button></div></div>`;
+        localise(ov);
         gsap.from(ov.querySelectorAll('.stars span'), { scale: 0, rotate: -40, duration: 0.5, stagger: 0.15, ease: 'back.out(2)' });
         sfx('success');
         ov.querySelector('.qz-nextexp')?.addEventListener('click', () => this.hooks.onNext?.());

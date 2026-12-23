@@ -4,18 +4,18 @@ import { L, lang } from '../../shared/i18n.js';
 import { sfx, soundOn, narrate, isSpeaking } from '../../shared/sound.js';
 
 const STORY = [
-  { p: 'vc', en: 'Used blood from the body comes back through the two vena cavas.', te: 'శరీరం నుండి వాడిన రక్తం రెండు మహాసిరల ద్వారా తిరిగి వస్తుంది.' },
-  { p: 'ra', en: 'It fills the right atrium, the top-right room of the heart.', te: 'అది గుండె కుడి పై గది అయిన కుడి కర్ణికను నింపుతుంది.' },
-  { p: 'valve', en: 'A valve opens like a door and the blood drops into the right ventricle.', te: 'ఒక కవాటం తలుపులా తెరుచుకుని, రక్తం కుడి జఠరికలోకి దిగుతుంది.' },
-  { p: 'pa', en: 'The right ventricle squeezes. Blood goes up the pulmonary artery to the lungs to get oxygen.', te: 'కుడి జఠరిక సంకోచిస్తుంది. రక్తం పుపుస ధమని ద్వారా ఆక్సిజన్ కోసం ఊపిరితిత్తులకు వెళ్తుంది.' },
-  { p: 'pv', en: 'Fresh red blood returns from the lungs through the pulmonary veins.', te: 'తాజా ఎర్రని రక్తం పుపుస సిరల ద్వారా ఊపిరితిత్తుల నుండి తిరిగి వస్తుంది.' },
-  { p: 'la', en: 'It fills the left atrium.', te: 'అది ఎడమ కర్ణికను నింపుతుంది.' },
-  { p: 'lv', en: 'Then it drops into the strong left ventricle, which has the thickest wall.', te: 'తర్వాత అత్యంత మందమైన గోడ ఉన్న బలమైన ఎడమ జఠరికలోకి దిగుతుంది.' },
-  { p: 'aorta', en: 'The left ventricle squeezes hard and pushes the blood into the aorta, out to the whole body!', te: 'ఎడమ జఠరిక బలంగా సంకోచించి, రక్తాన్ని మహాధమనిలోకి, శరీరమంతటికీ నెడుతుంది!' },
+  { p: 'vc', en: 'Used blood from the body comes back through the two vena cavas.', te: 'శరీరం నుండి వాడిన రక్తం రెండు మహాసిరల ద్వారా తిరిగి వస్తుంది.', hi: 'शरीर से इस्तेमाल हो चुका खून दो महाशिराओं (वेना केवा) से वापस आता है।' },
+  { p: 'ra', en: 'It fills the right atrium, the top-right room of the heart.', te: 'అది గుండె కుడి పై గది అయిన కుడి కర్ణికను నింపుతుంది.', hi: 'यह दाएँ अलिंद को भरता है, जो दिल का ऊपर दाईं तरफ़ वाला कमरा है।' },
+  { p: 'valve', en: 'A valve opens like a door and the blood drops into the right ventricle.', te: 'ఒక కవాటం తలుపులా తెరుచుకుని, రక్తం కుడి జఠరికలోకి దిగుతుంది.', hi: 'एक वाल्व दरवाज़े की तरह खुलता है और खून दाएँ निलय में उतर जाता है।' },
+  { p: 'pa', en: 'The right ventricle squeezes. Blood goes up the pulmonary artery to the lungs to get oxygen.', te: 'కుడి జఠరిక సంకోచిస్తుంది. రక్తం పుపుస ధమని ద్వారా ఆక్సిజన్ కోసం ఊపిరితిత్తులకు వెళ్తుంది.', hi: 'दायाँ निलय सिकुड़ता है। खून पल्मोनरी धमनी से होकर ऑक्सीजन लेने फेफड़ों में जाता है।' },
+  { p: 'pv', en: 'Fresh red blood returns from the lungs through the pulmonary veins.', te: 'తాజా ఎర్రని రక్తం పుపుస సిరల ద్వారా ఊపిరితిత్తుల నుండి తిరిగి వస్తుంది.', hi: 'ताज़ा लाल खून पल्मोनरी शिराओं से होकर फेफड़ों से लौटता है।' },
+  { p: 'la', en: 'It fills the left atrium.', te: 'అది ఎడమ కర్ణికను నింపుతుంది.', hi: 'यह बाएँ अलिंद को भरता है।' },
+  { p: 'lv', en: 'Then it drops into the strong left ventricle, which has the thickest wall.', te: 'తర్వాత అత్యంత మందమైన గోడ ఉన్న బలమైన ఎడమ జఠరికలోకి దిగుతుంది.', hi: 'फिर यह ताकतवर बाएँ निलय में उतरता है, जिसकी दीवार सबसे मोटी है।' },
+  { p: 'aorta', en: 'The left ventricle squeezes hard and pushes the blood into the aorta, out to the whole body!', te: 'ఎడమ జఠరిక బలంగా సంకోచించి, రక్తాన్ని మహాధమనిలోకి, శరీరమంతటికీ నెడుతుంది!', hi: 'बायाँ निलय ज़ोर से सिकुड़ता है और खून को महाधमनी में, और वहाँ से पूरे शरीर में धकेलता है!' },
 ];
 
 const MARKUP = `
-<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inside the heart">
+<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img">
   <defs>
     <linearGradient id="hMus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9475a"/><stop offset=".6" stop-color="#a4243a"/><stop offset="1" stop-color="#6d1224"/></linearGradient>
     <radialGradient id="hBlue" cx=".4" cy=".35"><stop offset="0" stop-color="#7ea2ff"/><stop offset="1" stop-color="#2c4cb8"/></radialGradient>
@@ -132,7 +132,7 @@ export default function mountHeart(stage, kit, ctx) {
   paintBpm();
   const sndBtn = document.createElement('button');
   sndBtn.className = 'btn ghost';
-  const paintSnd = () => (sndBtn.textContent = 'Lub-dub ' + (lubDub ? 'on' : 'off'));
+  const paintSnd = () => (sndBtn.textContent = L({ en: 'Lub-dub ' + (lubDub ? 'on' : 'off'), hi: 'लब-डब ' + (lubDub ? 'चालू' : 'बंद') }));
   paintSnd();
   sndBtn.onclick = () => {
     lubDub = !lubDub;
@@ -152,7 +152,7 @@ export default function mountHeart(stage, kit, ctx) {
     kit.show(s.p, { silent: true });
     kit.paintCard(`<b>${ctx.t('steps', { n: story + 1, t: STORY.length })} · ${kit.name(s.p)}</b><p>${L(s)}</p>`);
     storyAt = performance.now();
-    narrate({ en: s.en, te: s.te, clips: ['story.' + story] }, lang);
+    narrate({ ...s, clips: ['story.' + story] }, lang);
   }
   function stopStory() {
     clearInterval(storyTimer);
@@ -217,6 +217,7 @@ export default function mountHeart(stage, kit, ctx) {
       paintLabels();
       rate.relabel(rateOpts());
       paintBpm();
+      paintSnd();
       paintStory();
       if (story >= 0) storyStep();
     },

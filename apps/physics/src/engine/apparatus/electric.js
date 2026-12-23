@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { metal, brass, copper, plastic, wood, chrome, paper } from '../materials.js';
 import { canvasTexture } from '../textures.js';
+import { t } from '../../i18n.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const _q = new THREE.Quaternion();
@@ -27,6 +28,7 @@ export function worldPos(obj, local = [0, 0, 0]) {
 
 /** Flat text decal (plane facing +z). */
 export function decal(text, { w = 0.02, font = '700 72px "Segoe UI", Arial', color = '#111', bg = null, pad = 10, key } = {}) {
+  text = t(text);
   const k = key || `dc|${text}|${font}|${color}|${bg}`;
   const probe = document.createElement('canvas').getContext('2d'); probe.font = font;
   const tw = Math.ceil(probe.measureText(text).width + pad * 2), th = Math.ceil(parseInt(font.match(/(\d+)px/)[1], 10) * 1.3 + pad);

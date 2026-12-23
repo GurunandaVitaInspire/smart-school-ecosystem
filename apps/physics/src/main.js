@@ -1,5 +1,6 @@
 import './styles.css';
 import { renderHome } from './pages/home.js';
+import { loadText } from './i18n.js';
 
 // Pages other than home are loaded on demand, so the first screen does not wait for three.js.
 const pages = {
@@ -19,7 +20,7 @@ async function route() {
   const [page, arg] = location.hash.replace(/^#\/?/, '').split('/');
   window.scrollTo(0, 0);
   document.body.className = '';
-  const render = pages[page] && arg ? await pages[page]() : renderHome;
+  const [render] = await Promise.all([pages[page] && arg ? pages[page]() : renderHome, loadText()]);
   if (my !== seq) return; // the user navigated again while this page was loading
   const done = await render(app, arg);
   if (my === seq) cleanup = done; else done?.();

@@ -31,7 +31,7 @@ Six games, picked from the home screen:
 
 **Sound:** CC0 sound effects for taps, pick-up, drop, snap, correct, wrong and rewards, plus an optional background music loop. Effects are on and music is off by default; both toggles live on the home screen and in the game header on big screens, and are remembered on the device. Credits: [assets/sounds/CREDITS.md](assets/sounds/CREDITS.md).
 
-**Voice:** a recorded voice reads the questions, hints, tips, facts and results. English is on by default; the speech-bubble button switches English (EN) → Telugu-English (తె) → Hindi (हि) → off. The text on screen stays in English. English has 449 clips in `assets/voice/en/` (two to five wordings for lines heard often); Telugu has 396 in `assets/voice/te/`; Hindi has 449 in `assets/voice/hi/`. The scripts are in `english-audio/`, `telugu-audio/` and `hindi-audio/` in the open-map-lab repo.
+**Voice:** a recorded voice reads the questions, hints, tips, facts and results. English is on by default; the speech-bubble button switches English (EN) → Telugu-English (తె) → Hindi (हि) → off. With Hindi the text on screen is Hindi too (`src/data/hi.json`, keyed by the English wording); with Telugu it stays in English. English has 449 clips in `assets/voice/en/` (two to five wordings for lines heard often); Telugu has 396 in `assets/voice/te/`; Hindi has 449 in `assets/voice/hi/`. The scripts are in `english-audio/`, `telugu-audio/` and `hindi-audio/` in the open-map-lab repo.
 
 **Two layouts, same game**
 - *Phone* (narrow screens): map on top, shape tray at the bottom.

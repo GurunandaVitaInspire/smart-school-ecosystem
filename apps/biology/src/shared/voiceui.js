@@ -5,8 +5,9 @@ import { icon } from './ink.js';
 import { toast } from './fx.js';
 
 const W = {
-  en: { voice: 'Voice', von: 'on', voff: 'off', on: 'Voice explanations on', off: 'Voice explanations off', listen: 'Listen', again: 'Listen again', noTe: 'This device has no Telugu voice, so explanations are read in English. On Android, add Telugu in Settings → Text-to-speech.' },
-  te: { voice: 'వాయిస్', von: 'ఆన్', voff: 'ఆఫ్', on: 'వాయిస్ వివరణలు ఆన్', off: 'వాయిస్ వివరణలు ఆఫ్', listen: 'వినండి', again: 'మళ్ళీ వినండి', noTe: 'ఈ పరికరంలో తెలుగు వాయిస్ లేదు, అందుకే వివరణలు ఇంగ్లీష్‌లో వినిపిస్తాయి. Android లో సెట్టింగ్స్ → టెక్స్ట్-టు-స్పీచ్ లో తెలుగు జోడించండి.' },
+  en: { voice: 'Voice', von: 'on', voff: 'off', on: 'Voice explanations on', off: 'Voice explanations off', listen: 'Listen', again: 'Listen again', noVoice: 'This device has no Telugu voice, so explanations are read in English. On Android, add Telugu in Settings → Text-to-speech.' },
+  te: { voice: 'వాయిస్', von: 'ఆన్', voff: 'ఆఫ్', on: 'వాయిస్ వివరణలు ఆన్', off: 'వాయిస్ వివరణలు ఆఫ్', listen: 'వినండి', again: 'మళ్ళీ వినండి', noVoice: 'ఈ పరికరంలో తెలుగు వాయిస్ లేదు, అందుకే వివరణలు ఇంగ్లీష్‌లో వినిపిస్తాయి. Android లో సెట్టింగ్స్ → టెక్స్ట్-టు-స్పీచ్ లో తెలుగు జోడించండి.' },
+  hi: { voice: 'आवाज़', von: 'चालू', voff: 'बंद', on: 'आवाज़ में समझाना चालू', off: 'आवाज़ में समझाना बंद', listen: 'सुनिए', again: 'फिर से सुनिए', noVoice: 'इस डिवाइस में हिंदी आवाज़ नहीं है, इसलिए समझाने वाली बातें अंग्रेज़ी में सुनाई जाती हैं। Android पर सेटिंग्स → टेक्स्ट-टू-स्पीच में हिंदी जोड़िए।' },
 };
 export const vw = (k) => W[lang][k];
 
@@ -53,11 +54,11 @@ export function wireListen(root = document) {
       narrate(s.sayText, lang, { force: true });
     }
   });
-  addEventListener('bio-no-telugu-voice', () => toast(vw('noTe'), { ms: 6000 }));
+  addEventListener('bio-no-voice', () => toast(vw('noVoice'), { ms: 6000 }));
   addEventListener('pagehide', stopSpeak);
 }
 
-/** A "Listen" button that reads a given { en, te } text (e.g. how to play). */
+/** A "Listen" button that reads a given { en, te, hi } text (e.g. how to play). */
 export function sayBtn(textObj) {
   const b = document.createElement('button');
   b.type = 'button';

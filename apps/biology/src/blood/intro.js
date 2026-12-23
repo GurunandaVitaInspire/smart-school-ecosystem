@@ -28,7 +28,7 @@ function blurFilter() {
   return { id, g };
 }
 
-/** A line of words; each word animates on its own (safe for Telugu, which must not be split into letters). */
+/** A line of words; each word animates on its own (safe for Telugu and Hindi, which must not be split into letters). */
 function makeLine(parent, text, cls, counter) {
   const el = document.createElement('div');
   el.className = 'intro-line ' + cls;

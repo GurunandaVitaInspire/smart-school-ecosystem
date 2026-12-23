@@ -3,20 +3,17 @@ import { noEmoji } from './ink.js';
 const KEY = 'bio-lang';
 const hooks = new Set();
 
-// choice: what the student picked (te, en or hi); it also picks the recorded voice. lang: the language of the on-screen text.
 const ORDER = ['te', 'en', 'hi'];
 const NAMES = { te: 'తెలుగు', en: 'English', hi: 'हिन्दी' };
-// shortcut: Hindi has recorded voice only, so its screen text is English; return c for 'hi' once Hindi text is written.
-const screenLang = (c) => (c === 'hi' ? 'en' : c);
-const next = () => ORDER[(ORDER.indexOf(choice) + 1) % ORDER.length];
-export let choice = (() => {
+const next = () => ORDER[(ORDER.indexOf(lang) + 1) % ORDER.length];
+/** What the student picked: the on-screen text and the recorded voice. */
+export let lang = (() => {
   try {
     const s = localStorage.getItem(KEY);
     if (ORDER.includes(s)) return s;
   } catch (_) {}
   return 'te';
 })();
-export let lang = screenLang(choice);
 document.documentElement.lang = lang;
 /** Name of the language the switch button changes to next. */
 export const nextLangName = () => NAMES[next()];
@@ -27,8 +24,7 @@ export const onLang = (f) => {
 };
 
 export function setLang(c) {
-  choice = c;
-  lang = screenLang(c);
+  lang = c;
   try {
     localStorage.setItem(KEY, c);
   } catch (_) {}
@@ -38,7 +34,7 @@ export function setLang(c) {
 
 export const toggleLang = () => setLang(next());
 
-/** Build a translator for a dictionary of { en:{}, te:{} }. Supports {var} placeholders. */
+/** Build a translator for a dictionary of { en:{}, te:{}, hi:{} }. Supports {var} placeholders. */
 export function makeT(dict) {
   const fmt = (l, k, vars) => {
     let s = dict[l]?.[k] ?? dict.en[k] ?? k;
@@ -50,10 +46,10 @@ export function makeT(dict) {
   return t;
 }
 
-/** Build { en, te } by running a text builder once per language. clips: recorded clips to play for it, in the chosen language. */
-export const both = (fn, clips) => ({ en: noEmoji(fn('en')), te: noEmoji(fn('te')), clips });
+/** Build { en, te, hi } by running a text builder once per language. clips: recorded clips to play for it. */
+export const both = (fn, clips) => ({ en: noEmoji(fn('en')), te: noEmoji(fn('te')), hi: noEmoji(fn('hi')), clips });
 
-/** Pick the current language from a { en, te } object. */
+/** Pick the current language from a { en, te, hi } object. */
 export const L = (o) => noEmoji(o == null ? '' : typeof o === 'string' ? o : o[lang] ?? o.en);
 
 export function applyI18n(root, t) {
@@ -62,4 +58,5 @@ export function applyI18n(root, t) {
     el.title = t(el.dataset.i18nTitle);
     el.setAttribute('aria-label', el.title);
   });
+  root.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
 }
